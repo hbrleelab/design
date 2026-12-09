@@ -1,3 +1,21 @@
+# 학생 사용법 · Student quick start
+
+1. **글꼴 설치:** Mac — `fonts/`의 `.ttf` 파일을 `~/Library/Fonts/`에 복사한 뒤 앱을 다시 엽니다.
+   **Font install:** Mac — copy the `.ttf` files in `fonts/` to `~/Library/Fonts/`, then restart the app.
+   Windows — `.ttf`를 선택해 우클릭 → **모든 사용자용 설치**를 누릅니다.
+   **Font install:** Windows — right-click each `.ttf` and choose **Install for all users**.
+2. **슬라이드 사용:** `design-system/v2.0/components/hbrlrg-slide-components-v2.0.pptx`에서 필요한 장을 복사해 자리표시자를 바꾸세요. 사용자 정의 부품은 `design-system/v2.0/components/hbrl_components.py`를 사용합니다.
+   **Slides:** copy a slide from the component deck above and replace its placeholders; for custom editable shapes, run `python -m pip install python-pptx lxml` and use `hbrl_components.py`.
+3. **색상:** 강조 `#004BAE`, 짙은 면 `#000E2D`, 옅은 면 `#EFF3F6`, 제목 `#111111`, 본문 `#333333`, 보조 글 `#666666`, 작은 점 `#43C1C3`입니다.
+   **Colors:** blue `#004BAE`, dark `#000E2D`, pale `#EFF3F6`, ink `#111111`, body `#333333`, muted `#666666`, small accent dot `#43C1C3`.
+4. **로크업:** 표지·맺음 로고와 소속 문구는 저장소의 원본 파일 또는 제공된 슬라이드에서 그대로 쓰고 위치·문구·비율을 고치지 마세요.
+   **Lockup:** use the original cover/closing logos and affiliation text without editing wording, proportions, or placement.
+
+글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0) · [디자인 카탈로그](design-system/v2.0/catalog.html)
+Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0) · [Design catalog](design-system/v2.0/catalog.html)
+
+---
+
 # HBRLRG Design
 
 The shared design system — documents, slides, web — for the HBRL Research Group
@@ -10,8 +28,8 @@ HBRL Research Group (UNIST) 의 문서 · 슬라이드 · 웹 공통 디자인 �
 · everything `hbrlrg-templates.zip` · PowerPoint `hbrlrg-slides-dark.pptx` / `-light.pptx` · Word `hbrlrg-*.docx`
 **Phone-readable documents · 휴대폰에서 읽는 문서** → [`mobile/`](mobile/)
 **Conference posters · 학회 포스터** → [`posters/`](posters/) · PowerPoint `hbrlrg-poster-<a0|kcs>-<standard|panel|band>.pptx`
-**Read the spec · 디자인 규격 보기** → https://hbrleelab.github.io/design/
-(the page has a KO / EN switch · 페이지에 한글 · 영문 전환 버튼이 있습니다)
+**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0)
+**Read the spec · 디자인 규격 보기** → https://hbrleelab.github.io/design/ (current page redirects to v2.0 catalog)
 
 ---
 
