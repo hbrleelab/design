@@ -11,8 +11,8 @@
 4. **로크업:** 표지·맺음 로고와 소속 문구는 저장소의 원본 파일 또는 제공된 슬라이드에서 그대로 쓰고 위치·문구·비율을 고치지 마세요.
    **Lockup:** use the original cover/closing logos and affiliation text without editing wording, proportions, or placement.
 
-글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.2) · [디자인 카탈로그](design-system/v2.0/catalog.html)
-Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.2) · [Design catalog](design-system/v2.0/catalog.html)
+글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.3) · [디자인 카탈로그](design-system/v2.0/catalog.html)
+Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.3) · [Design catalog](design-system/v2.0/catalog.html)
 
 ---
 
@@ -25,11 +25,11 @@ HBRL Research Group (UNIST) 의 문서 · 슬라이드 · 웹 공통 디자인 �
 연구실 구성원이라면 누구나 여기서 최신 템플릿을 받아 쓸 수 있습니다.
 
 **Get the templates · 최신 템플릿 받기** → [Releases](../../releases/latest)
-· everything `hbrlrg-templates.zip` · PowerPoint `hbrlrg-slides-dark.pptx` / `-light.pptx` · editable documents `documents/*.html`
+· everything `hbrlrg-templates.zip` · PowerPoint `hbrlrg-slides-dark.pptx` / `-light.pptx` · editable documents `documents/*.html` · Word `hbrlrg-letterhead-*.docx` / `hbrlrg-plain-*.docx`
 **Letterheads and plain documents · 레터헤드·일반 문서** → [`documents/README.md`](documents/README.md) · [editable HTML originals](documents/) · [approved PDF proofs](documents/proofs/v2.0/)
 **Phone-readable documents · 휴대폰에서 읽는 문서** → [`mobile/`](mobile/)
 **Conference posters · 학회 포스터** → [`posters/`](posters/) · PowerPoint `hbrlrg-poster-<a0|kcs>-<standard|panel|band>.pptx`
-**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.2)
+**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.3)
 **Read the spec · 디자인 규격 보기** → https://hbrleelab.github.io/design/ (current page redirects to v2.0 catalog)
 
 ---
@@ -91,8 +91,9 @@ assets/
 office/             PowerPoint deck builds · 파워포인트 판 (릴리스 생성)
   hbrlrg-slides-dark.pptx         12 layouts, navy cover and breaks · 슬라이드 12종, 어두운 판
   hbrlrg-slides-light.pptx        The same 12 on light grounds · 같은 12종, 밝은 판
-  See documents/ for editable HTML originals and A PDF proofs
-  편집 가능한 HTML 원본과 A PDF 견본은 documents/ 참고
+  hbrlrg-letterhead-kr / -en.docx  A letterheads · 레터헤드 A
+  hbrlrg-plain-kr / -en.docx       A plain documents · 일반 문서 A
+  Editable HTML originals and PDF proofs · HTML 원본과 PDF 견본은 documents/
   hbrlrg-poster-a0-*.pptx         Poster, A0, three styles · 포스터 A0, 스타일 3종
   hbrlrg-poster-kcs-*.pptx        Poster, 900 × 1200 (KCS) · 포스터 900 × 1200
 
@@ -197,23 +198,23 @@ The rules, variants and "don't" lists are on [`components/slide-components.md`](
 
 ### Office files · 오피스 파일
 
-PowerPoint slide and poster templates are built as `.pptx` and attached to releases. Document templates are maintained as editable HTML in `documents/`; approved A PDF examples are in `documents/proofs/v2.0/`. Current releases do not distribute Word letterheads or plain-document files.
+PowerPoint slide and poster templates are built as `.pptx`. The four v2.0 A letterhead and plain-document templates are also built as editable `.docx` files and attached to releases. Their editable HTML source and approved A PDF proofs are in `documents/`.
 
-파워포인트 슬라이드와 포스터 템플릿은 `.pptx`로 만들어 릴리스에 포함합니다. 문서 템플릿은 `documents/`의 편집 가능한 HTML 원본이며, 확정 A PDF 견본은 `documents/proofs/v2.0/`에 있습니다. 현재 릴리스에는 Word 레터헤드나 일반 문서 파일을 배포하지 않습니다.
+파워포인트 슬라이드와 포스터 템플릿은 `.pptx`로 만듭니다. v2.0 A 레터헤드·일반 문서 국·영문 4종은 편집 가능한 `.docx`로도 만들어 릴리스에 포함합니다. 편집 원본 HTML과 확정 A PDF 견본은 `documents/`에 있습니다.
 
-PowerPoint files embed Archivo and Pretendard fonts. Microsoft PowerPoint honours embedded fonts; other office apps and browser previews may require the fonts installed. Send a **PDF** when the layout must remain fixed.
+PowerPoint files embed Archivo and Pretendard. The A document `.docx` files embed Inter and Pretendard. Microsoft Office honours embedded fonts; other office apps and browser previews may require fonts installed. Send a **PDF** when the layout must remain fixed.
 
-파워포인트 파일에는 Archivo와 Pretendard 서체가 포함됩니다. 임베드된 서체는 Microsoft PowerPoint에서 적용되며, 다른 오피스 앱과 브라우저 미리보기에서는 서체 설치가 필요할 수 있습니다. 배치를 고정해 전달할 때는 **PDF**를 사용하세요.
+파워포인트 파일에는 Archivo와 Pretendard, A 문서 `.docx`에는 Inter와 Pretendard가 포함됩니다. 임베드된 서체는 Microsoft Office에서 적용되며, 다른 오피스 앱과 브라우저 미리보기에서는 서체 설치가 필요할 수 있습니다. 배치를 고정해 전달할 때는 **PDF**를 사용하세요.
 
-HTML remains the editable source. Update the originals in `documents/` instead of reusing an exported or hand-edited Office copy.
+HTML remains the source of truth. The release `.docx` is a ready-to-edit Word template. If changing the design, update `tools/build_office.py` and rebuild rather than editing a distributed copy.
 
-편집 가능한 원본은 HTML입니다. 내보낸 오피스 파일을 따로 수정해 재사용하지 말고 `documents/` 원본을 고치세요.
+HTML은 디자인 정본입니다. 릴리스의 `.docx`는 바로 고쳐 쓸 수 있는 Word 템플릿입니다. 디자인을 바꿀 때는 배포본을 직접 수정하지 말고 `tools/build_office.py`와 `documents/` 원본을 함께 고칩니다.
 
 ### What has been checked · 검증 범위
 
-Each release validates generated PowerPoint and poster files against the official ISO/IEC 29500-4 schemas before publishing, and fails rather than ships if a part is invalid. The build checks schema conformance, relationships, embedded fonts, and content types. This does not replace opening the final deck in PowerPoint and reviewing its rendering.
+Each release validates generated PowerPoint, Word, and poster files against the official ISO/IEC 29500-4 schemas before publishing, and fails rather than ships if a part is invalid. The build checks schema conformance, relationships, embedded fonts, and content types. This does not replace opening the final deck in PowerPoint and reviewing its rendering.
 
-릴리스마다 생성된 파워포인트와 포스터 파일을 ISO/IEC 29500-4 공식 스키마로 검증하며, 규격에 맞지 않으면 배포를 중단합니다. 스키마, 관계, 임베드 서체, 콘텐츠 형식을 확인합니다. 이 검사는 PowerPoint에서 최종 덱을 열어 렌더링을 확인하는 절차를 대신하지 않습니다.
+릴리스마다 생성된 파워포인트·Word·포스터 파일을 ISO/IEC 29500-4 공식 스키마로 검증하며, 규격에 맞지 않으면 배포를 중단합니다. 스키마, 관계, 임베드 서체, 콘텐츠 형식을 확인합니다. 이 검사는 PowerPoint에서 최종 덱을 열어 렌더링을 확인하는 절차를 대신하지 않습니다.
 
 ### Homepage · 홈페이지
 

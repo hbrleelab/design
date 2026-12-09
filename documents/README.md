@@ -2,16 +2,16 @@
 
 ## 확정판 · Current approved set
 
-Use the v2.0 A templates. The HTML originals are editable in a browser; select the sample text and replace it. For structured edits, open the HTML in a text or web editor. Print to A4 and save as PDF. Approved one-page samples are in [`proofs/v2.0/`](proofs/v2.0/).
+Use the v2.0 A templates. The HTML originals are editable in a browser. Word versions for all four variants are attached to the [v2.0.3 release](https://github.com/hbrleelab/design/releases/tag/v2.0.3); edit their text directly in Word. Approved one-page PDF samples are in [`proofs/v2.0/`](proofs/v2.0/).
 
-v2.0 A 템플릿을 사용합니다. HTML 원본은 브라우저에서 예시 문구를 선택해 직접 편집할 수 있으며, 구조를 바꿀 때는 텍스트·웹 편집기에서 엽니다. A4로 인쇄해 PDF로 저장합니다. 1쪽 확정 견본은 [`proofs/v2.0/`](proofs/v2.0/)에 있습니다.
+v2.0 A 템플릿을 사용합니다. HTML 원본은 브라우저에서 편집할 수 있습니다. 네 가지 Word 파일은 [v2.0.3 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.3)에 있으며 본문을 Word에서 바로 고칠 수 있습니다. 1쪽 확정 PDF 견본은 [`proofs/v2.0/`](proofs/v2.0/)에 있습니다.
 
-| Template | Editable original | PDF proof |
-| --- | --- | --- |
-| Letterhead · Korean | [letterhead-kr.html](letterhead-kr.html) | [letterhead-kr-v2.0-A.pdf](proofs/v2.0/letterhead-kr-v2.0-A.pdf) |
-| Letterhead · English | [letterhead-en.html](letterhead-en.html) | [letterhead-en-v2.0-A.pdf](proofs/v2.0/letterhead-en-v2.0-A.pdf) |
-| Plain document · Korean | [plain-kr.html](plain-kr.html) | [plain-kr-v2.0-A.pdf](proofs/v2.0/plain-kr-v2.0-A.pdf) |
-| Plain document · English | [plain-en.html](plain-en.html) | [plain-en-v2.0-A.pdf](proofs/v2.0/plain-en-v2.0-A.pdf) |
+| Template | Editable original | Word template | PDF proof |
+| --- | --- | --- | --- |
+| Letterhead · Korean | [letterhead-kr.html](letterhead-kr.html) | [Word download](https://github.com/hbrleelab/design/releases/download/v2.0.3/hbrlrg-letterhead-kr.docx) | [letterhead-kr-v2.0-A.pdf](proofs/v2.0/letterhead-kr-v2.0-A.pdf) |
+| Letterhead · English | [letterhead-en.html](letterhead-en.html) | [Word download](https://github.com/hbrleelab/design/releases/download/v2.0.3/hbrlrg-letterhead-en.docx) | [letterhead-en-v2.0-A.pdf](proofs/v2.0/letterhead-en-v2.0-A.pdf) |
+| Plain document · Korean | [plain-kr.html](plain-kr.html) | [Word download](https://github.com/hbrleelab/design/releases/download/v2.0.3/hbrlrg-plain-kr.docx) | [plain-kr-v2.0-A.pdf](proofs/v2.0/plain-kr-v2.0-A.pdf) |
+| Plain document · English | [plain-en.html](plain-en.html) | [Word download](https://github.com/hbrleelab/design/releases/download/v2.0.3/hbrlrg-plain-en.docx) | [plain-en-v2.0-A.pdf](proofs/v2.0/plain-en-v2.0-A.pdf) |
 
 ## Logo rules · 로고 규칙
 

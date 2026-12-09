@@ -7,8 +7,9 @@ than committed. See DEPLOY.md §6.
 
     python3 tools/build_office.py [outdir]
 
-Needs python-pptx, python-docx, and Pillow. Current releases build slide decks only; editable document templates are maintained as HTML in documents/. Fonts are embedded into the .pptx when
-a directory of Archivo TTFs is passed as HBRLRG_FONT_DIR.
+Needs python-pptx, python-docx, and Pillow. Fonts are embedded into the .pptx
+when a directory of Archivo TTFs is passed as HBRLRG_FONT_DIR. Document fonts
+are embedded by the release workflow after the A templates are built.
 """
 import os
 import sys
@@ -23,6 +24,7 @@ from pptx.util import Emu, Inches, Pt
 
 import docx
 from docx.enum.section import WD_SECTION
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Cm, Mm, Pt as DocPt, RGBColor as DocRGB
@@ -409,10 +411,18 @@ def build_pptx(out, light=False):
 
 
 # --- docx ------------------------------------------------------------------
-D_NAVY, D_INK, D_MUTED = DocRGB(0x14, 0x24, 0x3F), DocRGB(0x2B, 0x2F, 0x36), DocRGB(0x6B, 0x72, 0x80)
+D_BLUE = DocRGB(0x00, 0x4B, 0xAE)
+D_NAVY = DocRGB(0x00, 0x0E, 0x2D)
+D_PARCH = DocRGB(0xEF, 0xF3, 0xF6)
+D_INK = DocRGB(0x11, 0x11, 0x11)
+D_BODY = DocRGB(0x33, 0x33, 0x33)
+D_MUTED = DocRGB(0x66, 0x66, 0x66)
+D_HAIR = "E3E3E3"
+D_EMER = "43C1C3"
+D_LATIN = "Inter"
 
 
-def dset(run, size, colour, *, bold=False, latin=LATIN):
+def dset(run, size, colour, *, bold=False, latin=D_LATIN):
     run.font.name = latin
     run.font.size = DocPt(size)
     run.font.bold = bold
@@ -435,22 +445,29 @@ def cell_border_bottom(cell, colour, size):
     tcPr.append(borders)
 
 
-def rule(doc):
-    """The signature divider — a navy line with a teal cap at its left end.
+def cell_shading(cell, colour):
+    tcPr = cell._tc.get_or_add_tcPr()
+    shade = tcPr.makeelement(qn("w:shd"), {
+        qn("w:fill"): colour, qn("w:val"): "clear",
+    })
+    tcPr.append(shade)
 
-    Drawn as a two-cell table because a paragraph border cannot carry two
-    colours, and a glyph standing in for the cap is something a typist deletes
-    by accident.
-    """
-    t = doc.add_table(rows=1, cols=2)
+
+def rule(doc):
+    """Approved A divider: short blue stroke, tiny emerald dot, pale hairline."""
+    t = doc.add_table(rows=1, cols=3)
     t.autofit = False
-    cap, line = t.rows[0].cells
-    cap.width, line.width = Cm(1.2), Cm(16.2)
-    cell_border_bottom(cap, "0EA79A", 16)
-    cell_border_bottom(line, "14243F", 4)
-    for c in (cap, line):
+    cap, dot, line = t.rows[0].cells
+    cap.width, dot.width, line.width = Cm(1.2), Cm(0.35), Cm(15.85)
+    cell_border_bottom(cap, "004BAE", 12)
+    cell_border_bottom(line, D_HAIR, 4)
+    p = dot.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_after = DocPt(0)
+    r = p.add_run("●")
+    dset(r, 5.5, DocRGB(0x43, 0xC1, 0xC3), latin="Arial")
+    for c in (cap, dot, line):
         c.paragraphs[0].paragraph_format.space_after = DocPt(0)
-        c.paragraphs[0].runs and None
     doc.add_paragraph().paragraph_format.space_after = DocPt(4)
     return t
 
@@ -471,15 +488,23 @@ def doc_footer(doc, lines, tracking_em):
     footer = doc.sections[0].footer
     for i, line in enumerate(lines):
         para = footer.paragraphs[0] if i == 0 else footer.add_paragraph()
-        para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        para.alignment = WD_ALIGN_PARAGRAPH.LEFT
         para.paragraph_format.space_after = DocPt(0)
         para.paragraph_format.line_spacing = 1.5
         r = para.add_run(line)
-        dset(r, 7.5, DocRGB(0x9A, 0xA1, 0xAB))
+        dset(r, 7.3, DocRGB(0x88, 0x88, 0x88))
         rPr = r._r.get_or_add_rPr()
         # w:spacing is character tracking in twentieths of a point
         rPr.append(rPr.makeelement(qn("w:spacing"),
-                                   {qn("w:val"): str(round(tracking_em * 7.5 * 20))}))
+                                   {qn("w:val"): str(round(tracking_em * 7.3 * 20))}))
+        if i == 0:
+            pPr = para._p.get_or_add_pPr()
+            pBdr = pPr.makeelement(qn("w:pBdr"), {})
+            pBdr.append(pBdr.makeelement(qn("w:top"), {
+                qn("w:val"): "single", qn("w:sz"): "4",
+                qn("w:space"): "5", qn("w:color"): D_HAIR,
+            }))
+            pPr.append(pBdr)
 
 
 def fix_zoom(doc):
@@ -502,72 +527,160 @@ def build_docx(out, *, letterhead, korean):
     sec.left_margin = sec.right_margin = Mm(18)
 
     style = doc.styles["Normal"]
-    style.font.name = LATIN
+    style.font.name = D_LATIN
     style.font.size = DocPt(10.5)
     style.element.rPr.rFonts.set(qn("w:eastAsia"), HANGUL)
+    title_style = doc.styles["Title"]
+    title_style.font.name = D_LATIN
+    title_style.font.size = DocPt(22)
+    title_style.font.bold = True
+    title_style.font.color.rgb = D_NAVY
+    title_style.element.rPr.rFonts.set(qn("w:eastAsia"), HANGUL)
+    for key, size in (("Heading 1", 14), ("Heading 2", 12)):
+        st = doc.styles[key]
+        st.font.name = D_LATIN
+        st.font.size = DocPt(size)
+        st.font.bold = True
+        st.font.color.rgb = D_NAVY
+        st.element.rPr.rFonts.set(qn("w:eastAsia"), HANGUL)
 
     if letterhead:
         name = "이한보람" if korean else NAME
         affil = ("울산과학기술원(UNIST) 반도체소재부품대학원 교수" if korean
-                 else "Professor, Graduate School of Semiconductor Materials & Devices "
-                      "Engineering,\nUlsan National Institute of Science and Technology (UNIST)")
+                 else "Professor, Graduate School of Semiconductor Materials & Devices Engineering\n"
+                      "Ulsan National Institute of Science and Technology (UNIST)")
         table = doc.add_table(rows=1, cols=2)
         table.autofit = False
         left, right = table.rows[0].cells
         left.width, right.width = Cm(2.6), Cm(14.8)
+        left.vertical_alignment = right.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         left.paragraphs[0].add_run().add_picture(
-            str(ASSETS / "unist-emblem.png"), width=Cm(2.3))
+            str(ASSETS / "unist-emblem.png"), width=Cm(2.5), height=Cm(2.5))
         p = right.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        p.paragraph_format.space_after = DocPt(3)
-        dset(p.add_run(name), 24, D_NAVY)
-        for line, size, colour in (
-            (affil, 9.5, D_NAVY),
-            ("052-217-3218, hbrlee@unist.ac.kr, https://hbrl-research.group", 8.5, D_MUTED),
-            ("Executive Editor, Chemistry of Materials, ACS Publications", 9.5, D_NAVY),
-            ("(919) 650-1459, (202) 350-3293, lee-office@cm.acs.org", 8.5, D_MUTED),
-        ):
+        p.paragraph_format.space_after = DocPt(1)
+        p.paragraph_format.line_spacing = 1.0
+        dset(p.add_run(name), 22, D_NAVY, bold=True)
+        lines = [
+            (affil, 9.2, D_NAVY, False),
+            ("052-217-3218 · hbrlee@unist.ac.kr · https://hbrl-research.group", 8, D_MUTED, False),
+            ("Executive Editor, Chemistry of Materials, ACS Publications", 9, D_NAVY, False),
+            ("(919) 650-1459 · (202) 350-3293 · lee-office@cm.acs.org", 8, D_MUTED, False),
+        ]
+        for line, size, colour, bold in lines:
             q = right.add_paragraph()
             q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            q.paragraph_format.space_after = DocPt(1)
-            dset(q.add_run(line), size, colour)
+            q.paragraph_format.space_after = DocPt(0)
+            q.paragraph_format.line_spacing = 1.0
+            dset(q.add_run(line), size, colour, bold=bold)
     else:
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = DocPt(2)
+        table = doc.add_table(rows=1, cols=1)
+        table.autofit = False
+        cell = table.rows[0].cells[0]
+        cell.width = Cm(17.4)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_after = DocPt(0)
         p.add_run().add_picture(str(ASSETS / "logo/hbrlrg-horizontal.png"), width=Cm(3.4))
-        q = doc.add_paragraph()
-        q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        dset(q.add_run("https://hbrl-research.group · hbrlee@unist.ac.kr"), 8.5, D_MUTED)
 
     rule(doc)
 
     if letterhead:
-        body = [("2026. 00. 00.", 10.5, D_MUTED, False),
-                ("받는 분 / Recipient" if korean else "Recipient", 10.5, D_INK, True),
-                ("안녕하십니까." if korean else "Dear …,", 10.5, D_INK, False),
-                ("본문을 여기에 씁니다. 단락 사이는 10pt, 들여쓰기는 하지 않습니다."
-                 if korean else
-                 "Body text goes here. Ten points between paragraphs, no indent.",
-                 10.5, D_INK, False),
-                ("감사합니다." if korean else "Sincerely,", 10.5, D_INK, False),
-                ("", 10.5, D_INK, False),
-                ("", 10.5, D_INK, False),
-                (NAME, 10.5, D_NAVY, True)]
-    else:
-        body = [("문서 제목" if korean else "Document title", 20, D_NAVY, True),
-                ("작성자 · 2026. 00. 00. · v1" if korean else
-                 "Author · 00 Month 2026 · v1", 8.5, D_MUTED, False),
-                ("1. 첫 번째 섹션" if korean else "1. First section", 13, D_NAVY, True),
-                ("본문을 여기에 씁니다. 섹션마다 번호를 붙이고, 표는 3–5열 이내로 유지합니다."
-                 if korean else
-                 "Body text goes here. Number every section; keep tables to three "
-                 "to five columns.", 10.5, D_INK, False)]
-
-    for txt, size, colour, bold in body:
-        p = doc.add_paragraph()
+        p = doc.add_paragraph("2026년 12월 9일" if korean else "December 9, 2026")
+        dset(p.runs[0], 10, D_MUTED)
+        recipient = ("예시대학교 반도체소재학과\n홍길동 교수님 귀하" if korean else
+                     "Department of Semiconductor Materials\nExample University\nProfessor Gildong Hong")
+        p = doc.add_paragraph(recipient)
+        p.paragraph_format.space_before = DocPt(8)
         p.paragraph_format.space_after = DocPt(10)
-        if txt:
-            dset(p.add_run(txt), size, colour, bold=bold)
+        for r in p.runs: dset(r, 10.5, D_BODY)
+        p = doc.add_paragraph("가상 추천서 예시 · 디자인 검토용" if korean else
+                              "Fictional sample · Design review only")
+        p.paragraph_format.space_before = DocPt(5)
+        dset(p.runs[0], 9, D_BLUE, bold=True)
+        p = doc.add_paragraph("추천서" if korean else "Letter of Recommendation", style="Title")
+        p.paragraph_format.space_before = DocPt(4)
+        p.paragraph_format.space_after = DocPt(12)
+        paras = ([
+            ("홍길동 교수님께,", True),
+            ("본 서신은 레터헤드 시안 검토를 위한 가상 예시입니다. 가상의 지원자 김민서 씨를 예시대학교 반도체소재 대학원 과정에 추천합니다.", False),
+            ("김 씨는 소재 과학의 기초를 성실히 익히고, 실험 계획과 기록을 꼼꼼히 수행하는 태도를 보여 주었습니다. 예상과 다른 결과가 나왔을 때에도 근거를 확인하고 관찰 내용을 동료와 명확하게 공유했습니다.", False),
+            ("이러한 성실함과 협업 태도는 대학원 연구 환경에서 꾸준히 성장하는 좋은 바탕이 될 것으로 생각합니다. 본 문안은 디자인 검토용이며 실제 추천이나 인물 평가가 아닙니다.", False),
+            ("감사합니다.", False),
+        ] if korean else [
+            ("Dear Professor Hong,", True),
+            ("This fictional sample is provided to review the letterhead design. I recommend Minseo Kim for graduate study in materials science at Example University.", False),
+            ("Minseo has shown care in learning foundational concepts, planning work, and keeping clear records. When results differed from expectations, Minseo checked the evidence and communicated observations clearly with collaborators.", False),
+            ("I believe this thoughtful and collaborative approach provides a sound basis for continued growth in graduate study. This sample is for design review only and is not an actual recommendation or assessment.", False),
+            ("Sincerely,", False),
+        ])
+        for txt, bold in paras:
+            p = doc.add_paragraph()
+            p.paragraph_format.space_after = DocPt(9)
+            p.paragraph_format.line_spacing = 1.25
+            dset(p.add_run(txt), 10.5, D_BODY if not bold else D_INK, bold=bold)
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = DocPt(18)
+        dset(p.add_run("이한보람" if korean else NAME), 11, D_NAVY, bold=True)
+        affil = ("울산과학기술원(UNIST) 반도체소재부품대학원 교수" if korean else
+                 "Professor, Graduate School of Semiconductor Materials & Devices Engineering\n"
+                 "Ulsan National Institute of Science and Technology (UNIST)")
+        q = doc.add_paragraph(affil)
+        for r in q.runs: dset(r, 9, D_MUTED)
+    else:
+        p = doc.add_paragraph("가상 예시 · 디자인 검토 · 2026년 12월 9일" if korean else
+                              "Fictional example · Design review · December 9, 2026")
+        dset(p.runs[0], 9, D_MUTED)
+        p = doc.add_paragraph("샘플 본문 · 연구 데이터 없음" if korean else
+                              "Sample content · no research data")
+        p.paragraph_format.space_before = DocPt(8)
+        dset(p.runs[0], 9, D_BLUE, bold=True)
+        title = "내부 기술 검토 메모" if korean else "Internal Technical Review Note"
+        p = doc.add_paragraph(title, style="Title")
+        p.paragraph_format.space_before = DocPt(4)
+        p.paragraph_format.space_after = DocPt(12)
+        purpose_title = "1. 목적" if korean else "1. Purpose"
+        purpose_body = ("이 가상 메모는 내부 기술 검토 문서의 기본 구조를 보여 줍니다. 검토 질문, 확인할 근거, 다음 조치를 기록합니다." if korean else
+                        "This fictional note shows a basic structure for an internal technical review. It records the review question, evidence to consult, and next action.")
+        p = doc.add_paragraph(purpose_title, style="Heading 1")
+        p.paragraph_format.space_before = DocPt(5)
+        p.paragraph_format.space_after = DocPt(4)
+        p = doc.add_paragraph(purpose_body)
+        p.paragraph_format.space_after = DocPt(7)
+        p.paragraph_format.line_spacing = 1.25
+        for r in p.runs: dset(r, 10.5, D_BODY)
+        title2 = "2. 검토 항목" if korean else "2. Review checkpoints"
+        p = doc.add_paragraph(title2, style="Heading 1")
+        p.paragraph_format.space_before = DocPt(5)
+        p.paragraph_format.space_after = DocPt(4)
+        table = doc.add_table(rows=4, cols=3)
+        table.autofit = False
+        widths = (Cm(3.2), Cm(4.4), Cm(9.8))
+        headings = (("항목", "예시", "메모") if korean else ("Item", "Example", "Note"))
+        rows = (("검토 질문", "정의함", "필요한 결정을 간결히 적습니다."),
+                ("근거 자료", "확인함", "승인된 참고 자료를 표시합니다."),
+                ("후속 조치", "담당자·기한", "다음 할 일을 기록합니다.")) if korean else (
+                ("Review question", "Defined", "State the decision to be made."),
+                ("Evidence", "Checked", "Identify an approved reference."),
+                ("Follow-up", "Owner and date", "Record the next action."))
+        for ridx, vals in enumerate((headings,) + rows):
+            for cidx, val in enumerate(vals):
+                cell = table.rows[ridx].cells[cidx]
+                cell.width = widths[cidx]
+                p = cell.paragraphs[0]
+                p.paragraph_format.space_after = DocPt(0)
+                dset(p.add_run(val), 9, D_MUTED if ridx == 0 else D_BODY,
+                     bold=(ridx == 0))
+                if ridx == 0: cell_shading(cell, "EFF3F6")
+                cell_border_bottom(cell, D_HAIR, 4)
+        title3 = "3. 기록과 후속 조치" if korean else "3. Record and follow-up"
+        p = doc.add_paragraph(title3, style="Heading 1")
+        p.paragraph_format.space_before = DocPt(6)
+        p.paragraph_format.space_after = DocPt(4)
+        closing = ("검토를 마치면 결정 내용, 확인한 근거, 다음 담당자와 기한을 기록합니다. 본문은 가상 예시이며 미공개 연구 정보가 없습니다." if korean else
+                   "At close-out, record the decision, evidence consulted, and the next owner and date. This sample is fictional and contains no unpublished research information.")
+        p = doc.add_paragraph(closing)
+        p.paragraph_format.line_spacing = 1.25
+        for r in p.runs: dset(r, 10.5, D_BODY)
 
     # The letterhead's phone, email and homepage are already in its header, so
     # both templates can close on the institutional line without losing anything.
@@ -585,7 +698,10 @@ def main():
         n = build_pptx(outdir / f"hbrlrg-slides-{tone}.pptx", light=tone == "light")
         print(f"  hbrlrg-slides-{tone}.pptx  {n} slides")
 
-    print("  document templates: editable HTML originals in documents/; approved PDF proofs in documents/proofs/v2.0/")
+    for name, lh, ko in (("letterhead-kr", True, True), ("letterhead-en", True, False),
+                         ("plain-kr", False, True), ("plain-en", False, False)):
+        build_docx(outdir / f"hbrlrg-{name}.docx", letterhead=lh, korean=ko)
+        print(f"  hbrlrg-{name}.docx")
 
 
 if __name__ == "__main__":

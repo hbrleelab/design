@@ -52,6 +52,10 @@ jobs:
           for f in Regular Bold; do
             curl -fsSL -o ".fonts/Pretendard-$f.ttf" "$pretendard/Pretendard-$f.ttf"
           done
+          mkdir -p .fonts-docx
+          cp fonts/Inter-Regular.ttf fonts/Inter-SemiBold.ttf \
+             fonts/Pretendard-Regular.ttf fonts/Pretendard-SemiBold.ttf \
+             fonts/Pretendard-Bold.ttf .fonts-docx/
           ls -la .fonts/
 
       - name: Build Office templates
@@ -63,7 +67,36 @@ jobs:
               "office/hbrlrg-slides-$tone.pptx" office/embedded.pptx .fonts
             mv office/embedded.pptx "office/hbrlrg-slides-$tone.pptx"
           done
+          for d in letterhead-kr letterhead-en plain-kr plain-en; do
+            python3 $scripts/embed_docx_fonts.py \
+              "office/hbrlrg-$d.docx" "office/embedded.docx" .fonts-docx
+            mv office/embedded.docx "office/hbrlrg-$d.docx"
+          done
           ls -la office/
+
+      # Render the generated Word files with LibreOffice so the published
+      # references show the actual DOCX layout, not a separate reconstruction.
+      - name: Render Word templates to PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils
+          mkdir -p "$HOME/.local/share/fonts"
+          cp fonts/Inter-Regular.ttf fonts/Inter-SemiBold.ttf \
+             fonts/Pretendard-Regular.ttf fonts/Pretendard-SemiBold.ttf \
+             fonts/Pretendard-Bold.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          mkdir -p office/word-render-pdf /tmp/hbrlrg-lo-profile
+          for f in office/hbrlrg-letterhead-kr.docx office/hbrlrg-letterhead-en.docx \
+                   office/hbrlrg-plain-kr.docx office/hbrlrg-plain-en.docx; do
+            HOME=/tmp/hbrlrg-lo-profile libreoffice --headless \
+              -env:UserInstallation=file:///tmp/hbrlrg-lo-profile \
+              --convert-to pdf --outdir office/word-render-pdf "$f"
+          done
+          for f in office/word-render-pdf/*.pdf; do
+            info=$(pdfinfo "$f")
+            echo "$info" | grep -Eq '^Pages:[[:space:]]+1$'
+            echo "$info" | grep -Eq '^Page size:[[:space:]]+[0-9.]+ x [0-9.]+ pts \(A4\)$'
+          done
 
       # The poster measures its text against Archivo, so it is built after the
       # fonts are fetched, and gets the same embedding as the slides.
@@ -83,6 +116,7 @@ jobs:
         run: |
           python3 .claude/skills/hbrlrg-design/scripts/qa_schema.py \
             office/hbrlrg-slides-*.pptx office/hbrlrg-poster-*.pptx \
+            office/hbrlrg-*.docx \
             components/hbrlrg-slide-components.pptx
 
       - name: Package templates
@@ -108,4 +142,9 @@ jobs:
             office/hbrlrg-slides-light.pptx
             components/hbrlrg-slide-components.pptx
             office/hbrlrg-poster-*.pptx
+            office/hbrlrg-letterhead-kr.docx
+            office/hbrlrg-letterhead-en.docx
+            office/hbrlrg-plain-kr.docx
+            office/hbrlrg-plain-en.docx
+            office/word-render-pdf/*.pdf
           generate_release_notes: true
