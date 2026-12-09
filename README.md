@@ -11,8 +11,8 @@
 4. **로크업:** 표지·맺음 로고와 소속 문구는 저장소의 원본 파일 또는 제공된 슬라이드에서 그대로 쓰고 위치·문구·비율을 고치지 마세요.
    **Lockup:** use the original cover/closing logos and affiliation text without editing wording, proportions, or placement.
 
-글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.0) · [디자인 카탈로그](design-system/v2.0/catalog.html)
-Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.0) · [Design catalog](design-system/v2.0/catalog.html)
+글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.1) · [디자인 카탈로그](design-system/v2.0/catalog.html)
+Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.1) · [Design catalog](design-system/v2.0/catalog.html)
 
 ---
 
@@ -26,9 +26,10 @@ HBRL Research Group (UNIST) 의 문서 · 슬라이드 · 웹 공통 디자인 �
 
 **Get the templates · 최신 템플릿 받기** → [Releases](../../releases/latest)
 · everything `hbrlrg-templates.zip` · PowerPoint `hbrlrg-slides-dark.pptx` / `-light.pptx` · Word `hbrlrg-*.docx`
+**Letterheads and plain documents · 레터헤드·일반 문서** → [`documents/README.md`](documents/README.md) · [editable HTML originals](documents/) · [approved PDF proofs](documents/proofs/v2.0/)
 **Phone-readable documents · 휴대폰에서 읽는 문서** → [`mobile/`](mobile/)
 **Conference posters · 학회 포스터** → [`posters/`](posters/) · PowerPoint `hbrlrg-poster-<a0|kcs>-<standard|panel|band>.pptx`
-**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.0)
+**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.1)
 **Read the spec · 디자인 규격 보기** → https://hbrleelab.github.io/design/ (current page redirects to v2.0 catalog)
 
 ---
@@ -37,10 +38,12 @@ HBRL Research Group (UNIST) 의 문서 · 슬라이드 · 웹 공통 디자인 �
 
 ```
 documents/          A4 document templates · A4 문서 템플릿
-  letterhead-kr.html    Letterhead, Korean · 레터헤드 (국문)
-  letterhead-en.html    Letterhead, English · 레터헤드 (영문)
-  plain-kr.html         Plain document, Korean · 기본 문서 (국문)
-  plain-en.html         Plain document, English · 기본 문서 (영문)
+  letterhead-kr.html    v2.0 A letterhead, Korean · 레터헤드 A (국문)
+  letterhead-en.html    v2.0 A letterhead, English · 레터헤드 A (영문)
+  plain-kr.html         v2.0 A plain document, Korean · 일반 문서 A (국문)
+  plain-en.html         v2.0 A plain document, English · 일반 문서 A (영문)
+  proofs/v2.0/          Approved A PDF proofs · 확정 A PDF 견본
+  archive/v1.x/         Archived earlier HTML templates · 이전 HTML 템플릿 아카이브
 
 slides/             16:9 slide template, 1920×1080 · 16:9 슬라이드 템플릿
   slides-en-dark.html   12 layouts, navy cover and breaks · 12종, 남색 표지 · 구분
@@ -85,12 +88,11 @@ assets/
   cm-logo-onnavy.png      Chemistry of Materials logo · Chemistry of Materials 로고
   qr/hbrl-research-group.png  QR to the homepage, navy · 홈페이지 QR (네이비)
 
-office/             PowerPoint and Word, built by each release
-                    파워포인트 · 워드 판 (릴리스에서 자동 생성)
+office/             PowerPoint deck builds · 파워포인트 판 (릴리스 생성)
   hbrlrg-slides-dark.pptx         12 layouts, navy cover and breaks · 슬라이드 12종, 어두운 판
   hbrlrg-slides-light.pptx        The same 12 on light grounds · 같은 12종, 밝은 판
-  hbrlrg-letterhead-kr / -en.docx Letterhead · 레터헤드
-  hbrlrg-plain-kr / -en.docx      Plain document · 기본 문서
+  See documents/ for editable HTML originals and A PDF proofs
+  편집 가능한 HTML 원본과 A PDF 견본은 documents/ 참고
   hbrlrg-poster-a0-*.pptx         Poster, A0, three styles · 포스터 A0, 스타일 3종
   hbrlrg-poster-kcs-*.pptx        Poster, 900 × 1200 (KCS) · 포스터 900 × 1200
 
@@ -105,9 +107,13 @@ doc-page.js         A4 print layout engine · A4 인쇄 레이아웃 엔진
 
 ### Documents · 문서
 
-1. Open the file you need from `documents/` in a browser<br>`documents/` 에서 필요한 파일을 브라우저로 엽니다
-2. Edit the text directly on screen<br>화면에서 바로 글자를 고칩니다
-3. Print (⌘P / Ctrl+P) → **Save as PDF**<br>인쇄(⌘P / Ctrl+P) → **PDF로 저장**
+The approved document design is **v2.0 A**. A letterhead uses the UNIST emblem only; the plain document uses the original HBRLRG horizontal logo only. Do not combine the logos or alter either logo or affiliation wording. Earlier v1.x HTML is archived under `documents/archive/v1.x/`.
+
+확정 문서 디자인은 **v2.0 A**입니다. 레터헤드는 UNIST 엠블럼만, 일반 문서는 기존 HBRLRG 가로형 로고만 사용합니다. 두 로고를 함께 두거나 로고·소속 문구를 수정하지 마세요. 이전 v1.x HTML은 `documents/archive/v1.x/`에 보관합니다.
+
+1. Open the selected v2.0 A HTML file from `documents/` in a browser<br>`documents/` 에서 v2.0 A HTML 파일을 브라우저로 엽니다
+2. Click the sample text and edit it directly; use Word or another HTML editor for structured edits<br>예시 문구를 클릭해 바로 고치거나 Word·HTML 편집기에서 수정합니다
+3. Print (⌘P / Ctrl+P) → **Save as PDF**; the approved PDF proofs are in `documents/proofs/v2.0/`<br>인쇄(⌘P / Ctrl+P) → **PDF로 저장**; 확정 PDF 견본은 `documents/proofs/v2.0/`에 있습니다
 
 The A4 margins (18 mm) and the page breaks are automatic. Don't write your own
 `@page` rules.
