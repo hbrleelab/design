@@ -1,4 +1,4 @@
-"""Generate the PowerPoint and Word templates from the HBRLRG design system.
+"""Generate PowerPoint templates from the HBRLRG design system.
 
 The HTML templates in this repository are the source of truth — they are text,
 so a change to them shows up in a diff. Office files are binary, so they are
@@ -7,7 +7,7 @@ than committed. See DEPLOY.md §6.
 
     python3 tools/build_office.py [outdir]
 
-Needs python-pptx, python-docx, Pillow. Fonts are embedded into the .pptx when
+Needs python-pptx, python-docx, and Pillow. Current releases build slide decks only; editable document templates are maintained as HTML in documents/. Fonts are embedded into the .pptx when
 a directory of Archivo TTFs is passed as HBRLRG_FONT_DIR.
 """
 import os
@@ -585,10 +585,7 @@ def main():
         n = build_pptx(outdir / f"hbrlrg-slides-{tone}.pptx", light=tone == "light")
         print(f"  hbrlrg-slides-{tone}.pptx  {n} slides")
 
-    for name, lh, ko in (("letterhead-kr", True, True), ("letterhead-en", True, False),
-                         ("plain-kr", False, True), ("plain-en", False, False)):
-        build_docx(outdir / f"hbrlrg-{name}.docx", letterhead=lh, korean=ko)
-        print(f"  hbrlrg-{name}.docx")
+    print("  document templates: editable HTML originals in documents/; approved PDF proofs in documents/proofs/v2.0/")
 
 
 if __name__ == "__main__":

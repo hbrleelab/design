@@ -11,8 +11,8 @@
 4. **로크업:** 표지·맺음 로고와 소속 문구는 저장소의 원본 파일 또는 제공된 슬라이드에서 그대로 쓰고 위치·문구·비율을 고치지 마세요.
    **Lockup:** use the original cover/closing logos and affiliation text without editing wording, proportions, or placement.
 
-글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.1) · [디자인 카탈로그](design-system/v2.0/catalog.html)
-Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.1) · [Design catalog](design-system/v2.0/catalog.html)
+글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.2) · [디자인 카탈로그](design-system/v2.0/catalog.html)
+Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.2) · [Design catalog](design-system/v2.0/catalog.html)
 
 ---
 
@@ -25,11 +25,11 @@ HBRL Research Group (UNIST) 의 문서 · 슬라이드 · 웹 공통 디자인 �
 연구실 구성원이라면 누구나 여기서 최신 템플릿을 받아 쓸 수 있습니다.
 
 **Get the templates · 최신 템플릿 받기** → [Releases](../../releases/latest)
-· everything `hbrlrg-templates.zip` · PowerPoint `hbrlrg-slides-dark.pptx` / `-light.pptx` · Word `hbrlrg-*.docx`
+· everything `hbrlrg-templates.zip` · PowerPoint `hbrlrg-slides-dark.pptx` / `-light.pptx` · editable documents `documents/*.html`
 **Letterheads and plain documents · 레터헤드·일반 문서** → [`documents/README.md`](documents/README.md) · [editable HTML originals](documents/) · [approved PDF proofs](documents/proofs/v2.0/)
 **Phone-readable documents · 휴대폰에서 읽는 문서** → [`mobile/`](mobile/)
 **Conference posters · 학회 포스터** → [`posters/`](posters/) · PowerPoint `hbrlrg-poster-<a0|kcs>-<standard|panel|band>.pptx`
-**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.1)
+**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.2)
 **Read the spec · 디자인 규격 보기** → https://hbrleelab.github.io/design/ (current page redirects to v2.0 catalog)
 
 ---
@@ -195,62 +195,25 @@ The rules, variants and "don't" lists are on [`components/slide-components.md`](
 
 ![All component slides](components/preview/00_overview.png)
 
-### If you'd rather work in PowerPoint or Word · 파워포인트 · 워드로 쓰고 싶다면
+### Office files · 오피스 파일
 
-For the times HTML won't do — co-editing with someone, a conference submission
-form — the same spec is also built as `.pptx` and `.docx`. Download them
-individually from [Releases](../../releases/latest).
+PowerPoint slide and poster templates are built as `.pptx` and attached to releases. Document templates are maintained as editable HTML in `documents/`; approved A PDF examples are in `documents/proofs/v2.0/`. Current releases do not distribute Word letterheads or plain-document files.
 
-HTML 을 쓰기 어려운 상황(공동 편집, 학회 제출 양식 등)을 위해 같은 규격을
-`.pptx` · `.docx` 로도 만들어 둡니다. [Releases](../../releases/latest) 에서
-파일을 따로 받으면 됩니다.
+파워포인트 슬라이드와 포스터 템플릿은 `.pptx`로 만들어 릴리스에 포함합니다. 문서 템플릿은 `documents/`의 편집 가능한 HTML 원본이며, 확정 A PDF 견본은 `documents/proofs/v2.0/`에 있습니다. 현재 릴리스에는 Word 레터헤드나 일반 문서 파일을 배포하지 않습니다.
 
-- **Every Office file carries its fonts inside it** — Archivo in four styles and
-  Pretendard in two. Open one on a machine with neither installed and it still
-  sets correctly, in Korean as well as English. That is why each file is around
-  2.6 MB rather than 60 KB.<br>
-  **Office 파일에는 서체가 들어 있습니다** — Archivo 4종과 Pretendard 2종. 둘 다
-  설치되지 않은 PC 에서 열어도 국문 · 영문 모두 제 서체로 나옵니다. 파일이 60 KB 가
-  아니라 2.6 MB 인 이유입니다.
-- Only Microsoft Word and PowerPoint honour embedded fonts. LibreOffice, Google
-  Docs, Pages and the browser previews ignore them, so a document read there
-  still needs the fonts installed — or send a **PDF**, which always holds.<br>
-  임베드된 서체를 읽는 것은 마이크로소프트 워드 · 파워포인트뿐입니다. LibreOffice,
-  구글 문서, Pages, 브라우저 미리보기는 무시하므로 그쪽에서 열 사람은 서체를 설치해야
-  합니다. 아니면 **PDF** 로 보내세요. PDF 는 언제나 유지됩니다.
-- HTML remains the source. The Office files are rebuilt on every release, so
-  don't keep a hand-edited copy and reuse it.<br>
-  원본은 어디까지나 HTML 입니다. 규격이 바뀌면 릴리스마다 다시 만들어지므로,
-  Office 파일을 직접 고쳐 두고 재사용하지 마세요.
+PowerPoint files embed Archivo and Pretendard fonts. Microsoft PowerPoint honours embedded fonts; other office apps and browser previews may require the fonts installed. Send a **PDF** when the layout must remain fixed.
+
+파워포인트 파일에는 Archivo와 Pretendard 서체가 포함됩니다. 임베드된 서체는 Microsoft PowerPoint에서 적용되며, 다른 오피스 앱과 브라우저 미리보기에서는 서체 설치가 필요할 수 있습니다. 배치를 고정해 전달할 때는 **PDF**를 사용하세요.
+
+HTML remains the editable source. Update the originals in `documents/` instead of reusing an exported or hand-edited Office copy.
+
+편집 가능한 원본은 HTML입니다. 내보낸 오피스 파일을 따로 수정해 재사용하지 말고 `documents/` 원본을 고치세요.
 
 ### What has been checked · 검증 범위
 
-Each release validates every generated Office file against the official
-ISO/IEC 29500-4 schemas before publishing, and fails rather than ships if a part
-is invalid. This matters because a schema-invalid part is exactly what makes
-Office offer to "repair" a file instead of opening it — v1.9 shipped one and an
-external recipient could not open the deck.
+Each release validates generated PowerPoint and poster files against the official ISO/IEC 29500-4 schemas before publishing, and fails rather than ships if a part is invalid. The build checks schema conformance, relationships, embedded fonts, and content types. This does not replace opening the final deck in PowerPoint and reviewing its rendering.
 
-릴리스마다 생성된 Office 파일 전체를 ISO/IEC 29500-4 공식 스키마로 검증하고,
-어긋나면 배포를 중단합니다. 규격에 어긋난 파트가 바로 Office 가 파일을 열지 않고
-'복구'를 제안하게 만드는 원인이기 때문입니다 — v1.9 에서 실제로 발생해 외부
-수신자가 덱을 열지 못했습니다.
-
-| Checked · 검증한 것 | How · 방법 |
-| --- | --- |
-| Schema conformance · 스키마 적합성 | ISO/IEC 29500-4 XSD, pptx 25 parts / docx 5 parts each |
-| Relationships and parts · 관계 · 파트 | Every `r:id` resolves, every target exists |
-| Embedded fonts · 임베드 서체 | Each part is a valid sfnt; `.odttf` checked after de-obfuscation |
-| Content types · 콘텐츠 형식 | `fntdata` and `odttf` defaults declared |
-
-**Not checked · 검증하지 않은 것** — nobody opens these in Microsoft PowerPoint
-or Word as part of the build; the build machine has neither. Schema validity is
-necessary for Office to open a file, but it is not a rendering test. **Open a
-file once yourself before sending it outside the group.**
-
-**빌드 과정에서 실제 Microsoft PowerPoint · Word 로 열어 보지는 않습니다.** 빌드
-환경에 해당 프로그램이 없습니다. 스키마 적합성은 Office 가 파일을 여는 데 필요한
-조건이지만 렌더링 검사는 아닙니다. **외부로 보내기 전에 직접 한 번 열어 확인하세요.**
+릴리스마다 생성된 파워포인트와 포스터 파일을 ISO/IEC 29500-4 공식 스키마로 검증하며, 규격에 맞지 않으면 배포를 중단합니다. 스키마, 관계, 임베드 서체, 콘텐츠 형식을 확인합니다. 이 검사는 PowerPoint에서 최종 덱을 열어 렌더링을 확인하는 절차를 대신하지 않습니다.
 
 ### Homepage · 홈페이지
 
