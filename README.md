@@ -11,8 +11,8 @@
 4. **로크업:** 표지·맺음 로고와 소속 문구는 저장소의 원본 파일 또는 제공된 슬라이드에서 그대로 쓰고 위치·문구·비율을 고치지 마세요.
    **Lockup:** use the original cover/closing logos and affiliation text without editing wording, proportions, or placement.
 
-글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.3) · [디자인 카탈로그](design-system/v2.0/catalog.html)
-Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.3) · [Design catalog](design-system/v2.0/catalog.html)
+글꼴은 SIL Open Font License 1.1이며, 저장소는 공개라 GitHub 계정 없이 받을 수 있습니다. [v2.0 릴리스](https://github.com/hbrleelab/design/releases/tag/v2.0.4) · [디자인 카탈로그](design-system/v2.0/catalog.html)
+Fonts are licensed under SIL OFL 1.1. The public repository can be downloaded without a GitHub account. [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.4) · [Design catalog](design-system/v2.0/catalog.html)
 
 ---
 
@@ -29,7 +29,7 @@ HBRL Research Group (UNIST) 의 문서 · 슬라이드 · 웹 공통 디자인 �
 **Letterheads and plain documents · 레터헤드·일반 문서** → [`documents/README.md`](documents/README.md) · [editable HTML originals](documents/) · [approved PDF proofs](documents/proofs/v2.0/)
 **Phone-readable documents · 휴대폰에서 읽는 문서** → [`mobile/`](mobile/)
 **Conference posters · 학회 포스터** → [`posters/`](posters/) · PowerPoint `hbrlrg-poster-<a0|kcs>-<standard|panel|band>.pptx`
-**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.3)
+**Current slide system · 현재 슬라이드 시스템** → [`design-system/v2.0/`](design-system/v2.0/) · [v2.0 release](https://github.com/hbrleelab/design/releases/tag/v2.0.4)
 **Read the spec · 디자인 규격 보기** → https://hbrleelab.github.io/design/ (current page redirects to v2.0 catalog)
 
 ---

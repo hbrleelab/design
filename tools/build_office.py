@@ -523,6 +523,8 @@ def fix_zoom(doc):
 def build_docx(out, *, letterhead, korean):
     doc = docx.Document()
     sec = doc.sections[0]
+    sec.page_width = Mm(210)
+    sec.page_height = Mm(297)
     sec.top_margin = sec.bottom_margin = Mm(18)
     sec.left_margin = sec.right_margin = Mm(18)
 
@@ -620,7 +622,7 @@ def build_docx(out, *, letterhead, korean):
             dset(p.add_run(txt), 10.5, D_BODY if not bold else D_INK, bold=bold)
         p = doc.add_paragraph()
         p.paragraph_format.space_before = DocPt(18)
-        dset(p.add_run("이한보람" if korean else NAME), 11, D_NAVY, bold=True)
+        dset(p.add_run("이한보람" if korean else NAME + ", Ph.D."), 11, D_NAVY, bold=True)
         affil = ("울산과학기술원(UNIST) 반도체소재부품대학원 교수" if korean else
                  "Professor, Graduate School of Semiconductor Materials & Devices Engineering\n"
                  "Ulsan National Institute of Science and Technology (UNIST)")

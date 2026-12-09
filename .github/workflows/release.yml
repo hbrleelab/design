@@ -94,6 +94,8 @@ jobs:
           done
           for f in office/word-render-pdf/*.pdf; do
             info=$(pdfinfo "$f")
+            echo "$f"
+            echo "$info" | grep -E '^(Pages:|Page size:)'
             echo "$info" | grep -Eq '^Pages:[[:space:]]+1$'
             echo "$info" | grep -Eq '^Page size:[[:space:]]+[0-9.]+ x [0-9.]+ pts \(A4\)$'
           done
@@ -148,3 +150,14 @@ jobs:
             office/hbrlrg-plain-en.docx
             office/word-render-pdf/*.pdf
           generate_release_notes: true
+
+      - name: Verify Word release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ steps.tag.outputs.name }}" --repo hbrleelab/design \
+            --json assets --jq '.assets[].name' | tee /tmp/hbrlrg-release-assets.txt
+          for name in hbrlrg-letterhead-kr.docx hbrlrg-letterhead-en.docx \
+                      hbrlrg-plain-kr.docx hbrlrg-plain-en.docx; do
+            grep -Fxq "$name" /tmp/hbrlrg-release-assets.txt
+          done
