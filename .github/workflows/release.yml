@@ -43,33 +43,8 @@ jobs:
               --verify-tag
           fi
 
-      - name: Remove finished samples from every release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          repo="$GITHUB_REPOSITORY"
-          removed=0
-          while IFS=$'\t' read -r release_id release_tag asset_id asset_name; do
-            [[ -n "$asset_id" ]] || continue
-            lower=$(printf '%s' "$asset_name" | tr '[:upper:]' '[:lower:]')
-            case "$lower" in
-              *.pptx|*.docx|hbrlrg-templates.zip)
-                gh api --method DELETE "repos/$repo/releases/assets/$asset_id"
-                printf 'removed\t%s\t%s\n' "$release_tag" "$asset_name" >> "$GITHUB_STEP_SUMMARY"
-                removed=$((removed+1))
-                ;;
-              *.pdf)
-                case "$lower" in
-                  hbrlrg-horizontal*.pdf|hbrlrg-symbol*.pdf) continue ;;
-                esac
-                gh api --method DELETE "repos/$repo/releases/assets/$asset_id"
-                printf 'removed\t%s\t%s\n' "$release_tag" "$asset_name" >> "$GITHUB_STEP_SUMMARY"
-                removed=$((removed+1))
-                ;;
-            esac
-          done < <(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[] as $r | $r.assets[]? | [$r.id,$r.tag_name,.id,.name] | @tsv')
-          echo "Historical binary sample assets removed: $removed" >> "$GITHUB_STEP_SUMMARY"
+      # Historical assets are archived and checksum-verified locally before cleanup.
+      # Never delete old release files from this publish workflow.
 
       - name: Verify current release has no finished samples
         env:

@@ -13,7 +13,7 @@ Create new work from the [design specification](design-system/v2.0/디자인규�
 - **글꼴:** `fonts/`의 Inter·Pretendard와 동봉된 OFL 라이선스를 확인하고 설치합니다. Mac은 `~/Library/Fonts/`에 복사하고, Windows는 글꼴 파일을 우클릭해 설치합니다.
 - **슬라이드:** 규칙 문서의 슬라이드 절을 따릅니다. Python 도형 생성에는 `hbrl_components.py`와 아이콘 원본을 사용합니다.
 - **문서:** 규칙 문서의 문서 절에 적힌 A4 판형, 머리글, 여백, 본문·표·바닥글 치수를 적용합니다.
-- **색:** 강조 `#004BAE`, 짙은 면 `#000E2D`, 옅은 면 `#EFF3F6`, 본문 `#333333`, 작은 점 `#43C1C3`.
+- **색:** 강조 `#004BAE`, 슬라이드 짙은 면 `#14243F`, 문서 짙은 글 `#000E2D`, 옅은 면 `#EFF3F6`, 본문 `#333333`, 작은 점 `#43C1C3`.
 - **로고·로크업:** 원본 파일의 모양·색·비율·소속 문구를 바꾸지 않습니다. UNIST 엠블럼과 HBRLRG 로고를 레터헤드 머리에 함께 놓지 않습니다.
 
 ## 저장소 구성 · Contents
@@ -25,4 +25,4 @@ Create new work from the [design specification](design-system/v2.0/디자인규�
 - `design-system/v2.0/라이선스_장부.md` — 부품·서체 라이선스 기록
 - `web/` — 홈페이지에 적용하는 CSS·마크업 규칙
 
-The repository contains rules and source materials only; release assets do not include finished slide or document files. See the [latest release notes](../../releases/latest) and [design rules](design-system/v2.0/디자인규칙_확정안.md).
+The repository contains rules and source materials only; release assets do not include finished slide or document files. See the [latest release notes](https://github.com/hbrleelab/design/releases/latest) and [design rules](design-system/v2.0/디자인규칙_확정안.md).

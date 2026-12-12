@@ -31,3 +31,8 @@ HBRLRG 로고 패키지 (2026-09-03)
   심볼 높이 = 대문자 높이 x 1.3, 심볼-글자 간격 = 심볼 높이 x 0.25
   엮이는 지점의 틈새는 투명하게 뚫려 있어 어떤 배경 위에서도 매듭 구조가 유지됩니다.
   최소 사용 크기(권장): 가로형 너비 120 px / 25 mm, 심볼 단독 24 px / 6 mm
+
+
+UNIST official wordmark
+  unist-wordmark-onnavy.png                   Official white horizontal wordmark, alpha preserved
+  Source: embedded official UNIST media in the final Tanaka seminar deck, Dec 9 2026, ppt/media/image55.png. Preserve its artwork and aspect ratio.
