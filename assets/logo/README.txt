@@ -36,3 +36,8 @@ HBRLRG 로고 패키지 (2026-09-03)
 UNIST official wordmark
   unist-wordmark-onnavy.png                   Official white horizontal wordmark, alpha preserved
   Source: embedded official UNIST media in the final Tanaka seminar deck, Dec 9 2026, ppt/media/image55.png. Preserve its artwork and aspect ratio.
+
+
+Cover usage (2026-12-12 Tanaka deck render comparison)
+  hbrlrg-horizontal-reverse.png          Transparent reverse logo for DARK cover/background shapes.
+  hbrlrg-horizontal-reverse-on-navy.png Preview lockup with navy background; do not place this over a separate cover background.

@@ -3,7 +3,7 @@
       · 선 1.5 pt 하나(가는 선 0.75 pt) · 반경 9 pt(=18 px)·알약 · 아이콘 = Lucide 한 계열 22 pt · 글꼴 Inter(영)·Pretendard(한)
       · 짙은 남색 #14243F 덩어리는 표지·맺음·구분장·요약 마지막 줄에만.
 좌표는 모두 pt(16:9 = 960×540). 완성 견본은 저장소에 두지 않으며, 규칙 문서의 치수와 함수를 사용해 새 슬라이드에 생성한다.
-쓰는 법:  from hbrl_components import *;  takeaway(slide, 440, "Where noble metals go", "Ru–Ir alloy liners …")
+쓰는 법:  from hbrl_components import *; cover_background(slide); cover_logo(slide); takeaway(slide, 440, "Where noble metals go", "Ru–Ir alloy liners …")
 """
 import math, os
 from pptx.util import Pt
@@ -16,10 +16,24 @@ from lxml import etree
 BLUE, DARK, PARCH, INK, BODY, MUTED, HAIR, EMER, WHITE = "004BAE", "14243F", "EFF3F6", "111111", "333333", "666666", "E3E3E3", "43C1C3", "FFFFFF"
 SUB_ON_DARK = "CFD8E5"
 LW, R = 1.5, 9
+ASSETS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "logo"))
 ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "icons", "png")
 
 # ---------- 기본 ----------
 def rgb(h): return RGBColor.from_string(h)
+def cover_background(sl):
+    """표지·맺음·구분장 전체 배경을 DARK 직사각형으로 만든다.
+    반드시 다른 오브젝트보다 먼저 호출해 렌더러에서도 배경이 보이게 한다.
+    """
+    sh = box(sl, 0, 0, 960, 540, DARK)
+    tree = sl.shapes._spTree
+    tree.remove(sh._element)
+    tree.insert(2, sh._element)  # fixed as the back-most slide object
+    return sh
+def cover_logo(sl):
+    """투명 바탕의 HBRLRG 역상 원본을 표지 위치에 둔다."""
+    path = os.path.join(ASSETS, "hbrlrg-horizontal-reverse.png")
+    return sl.shapes.add_picture(path, Pt(50.228), Pt(46.228), width=Pt(117.264), height=Pt(34.593))
 def box(sl, x, y, w, h, fill=None, r=None, line=None, lw=LW, shape=None):
     """면·카드·선. 그림자 없음(p:style 제거). r = 모서리(pt), line = 테두리 색"""
     shp = shape or (MSO_SHAPE.ROUNDED_RECTANGLE if r else MSO_SHAPE.RECTANGLE)

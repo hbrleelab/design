@@ -11,7 +11,7 @@ Create new work from the [design specification](design-system/v2.0/디자인규�
 ## 학생 사용법 · Student use
 
 - **글꼴:** `fonts/`의 Inter·Pretendard와 동봉된 OFL 라이선스를 확인하고 설치합니다. Mac은 `~/Library/Fonts/`에 복사하고, Windows는 글꼴 파일을 우클릭해 설치합니다.
-- **슬라이드:** 규칙 문서의 슬라이드 절을 따릅니다. Python 도형 생성에는 `hbrl_components.py`와 아이콘 원본을 사용합니다.
+- **슬라이드:** 규칙 문서의 슬라이드 절을 따릅니다. 표지·맺음·구분장은 먼저 `cover_background(sl)`로 전체 배경을 만들고, `cover_logo(sl)`로 투명 HBRLRG 로고를 놓은 뒤 내용을 추가합니다. Python 도형 생성에는 `hbrl_components.py`와 아이콘 원본을 사용합니다.
 - **문서:** 규칙 문서의 문서 절에 적힌 A4 판형, 머리글, 여백, 본문·표·바닥글 치수를 적용합니다.
 - **색:** 강조 `#004BAE`, 슬라이드 짙은 면 `#14243F`, 문서 짙은 글 `#000E2D`, 옅은 면 `#EFF3F6`, 본문 `#333333`, 작은 점 `#43C1C3`.
 - **로고·로크업:** 원본 파일의 모양·색·비율·소속 문구를 바꾸지 않습니다. UNIST 엠블럼과 HBRLRG 로고를 레터헤드 머리에 함께 놓지 않습니다.
