@@ -1,6 +1,5 @@
-# 학생용 부품 템플릿 · Student component template
+# 슬라이드 부품 코드 · Slide component source
 
-- `hbrlrg-slide-components-v2.0.pptx` is the editable 9-slide starter. It retains the approved logos and affiliation lockup; all body text is neutral placeholder text and private research figures/data were removed.
-- Duplicate the needed slide, replace only placeholder text and add your own verified data or illustrations. Keep logo assets and affiliation wording unchanged.
-- For new shapes, import `hbrl_components.py`; its functions use the adjacent `../icons/png/` assets. Install Inter and Pretendard from the repository's `fonts/` folder first.
-- The original internal demonstration deck is not part of this public repository.
+이 폴더에는 규칙에 따라 편집 가능한 PowerPoint 도형을 생성하는 `hbrl_components.py`만 둡니다. 완성 견본 파일은 만들거나 배포하지 않습니다.
+
+`hbrl_components.py`의 함수를 새 프레젠테이션에 호출하고, 판형·색·글꼴·좌표·로고 사용은 상위의 `디자인규칙_확정안.md`를 따르세요. 아이콘은 `../icons/`의 원본을 사용합니다.

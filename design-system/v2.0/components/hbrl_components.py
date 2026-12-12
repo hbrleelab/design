@@ -2,7 +2,7 @@
 규칙: Apple 문법 + UNIST 팔레트(v6) · 강조색 #004BAE 하나 · 에메랄드 #43C1C3 은 점만 · 그림자·그라데이션 없음
       · 선 1.5 pt 하나(가는 선 0.75 pt) · 반경 9 pt(=18 px)·알약 · 아이콘 = Lucide 한 계열 22 pt · 글꼴 Inter(영)·Pretendard(한)
       · 짙은 남색 #000E2D 덩어리는 표지·맺음·구분장·요약 마지막 줄에만.
-좌표는 모두 pt(16:9 = 960×540). 견본 장은 `hbrlrg-slide-components-v2.0.pptx`(장 번호는 규칙 문서 참조).
+좌표는 모두 pt(16:9 = 960×540). 완성 견본은 저장소에 두지 않으며, 규칙 문서의 치수와 함수를 사용해 새 슬라이드에 생성한다.
 쓰는 법:  from hbrl_components import *;  takeaway(slide, 440, "Where noble metals go", "Ru–Ir alloy liners …")
 """
 import math, os

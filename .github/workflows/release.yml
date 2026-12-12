@@ -1,4 +1,4 @@
-name: Release templates
+name: Publish rules-only release
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '릴리스 버전 태그 (예: v1.1). 태그가 없으면 이 커밋에 새로 만듭니다.'
+        description: Release version tag (for example v2.0.5)
         required: true
         type: string
 
@@ -18,146 +18,66 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 오타로 이상한 태그가 생기는 것을 막습니다.
-      - name: Validate version
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          case "${{ inputs.version }}" in
-            v[0-9]*) ;;
-            *) echo "버전은 v + 숫자로 시작해야 합니다 (예: v1.1)"; exit 1 ;;
-          esac
-
-      - name: Resolve tag
+      - name: Resolve release version
         id: tag
-        run: echo "name=${{ inputs.version || github.ref_name }}" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install build dependencies
-        run: pip install --quiet python-pptx python-docx Pillow fonttools lxml
-
-      # Archivo is SIL OFL and lives in its own repository, so it is fetched at
-      # build time rather than committed here.
-      - name: Fetch fonts
+        shell: bash
         run: |
-          mkdir -p .fonts
-          archivo=https://raw.githubusercontent.com/Omnibus-Type/Archivo/master/fonts/ttf
-          for f in Regular Bold Italic BoldItalic; do
-            curl -fsSL -o ".fonts/Archivo-$f.ttf" "$archivo/Archivo-$f.ttf"
-          done
-          pretendard=https://raw.githubusercontent.com/orioncactus/pretendard/main/packages/pretendard/dist/public/static/alternative
-          for f in Regular Bold; do
-            curl -fsSL -o ".fonts/Pretendard-$f.ttf" "$pretendard/Pretendard-$f.ttf"
-          done
-          mkdir -p .fonts-docx
-          cp fonts/Inter-Regular.ttf fonts/Inter-SemiBold.ttf \
-             fonts/Pretendard-Regular.ttf fonts/Pretendard-SemiBold.ttf \
-             fonts/Pretendard-Bold.ttf .fonts-docx/
-          ls -la .fonts/
+          VERSION='${{ inputs.version || github.ref_name }}'
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected semantic version vX.Y.Z"; exit 1; }
+          echo "name=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Build Office templates
-        run: |
-          python3 tools/build_office.py office
-          scripts=.claude/skills/hbrlrg-design/scripts
-          for tone in dark light; do
-            python3 $scripts/embed_fonts.py \
-              "office/hbrlrg-slides-$tone.pptx" office/embedded.pptx .fonts
-            mv office/embedded.pptx "office/hbrlrg-slides-$tone.pptx"
-          done
-          for d in letterhead-kr letterhead-en plain-kr plain-en; do
-            python3 $scripts/embed_docx_fonts.py \
-              "office/hbrlrg-$d.docx" "office/embedded.docx" .fonts-docx
-            mv office/embedded.docx "office/hbrlrg-$d.docx"
-          done
-          ls -la office/
-
-      # Render the generated Word files with LibreOffice so the published
-      # references show the actual DOCX layout, not a separate reconstruction.
-      - name: Render Word templates to PDF
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils
-          mkdir -p "$HOME/.local/share/fonts"
-          cp fonts/Inter-Regular.ttf fonts/Inter-SemiBold.ttf \
-             fonts/Pretendard-Regular.ttf fonts/Pretendard-SemiBold.ttf \
-             fonts/Pretendard-Bold.ttf "$HOME/.local/share/fonts/"
-          fc-cache -f "$HOME/.local/share/fonts"
-          mkdir -p office/word-render-pdf /tmp/hbrlrg-lo-profile
-          for f in office/hbrlrg-letterhead-kr.docx office/hbrlrg-letterhead-en.docx \
-                   office/hbrlrg-plain-kr.docx office/hbrlrg-plain-en.docx; do
-            HOME=/tmp/hbrlrg-lo-profile libreoffice --headless \
-              -env:UserInstallation=file:///tmp/hbrlrg-lo-profile \
-              --convert-to pdf --outdir office/word-render-pdf "$f"
-          done
-          for f in office/word-render-pdf/*.pdf; do
-            info=$(pdfinfo "$f")
-            echo "$f"
-            echo "$info" | grep -E '^(Pages:|Page size:)'
-            echo "$info" | grep -Eq '^Pages:[[:space:]]+1$'
-            echo "$info" | grep -Eq '^Page size:[[:space:]]+[0-9.]+ x [0-9.]+ pts \(A4\)$'
-          done
-
-      # The poster measures its text against Archivo, so it is built after the
-      # fonts are fetched, and gets the same embedding as the slides.
-      - name: Build poster template
-        run: |
-          python3 tools/build_poster.py office --fonts .fonts
-          for f in office/hbrlrg-poster-*.pptx; do
-            python3 .claude/skills/hbrlrg-design/scripts/embed_fonts.py \
-              "$f" office/embedded.pptx .fonts
-            mv office/embedded.pptx "$f"
-          done
-
-      # A schema-invalid part is what makes Office offer "repair" instead of
-      # opening the file. v1.9 shipped one and an external recipient could not
-      # open the deck, so this now blocks the release rather than warning.
-      - name: Validate against ISO/IEC 29500 schemas
-        run: |
-          python3 .claude/skills/hbrlrg-design/scripts/qa_schema.py \
-            office/hbrlrg-slides-*.pptx office/hbrlrg-poster-*.pptx \
-            office/hbrlrg-*.docx \
-            components/hbrlrg-slide-components.pptx
-
-      - name: Package templates
-        run: zip -r hbrlrg-templates.zip documents slides mobile posters components design-system web assets office *.js README.md
-
-      # A release that fixes something needs a human explanation, not just a
-      # commit list. docs/release-notes/<version>.md is used when present.
-      - name: Collect release notes
-        id: notes
-        run: |
-          f="docs/release-notes/${{ steps.tag.outputs.name }}.md"
-          if [ -f "$f" ]; then echo "path=$f" >> "$GITHUB_OUTPUT"; fi
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.tag.outputs.name }}
-          body_path: ${{ steps.notes.outputs.path }}
-          append_body: true
-          files: |
-            hbrlrg-templates.zip
-            office/hbrlrg-slides-dark.pptx
-            office/hbrlrg-slides-light.pptx
-            components/hbrlrg-slide-components.pptx
-            office/hbrlrg-poster-*.pptx
-            office/hbrlrg-letterhead-kr.docx
-            office/hbrlrg-letterhead-en.docx
-            office/hbrlrg-plain-kr.docx
-            office/hbrlrg-plain-en.docx
-            office/word-render-pdf/*.pdf
-          generate_release_notes: true
-
-      - name: Verify Word release assets
+      - name: Publish release without binary samples
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "${{ steps.tag.outputs.name }}" --repo hbrleelab/design \
-            --json assets --jq '.assets[].name' | tee /tmp/hbrlrg-release-assets.txt
-          for name in hbrlrg-letterhead-kr.docx hbrlrg-letterhead-en.docx \
-                      hbrlrg-plain-kr.docx hbrlrg-plain-en.docx; do
-            grep -Fxq "$name" /tmp/hbrlrg-release-assets.txt
-          done
+          if gh release view "${{ steps.tag.outputs.name }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "${{ steps.tag.outputs.name }}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "${{ steps.tag.outputs.name }} — HBRLRG 디자인 규칙·원재료" \
+              --notes-file "docs/release-notes/${{ steps.tag.outputs.name }}.md"
+          else
+            gh release create "${{ steps.tag.outputs.name }}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "${{ steps.tag.outputs.name }} — HBRLRG 디자인 규칙·원재료" \
+              --notes-file "docs/release-notes/${{ steps.tag.outputs.name }}.md" \
+              --verify-tag
+          fi
+
+      - name: Remove finished samples from every release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          repo="$GITHUB_REPOSITORY"
+          removed=0
+          while IFS=$'\t' read -r release_id release_tag asset_id asset_name; do
+            [[ -n "$asset_id" ]] || continue
+            lower=$(printf '%s' "$asset_name" | tr '[:upper:]' '[:lower:]')
+            case "$lower" in
+              *.pptx|*.docx|hbrlrg-templates.zip)
+                gh api --method DELETE "repos/$repo/releases/assets/$asset_id"
+                printf 'removed\t%s\t%s\n' "$release_tag" "$asset_name" >> "$GITHUB_STEP_SUMMARY"
+                removed=$((removed+1))
+                ;;
+              *.pdf)
+                case "$lower" in
+                  hbrlrg-horizontal*.pdf|hbrlrg-symbol*.pdf) continue ;;
+                esac
+                gh api --method DELETE "repos/$repo/releases/assets/$asset_id"
+                printf 'removed\t%s\t%s\n' "$release_tag" "$asset_name" >> "$GITHUB_STEP_SUMMARY"
+                removed=$((removed+1))
+                ;;
+            esac
+          done < <(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[] as $r | $r.assets[]? | [$r.id,$r.tag_name,.id,.name] | @tsv')
+          echo "Historical binary sample assets removed: $removed" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify current release has no finished samples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=$(gh release view "${{ steps.tag.outputs.name }}" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          if printf '%s\n' "$assets" | grep -Ei '\.(pptx|docx|pdf)$|^hbrlrg-templates\.zip$'; then
+            echo "Finished sample asset remains on current release" >&2
+            exit 1
+          fi
+          echo "Current release contains no finished sample assets." >> "$GITHUB_STEP_SUMMARY"
