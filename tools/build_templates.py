@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build editable v2.0.8 draft office templates from the v2.0 rules and tokens."""
+"""Build editable office templates from the v2.0 rules and tokens."""
 from __future__ import annotations
 import hashlib, json, os, shutil, struct, sys, tempfile, zipfile, zlib, uuid
 from lxml import etree
@@ -435,11 +435,11 @@ def main():
     docs=[build_doc(lang,letter) for lang in ('ko','en') for letter in (True,False)]
     build_deck()
     manifest={
-      'version':'2.0.8-draft','rules':{'path':str(RULES.relative_to(ROOT)),'sha256':sha(RULES)},
+      'version':'2.0.9','rules':{'path':str(RULES.relative_to(ROOT)),'sha256':sha(RULES)},
       'tokens':{'path':str(TOKENS.relative_to(ROOT)),'sha256':sha(TOKENS)},
       'builder':{'path':'tools/build_templates.py','sha256':sha(__file__)},
       'assets':{p.relative_to(ROOT).as_posix():sha(p) for p in [ASSETS/'logo/hbrlrg-horizontal.png',ASSETS/'logo/hbrlrg-horizontal-reverse.png',ASSETS/'unist-emblem.png',ASSETS/'logo/unist-wordmark-onnavy.png',ASSETS/'cm-logo-onnavy.png']},
-      'outputs':{p.name:artifact_sha(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']}}
+      'outputs':{p.name:sha(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']}}
     (OUT/'template-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     print('\n'.join(str(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']))
 if __name__=='__main__': main()
