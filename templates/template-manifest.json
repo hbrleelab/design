@@ -10,7 +10,7 @@
   },
   "builder": {
     "path": "tools/build_templates.py",
-    "sha256": "63ab33ebef833a1349cc4a83419d596a4acb37e196b4866dd9ec868dbcd1dc11"
+    "sha256": "c0fd7df27c1690ef1881c251905be44da9f7b7bdc86ce7f5e7311eb6d5371188"
   },
   "assets": {
     "assets/logo/hbrlrg-horizontal.png": "ccf6f43dd8340e6b88cfb336360dc4917553cde83322766af6db25934b18b789",
@@ -20,10 +20,10 @@
     "assets/cm-logo-onnavy.png": "c88d3593a34178ac6cee3fb6131da4d289bc07401e5d74adfd73272fe506ead0"
   },
   "outputs": {
-    "hbrlrg-letter-ko-letterhead-v2.0.8.docx": "45c20e467644373f36b2b43f39ed3c2484babee1bb7e5c6631b1123c9345196f",
-    "hbrlrg-letter-ko-plain-v2.0.8.docx": "7cd3f6d106b79ab3cd3d98008b04277f49a4749f74ce9a47bdd25d4bbf9f60da",
-    "hbrlrg-letter-en-letterhead-v2.0.8.docx": "68521244f0dc57edd7eb83243dfdc2fe58f29cf4ecda13187edad7facd004589",
-    "hbrlrg-letter-en-plain-v2.0.8.docx": "1f7ebebe49a3a6d70af500ace1f7aec32145f9678dc058a2c3efd8fd914772ac",
-    "hbrlrg-slides-v2.0.8.pptx": "9b8506581f9a27a8c7ab017ff637e84d3ec26762ebd9a767e5a5d478bb99e9bd"
+    "hbrlrg-letter-ko-letterhead-v2.0.8.docx": "760c96ad538bc8894b63804377b20b4c2610b100725fc92877034b544b1e1d30",
+    "hbrlrg-letter-ko-plain-v2.0.8.docx": "8cea15ba9880f988596b1d72edb4efe3d306794ad1c226466c9327d725a40945",
+    "hbrlrg-letter-en-letterhead-v2.0.8.docx": "5083544f8b04ecbed56fde126412104e09737b725093a3afd627500761edcde5",
+    "hbrlrg-letter-en-plain-v2.0.8.docx": "f76ef82f16e109f57a47cc8c06b4bfd38634b5d0d6778a7b5322394dd18d2add",
+    "hbrlrg-slides-v2.0.8.pptx": "0fb8181bf971d65da6bf9a05f1759f56f479207504cbfa6826968f30a56c9df5"
   }
 }

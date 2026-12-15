@@ -26,14 +26,24 @@ S=TOK['slide']; D=TOK['document']
 BLUE=D['blue']; DARK=D['dark']; SLIDE_DARK=S['dark']; PARCH=D['parch']; INK='111111'; BODY='333333'; MUTED='666666'; HAIR='E3E3E3'; WHITE='FFFFFF'
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def artifact_sha(p):
-    p=Path(p)
-    if p.suffix.lower() not in ('.docx','.pptx'): return sha(p)
-    h=hashlib.sha256()
-    with zipfile.ZipFile(p) as z:
-        for name in sorted(z.namelist()):
-            h.update(name.encode('utf-8')); h.update(b'\0'); h.update(z.read(name)); h.update(b'\0')
-    return h.hexdigest()
+def normalize_office_archive(path):
+    """Write OOXML entries in a stable order with fixed ZIP metadata."""
+    path=Path(path)
+    tmp=path.with_suffix(path.suffix+'.normalized')
+    with zipfile.ZipFile(path, 'r') as src:
+        entries=[(name,src.read(name)) for name in sorted(src.namelist())]
+    with zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as dst:
+        dst.comment=b''
+        for name,data in entries:
+            info=zipfile.ZipInfo(name, date_time=(1980,1,1,0,0,0))
+            info.compress_type=zipfile.ZIP_DEFLATED
+            info.create_system=3
+            info.external_attr=(0o100644 << 16)
+            info.internal_attr=0
+            info.extra=b''
+            info.comment=b''
+            dst.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    tmp.replace(path)
 
 def harden_word_fonts(path, lang):
     """Patch only styles.xml and theme1.xml, preserving every other OOXML part byte-for-byte."""
@@ -434,6 +444,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     docs=[build_doc(lang,letter) for lang in ('ko','en') for letter in (True,False)]
     build_deck()
+    deck=OUT/'hbrlrg-slides-v2.0.8.pptx'
+    for office_file in docs+[deck]:
+        normalize_office_archive(office_file)
     manifest={
       'version':'2.0.9','rules':{'path':str(RULES.relative_to(ROOT)),'sha256':sha(RULES)},
       'tokens':{'path':str(TOKENS.relative_to(ROOT)),'sha256':sha(TOKENS)},
