@@ -1,0 +1,29 @@
+{
+  "version": "2.0.8-draft",
+  "rules": {
+    "path": "design-system/v2.0/디자인규칙_확정안.md",
+    "sha256": "277aba31cb8654e0be4e12cbe469762e33ad1d6925be336701a6d9ff9c858e81"
+  },
+  "tokens": {
+    "path": "design-system/v2.0/template-tokens.json",
+    "sha256": "be3bd7f29d052fd58d9ee33c95ed5625e1369f270e35b3aa07ff5e65f7393647"
+  },
+  "builder": {
+    "path": "tools/build_templates.py",
+    "sha256": "124dc75dd6bd1d77e483364a51fffba2280e72e25ffbc8766afae8c56e456e2d"
+  },
+  "assets": {
+    "assets/logo/hbrlrg-horizontal.png": "ccf6f43dd8340e6b88cfb336360dc4917553cde83322766af6db25934b18b789",
+    "assets/logo/hbrlrg-horizontal-reverse.png": "8be94eac11f6dce676c0adce3257e5afe98a3b086b2386ff7b6c9e689a219cd6",
+    "assets/unist-emblem.png": "57f6b35a386d75a7a2305a8c9c393ff4bee5bf87a43a2e16c93f6c3abd707b5e",
+    "assets/logo/unist-wordmark-onnavy.png": "95998370f3839867ddb07d4a406f19afbaeaf466a19cdf525e5aff8cea562b65",
+    "assets/cm-logo-onnavy.png": "c88d3593a34178ac6cee3fb6131da4d289bc07401e5d74adfd73272fe506ead0"
+  },
+  "outputs": {
+    "hbrlrg-letter-ko-letterhead-v2.0.8.docx": "f1d3e2ceb2504dbce8d46e21cc34f417317d597c0e1864757c9393ac890bbb6f",
+    "hbrlrg-letter-ko-plain-v2.0.8.docx": "1e40ee9f46a3b6999d9620e33636652e609cc094855690aa6d2754e483fd50c3",
+    "hbrlrg-letter-en-letterhead-v2.0.8.docx": "d35844a77355f97508567b1b95deb4496fcabecc78cb7a98b114a64a7e04e1e7",
+    "hbrlrg-letter-en-plain-v2.0.8.docx": "e91df0c9e74968bd9f18563dc0ab4446b88237b83c128b15db54ab88396d9d53",
+    "hbrlrg-slides-v2.0.8.pptx": "31bc554bc195260125afc3219e09ae1866f430a6acf595d90411b7a0c35473a7"
+  }
+}

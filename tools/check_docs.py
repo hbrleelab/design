@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Check that all four Word templates are valid A4 editable documents with correct header source."""
+from pathlib import Path
+from docx import Document
+from docx.shared import Mm
+from zipfile import ZipFile
+import xml.etree.ElementTree as ET
+import re, uuid, posixpath
+ROOT=Path(__file__).resolve().parents[1]; T=ROOT/'templates'
+EMU_PER_MM=36000
+WP='http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'
+A='http://schemas.openxmlformats.org/drawingml/2006/main'
+W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+P='http://schemas.openxmlformats.org/package/2006/relationships'
+CT='http://schemas.openxmlformats.org/package/2006/content-types'
+FILES=[
+ ('hbrlrg-letter-ko-letterhead-v2.0.8.docx',True,'ko'),
+ ('hbrlrg-letter-en-letterhead-v2.0.8.docx',True,'en'),
+ ('hbrlrg-letter-ko-plain-v2.0.8.docx',False,'ko'),
+ ('hbrlrg-letter-en-plain-v2.0.8.docx',False,'en'),
+]
+def main():
+    for name,letterhead,lang in FILES:
+        path=T/name; d=Document(path); s=d.sections[0]
+        assert abs(s.page_width-Mm(210))<400 and abs(s.page_height-Mm(297))<400, f'{name}: page is not A4 portrait'
+        assert abs(s.left_margin-Mm(18))<400 and abs(s.right_margin-Mm(18))<400, f'{name}: side margins mismatch'
+        body='\n'.join(p.text for p in d.paragraphs)
+        assert ('추천서' in body if lang=='ko' else 'Letter of Recommendation' in body), f'{name}: sample body/title missing'
+        header_blobs=[rel.target_part.blob for rel in d.sections[0].header.part.rels.values() if rel.reltype.endswith('/image')]
+        assert header_blobs, f'{name}: header logo/emblem missing'
+        emblem=(ROOT/'assets/unist-emblem.png').read_bytes(); hbrl=(ROOT/'assets/logo/hbrlrg-horizontal.png').read_bytes()
+        if letterhead:
+            assert emblem in header_blobs, f'{name}: official UNIST emblem missing from letterhead'
+            assert hbrl not in header_blobs, f'{name}: do not combine HBRLRG logo with the UNIST letterhead emblem'
+        else:
+            assert hbrl in header_blobs, f'{name}: HBRLRG horizontal lockup missing from plain document'
+            assert emblem not in header_blobs, f'{name}: plain header should not contain the UNIST emblem'
+        header_text='\n'.join(p.text for p in d.sections[0].header.paragraphs)+'\n'+'\n'.join(c.text for t in d.sections[0].header.tables for row in t.rows for c in row.cells)
+        if letterhead:
+            assert ('Professor' in header_text and 'Executive Editor' in header_text) if lang=='en' else ('반도체소재부품대학원 교수' in header_text and 'Executive Editor' in header_text), f'{name}: full letterhead identity block missing'
+        else:
+            assert 'Han-Bo-Ram Lee' not in header_text and 'Executive Editor' not in header_text and 'Professor' not in header_text, f'{name}: plain header repeats letterhead identity'
+        with ZipFile(path) as z:
+            for member in ('[Content_Types].xml','docProps/app.xml','docProps/core.xml','customXml/item1.xml','customXml/itemProps1.xml'):
+                raw=z.read(member)
+                assert not re.search(rb'<ns\d+:|xmlns:ns\d+=|\sns\d+:',raw), f'{name}: non-target package part {member} has rewritten namespace prefixes'
+            styles=ET.fromstring(z.read('word/styles.xml'))
+            ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
+            rfonts=styles.findall('.//w:rFonts',ns)
+            assert len(rfonts)>=60, f'{name}: expected explicit family on all Word styles'
+            for rf in rfonts:
+                assert not any(k.rsplit('}',1)[-1].lower().endswith('theme') for k in rf.attrib), f'{name}: theme font indirection remains'
+                attrs={k.rsplit('}',1)[-1]:v for k,v in rf.attrib.items()}
+                assert attrs.get('ascii')=='Inter' and attrs.get('hAnsi')=='Inter', f'{name}: Latin styles must explicitly use Inter'
+                assert attrs.get('eastAsia')=='Pretendard' and attrs.get('cs')=='Pretendard', f'{name}: East Asian style font mismatch'
+                assert 'hint' not in attrs, f'{name}: do not add a font hint (Miranda reference structure)'
+            for part in ('word/document.xml','word/header1.xml','word/footer1.xml','word/styles.xml'):
+                root=ET.fromstring(z.read(part))
+                assert not any('eastAsia' in e.attrib for e in root.findall('.//w:lang',ns)), f'{name}: explicit w:lang eastAsia may select a fallback font ({part})'
+            theme=ET.fromstring(z.read('word/theme/theme1.xml'))
+            for branch in ('majorFont','minorFont'):
+                font=theme.find('.//a:'+branch+'/a:ea',ns)
+                assert font is not None and font.get('typeface')=='Pretendard', f'{name}: theme font family mismatch'
+                hang=theme.find('.//a:'+branch+'/a:font[@script="Hang"]',ns)
+                assert hang is not None and hang.get('typeface')=='Pretendard', f'{name}: Hang theme font mismatch'
+            settings=ET.fromstring(z.read('word/settings.xml'))
+            setting_ns={'w':W}
+            assert settings.find('w:embedTrueTypeFonts',setting_ns).get('{%s}val'%W)=='true', f'{name}: embedded fonts not enabled'
+            assert settings.find('w:saveSubsetFonts',setting_ns).get('{%s}val'%W)=='false', f'{name}: full font embedding not enabled'
+            fonttable=ET.fromstring(z.read('word/fontTable.xml'))
+            fontrels=ET.fromstring(z.read('word/_rels/fontTable.xml.rels'))
+            relmap={r.get('Id'):r.get('Target') for r in fontrels.findall('{%s}Relationship'%P)}
+            required={('Inter','embedRegular','fonts/Inter-Regular.ttf'),('Inter','embedBold','fonts/Inter-SemiBold.ttf'),('Pretendard','embedRegular','fonts/Pretendard-Regular.ttf'),('Pretendard','embedBold','fonts/Pretendard-SemiBold.ttf')}
+            actual=set()
+            font_order=[]
+            for f in fonttable.findall('{%s}font'%W):
+                fam=f.get('{%s}name'%W)
+                if fam in ('Pretendard','Inter'):
+                    font_order.append(fam)
+                    assert f.find('{%s}charset'%W).get('{%s}val'%W)=='00', f'{name}: embedded font charset differs from Miranda reference'
+                    assert f.find('{%s}family'%W).get('{%s}val'%W)=='swiss', f'{name}: embedded font family class differs from Miranda reference'
+                    assert f.find('{%s}pitch'%W).get('{%s}val'%W)=='variable', f'{name}: embedded font pitch differs from Miranda reference'
+                for slot in ('embedRegular','embedBold'):
+                    node=f.find('{%s}%s'%(W,slot))
+                    if node is None: continue
+                    rid=node.get('{%s}id'%R); target=relmap.get(rid)
+                    assert target and target.endswith('.odttf'), f'{name}: embedded {fam} font relationship missing'
+                    key=node.get('{%s}fontKey'%W); guid=uuid.UUID(key.strip('{}'))
+                    raw=z.read(posixpath.normpath('word/'+target))
+                    original=bytearray(raw)
+                    for i in range(32): original[i]^=guid.bytes[::-1][i%16]
+                    srcfont={'Inter':{'embedRegular':'fonts/Inter-Regular.ttf','embedBold':'fonts/Inter-SemiBold.ttf'},'Pretendard':{'embedRegular':'fonts/Pretendard-Regular.ttf','embedBold':'fonts/Pretendard-SemiBold.ttf'}}[fam][slot]
+                    assert bytes(original)==(ROOT/srcfont).read_bytes(), f'{name}: embedded {fam} {slot} payload/key mismatch'
+                    actual.add((fam,slot,srcfont))
+            assert actual==required, f'{name}: expected embedded Inter/Pretendard regular+semibold, got {actual}'
+            assert font_order==['Pretendard','Inter'], f'{name}: embedded family order should match Miranda reference'
+            ctype=ET.fromstring(z.read('[Content_Types].xml'))
+            assert any(x.get('Extension')=='odttf' and x.get('ContentType')=='application/vnd.openxmlformats-officedocument.obfuscatedFont' for x in ctype.findall('{%s}Default'%CT)), f'{name}: obfuscated font content type missing'
+            header=ET.fromstring(z.read('word/header1.xml'))
+            grid=[int(x.get('{%s}w'%ns['w'])) for x in header.findall('.//w:tbl',ns)[0].findall('./w:tblGrid/w:gridCol',ns)]
+        if letterhead: assert grid==[1644,8220], f'{name}: letterhead header grid must be 1644/8220 twips, got {grid}'
+        else: assert len(grid)==3 and abs(sum(grid)-9865)<=1 and abs(grid[0]/56.6929-31.5)<.1, f'{name}: plain header grid must preserve logo slot and 174 mm width, got {grid}'
+        extents=[(int(e.get('cx')),int(e.get('cy'))) for e in header.findall('.//{%s}extent'%WP)]
+        anchors=header.findall('.//{%s}anchor'%WP)
+        assert len(anchors)==1, f'{name}: expected one page-anchored header rule/accent'
+        anchor=anchors[0]
+        posh=anchor.find('{%s}positionH'%WP); posv=anchor.find('{%s}positionV'%WP)
+        ax=int(posh.find('{%s}posOffset'%WP).text)/36000; ay=int(posv.find('{%s}posOffset'%WP).text)/36000
+        expected_x=18; expected_y=49.6 if letterhead else 18+25.4/72+31*708/2400+5
+        assert abs(ax-expected_x)<.01 and abs(ay-expected_y)<.01, f'{name}: header accent page coordinates mismatch: {ax},{ay}'
+        extent=anchor.find('{%s}extent'%WP)
+        assert abs(int(extent.get('cx'))/EMU_PER_MM-(174 if letterhead else 18))<.02, f'{name}: anchored rule width mismatch'
+        assert abs(int(extent.get('cy'))/EMU_PER_MM-(.74 if letterhead else 2*25.4/96))<.02, f'{name}: anchored rule height mismatch'
+        assert not header.findall('.//{%s}srcRect'%A), f'{name}: header mark is cropped in OOXML'
+        logo_cell=header.findall('.//w:tbl',ns)[0].findall('./w:tr/w:tc',ns)[0]
+        logo_p=logo_cell.find('./w:p',ns); spacing=logo_p.find('./w:pPr/w:spacing',ns)
+        required_mm=24.32 if letterhead else 31*708/2400
+        assert spacing is not None and spacing.get('{%s}lineRule'%ns['w'])=='exact' and float(spacing.get('{%s}line'%ns['w']))/56.6929>=required_mm-.03, f'{name}: image line box is shorter than the logo/emblem and may clip it'
+        if letterhead:
+            assert extents and abs(extents[0][0]/EMU_PER_MM-24.32)<.02 and abs(extents[0][1]/EMU_PER_MM-24.32)<.02, f'{name}: UNIST emblem must be a 24.32 mm square, got {extents[:1]}'
+        else:
+            assert extents and abs(extents[0][0]/EMU_PER_MM-31)<.02 and abs(extents[0][1]/EMU_PER_MM-(31*708/2400))<.02, f'{name}: HBRLRG logo must retain its source aspect ratio at 31 mm, got {extents[:1]}'
+        footer_text='\n'.join(p.text for p in d.sections[0].footer.paragraphs)+'\n'+'\n'.join(c.text for t in d.sections[0].footer.tables for row in t.rows for c in row.cells)
+        if letterhead: assert 'HBRL RESEARCH GROUP' in footer_text and 'UNIST' in footer_text, f'{name}: affiliation footer missing'
+        else: assert 'HBRL RESEARCH GROUP' in footer_text and 'UNIST' not in footer_text, f'{name}: plain footer should be compact HBRL only'
+        assert 'fictional' in d.core_properties.subject.lower() or '가상' in d.core_properties.subject, f'{name}: sample should be marked fictional'
+    print('check_docs: PASS (4 editable A4 documents; UNIST letterhead and HBRLRG plain headers are separate)')
+if __name__=='__main__': main()
