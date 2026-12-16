@@ -1,29 +1,30 @@
 {
-  "version": "2.0.9",
+  "version": "2.0.10",
   "rules": {
     "path": "design-system/v2.0/디자인규칙_확정안.md",
-    "sha256": "277aba31cb8654e0be4e12cbe469762e33ad1d6925be336701a6d9ff9c858e81"
+    "sha256": "56280a0bcc19355f7d34ddf30212ae424924f8bd4a23868ff027f7671ecf2844"
   },
   "tokens": {
     "path": "design-system/v2.0/template-tokens.json",
-    "sha256": "be3bd7f29d052fd58d9ee33c95ed5625e1369f270e35b3aa07ff5e65f7393647"
+    "sha256": "52cf6c43f307ea66fd0d6101703de7aa2cc282a263bcc6c435b12b7ec801ed7b"
   },
   "builder": {
     "path": "tools/build_templates.py",
-    "sha256": "c0fd7df27c1690ef1881c251905be44da9f7b7bdc86ce7f5e7311eb6d5371188"
+    "sha256": "f6d472f517f418d9ca9fcea26923f4653dbfb28864d1d43b2216cab7aa180e3d"
   },
   "assets": {
     "assets/logo/hbrlrg-horizontal.png": "ccf6f43dd8340e6b88cfb336360dc4917553cde83322766af6db25934b18b789",
+    "assets/logo/hbrlrg-horizontal-blue.png": "232954f08c737602e5cbb70f8f344aaf2338608e634e86fc5141d5f8a27afe71",
     "assets/logo/hbrlrg-horizontal-reverse.png": "8be94eac11f6dce676c0adce3257e5afe98a3b086b2386ff7b6c9e689a219cd6",
     "assets/unist-emblem.png": "57f6b35a386d75a7a2305a8c9c393ff4bee5bf87a43a2e16c93f6c3abd707b5e",
     "assets/logo/unist-wordmark-onnavy.png": "95998370f3839867ddb07d4a406f19afbaeaf466a19cdf525e5aff8cea562b65",
     "assets/cm-logo-onnavy.png": "c88d3593a34178ac6cee3fb6131da4d289bc07401e5d74adfd73272fe506ead0"
   },
   "outputs": {
-    "hbrlrg-letter-ko-letterhead-v2.0.8.docx": "760c96ad538bc8894b63804377b20b4c2610b100725fc92877034b544b1e1d30",
-    "hbrlrg-letter-ko-plain-v2.0.8.docx": "8cea15ba9880f988596b1d72edb4efe3d306794ad1c226466c9327d725a40945",
-    "hbrlrg-letter-en-letterhead-v2.0.8.docx": "5083544f8b04ecbed56fde126412104e09737b725093a3afd627500761edcde5",
-    "hbrlrg-letter-en-plain-v2.0.8.docx": "f76ef82f16e109f57a47cc8c06b4bfd38634b5d0d6778a7b5322394dd18d2add",
+    "hbrlrg-letter-ko-letterhead-v2.0.8.docx": "eda59699d593dca1bd4ced8a70bd25ee804624a84b04bcf19c6eb13ee3d5ddd0",
+    "hbrlrg-letter-ko-plain-v2.0.8.docx": "9194ebf66dd99ef523f89a061f33cc90aa6258a021c86783cebf90c432c884da",
+    "hbrlrg-letter-en-letterhead-v2.0.8.docx": "69c0681e35d9b587ee7c2b39ca134f8e0663f81ec9778c10a02fbc085f4fa5a9",
+    "hbrlrg-letter-en-plain-v2.0.8.docx": "c34e0f30e48e360dc56aba327a3db4e499bd143ab741c56cbd2dae78d18f09f9",
     "hbrlrg-slides-v2.0.8.pptx": "0fb8181bf971d65da6bf9a05f1759f56f479207504cbfa6826968f30a56c9df5"
   }
 }

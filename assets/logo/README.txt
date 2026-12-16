@@ -3,6 +3,7 @@ HBRLRG 로고 패키지 (2026-09-03)
 색상 — HBRLRG 디자인 시스템
   Navy  #14243F  RGB 20, 36, 63    CMYK 100 82 38 52
   Teal  #0EA79A  RGB 14, 167, 154  CMYK 94 0 48 4
+  밝은 바탕용 승인 파생색: Teal → Blue #004BAE (2026-12-15 교수님 확정). 원본 Teal/Navy 로고는 보존하며, 파생판은 청록 요소만 바꾸고 Navy #14243F와 형상·비율을 유지합니다.
   무채색 버전 #000000 (필요 시 아무 단색으로 치환 가능)
 
   CMYK 값 주의 — 2026-10-18 정정. 이전 값(Navy 68 43 0 75, Teal 92 0 8 35)은
@@ -22,6 +23,7 @@ HBRLRG 로고 패키지 (2026-09-03)
 파일
   print/*.pdf                                  인쇄용 벡터 (명함 등). RGB 와 CMYK 두 벌
   hbrlrg-horizontal-color / -mono / -reverse   가로형 (배경 투명). reverse는 어두운 배경용
+  hbrlrg-horizontal-blue.svg / .png            밝은 문서 바탕용 청록→#004BAE 파생판; 원본과 같은 투명도·비율
   hbrlrg-horizontal-reverse-on-navy            Navy 배경 포함 (슬라이드·미리보기용)
   hbrlrg-vertical-color / -mono                세로형 (배경 투명)
   hbrlrg-symbol-color / -mono / -reverse       심볼 단독 (배경 투명)

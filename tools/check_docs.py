@@ -29,18 +29,20 @@ def main():
         assert ('추천서' in body if lang=='ko' else 'Letter of Recommendation' in body), f'{name}: sample body/title missing'
         header_blobs=[rel.target_part.blob for rel in d.sections[0].header.part.rels.values() if rel.reltype.endswith('/image')]
         assert header_blobs, f'{name}: header logo/emblem missing'
-        emblem=(ROOT/'assets/unist-emblem.png').read_bytes(); hbrl=(ROOT/'assets/logo/hbrlrg-horizontal.png').read_bytes()
+        emblem=(ROOT/'assets/unist-emblem.png').read_bytes(); hbrl=(ROOT/'assets/logo/hbrlrg-horizontal.png').read_bytes(); hbrl_blue=(ROOT/'assets/logo/hbrlrg-horizontal-blue.png').read_bytes()
         if letterhead:
             assert emblem in header_blobs, f'{name}: official UNIST emblem missing from letterhead'
             assert hbrl not in header_blobs, f'{name}: do not combine HBRLRG logo with the UNIST letterhead emblem'
         else:
-            assert hbrl in header_blobs, f'{name}: HBRLRG horizontal lockup missing from plain document'
+            assert hbrl_blue in header_blobs, f'{name}: blue HBRLRG horizontal lockup missing from plain document'
             assert emblem not in header_blobs, f'{name}: plain header should not contain the UNIST emblem'
         header_text='\n'.join(p.text for p in d.sections[0].header.paragraphs)+'\n'+'\n'.join(c.text for t in d.sections[0].header.tables for row in t.rows for c in row.cells)
         if letterhead:
             assert ('Professor' in header_text and 'Executive Editor' in header_text) if lang=='en' else ('반도체소재부품대학원 교수' in header_text and 'Executive Editor' in header_text), f'{name}: full letterhead identity block missing'
         else:
             assert 'Han-Bo-Ram Lee' not in header_text and 'Executive Editor' not in header_text and 'Professor' not in header_text, f'{name}: plain header repeats letterhead identity'
+            assert 'https://hbrl-research.group' in header_text and 'hbrlee@unist.ac.kr' in header_text, f'{name}: plain contact block must show full homepage URL and email'
+            assert '052-217-3218' not in header_text, f'{name}: plain contact block must omit phone number'
         with ZipFile(path) as z:
             for member in ('[Content_Types].xml','docProps/app.xml','docProps/core.xml','customXml/item1.xml','customXml/itemProps1.xml'):
                 raw=z.read(member)
@@ -103,27 +105,40 @@ def main():
         else: assert len(grid)==3 and abs(sum(grid)-9865)<=1 and abs(grid[0]/56.6929-31.5)<.1, f'{name}: plain header grid must preserve logo slot and 174 mm width, got {grid}'
         extents=[(int(e.get('cx')),int(e.get('cy'))) for e in header.findall('.//{%s}extent'%WP)]
         anchors=header.findall('.//{%s}anchor'%WP)
-        assert len(anchors)==1, f'{name}: expected one page-anchored header rule/accent'
-        anchor=anchors[0]
+        assert len(anchors)==(1 if letterhead else 2), f'{name}: expected page-anchored header rule and, for plain documents, logo'
+        anchor=next(a for a in anchors if abs(int(a.find('{%s}extent'%WP).get('cx'))/EMU_PER_MM-174)<.02)
         posh=anchor.find('{%s}positionH'%WP); posv=anchor.find('{%s}positionV'%WP)
         ax=int(posh.find('{%s}posOffset'%WP).text)/36000; ay=int(posv.find('{%s}posOffset'%WP).text)/36000
-        expected_x=18; expected_y=49.6 if letterhead else 18+25.4/72+31*708/2400+5
+        line_h_mm=.5*25.4/72
+        expected_x=18; expected_y=(50.0 if letterhead else 33.32)-line_h_mm/2
         assert abs(ax-expected_x)<.01 and abs(ay-expected_y)<.01, f'{name}: header accent page coordinates mismatch: {ax},{ay}'
         extent=anchor.find('{%s}extent'%WP)
-        assert abs(int(extent.get('cx'))/EMU_PER_MM-(174 if letterhead else 18))<.02, f'{name}: anchored rule width mismatch'
-        assert abs(int(extent.get('cy'))/EMU_PER_MM-(.74 if letterhead else 2*25.4/96))<.02, f'{name}: anchored rule height mismatch'
+        assert abs(int(extent.get('cx'))/EMU_PER_MM-174)<.02, f'{name}: anchored rule width mismatch'
+        assert abs(int(extent.get('cy'))/EMU_PER_MM-line_h_mm)<.02, f'{name}: anchored rule height mismatch'
         assert not header.findall('.//{%s}srcRect'%A), f'{name}: header mark is cropped in OOXML'
         logo_cell=header.findall('.//w:tbl',ns)[0].findall('./w:tr/w:tc',ns)[0]
         logo_p=logo_cell.find('./w:p',ns); spacing=logo_p.find('./w:pPr/w:spacing',ns)
-        required_mm=24.32 if letterhead else 31*708/2400
+        if not letterhead:
+            assert logo_p.find('./w:pPr/w:ind',ns) is None, f'{name}: page-anchored logo must not use an inline left indent'
+            logo_anchor=next(a for a in anchors if abs(int(a.find('{%s}extent'%WP).get('cx'))/EMU_PER_MM-31)<.02)
+            logo_h=logo_anchor.find('{%s}positionH'%WP); logo_v=logo_anchor.find('{%s}positionV'%WP)
+            lx=int(logo_h.find('{%s}posOffset'%WP).text)/EMU_PER_MM; ly=int(logo_v.find('{%s}posOffset'%WP).text)/EMU_PER_MM
+            assert abs(lx-15.41667)<.01 and abs(ly-18.49)<.01, f'{name}: logo page anchor mismatch: {lx},{ly}'
+            logo_extent=logo_anchor.find('{%s}extent'%WP)
+            assert abs(int(logo_extent.get('cy'))/EMU_PER_MM-(31*708/2400))<.02, f'{name}: anchored logo aspect ratio mismatch'
+            right_cell=header.findall('.//w:tbl',ns)[0].findall('./w:tr/w:tc',ns)[-1]
+            contact_p=right_cell.find('./w:p',ns)
+            contact_spacing=contact_p.find('./w:pPr/w:spacing',ns)
+            assert contact_spacing is None or contact_spacing.get('{%s}before'%ns['w']) in (None,'0'), f'{name}: contacts must not rely on negative paragraph spacing'
+        required_mm=25.22 if letterhead else 31*708/2400
         assert spacing is not None and spacing.get('{%s}lineRule'%ns['w'])=='exact' and float(spacing.get('{%s}line'%ns['w']))/56.6929>=required_mm-.03, f'{name}: image line box is shorter than the logo/emblem and may clip it'
         if letterhead:
-            assert extents and abs(extents[0][0]/EMU_PER_MM-24.32)<.02 and abs(extents[0][1]/EMU_PER_MM-24.32)<.02, f'{name}: UNIST emblem must be a 24.32 mm square, got {extents[:1]}'
+            assert extents and abs(extents[0][0]/EMU_PER_MM-25.22)<.02 and abs(extents[0][1]/EMU_PER_MM-25.22)<.02, f'{name}: UNIST emblem must be a 25.22 mm square, got {extents[:1]}'
         else:
-            assert extents and abs(extents[0][0]/EMU_PER_MM-31)<.02 and abs(extents[0][1]/EMU_PER_MM-(31*708/2400))<.02, f'{name}: HBRLRG logo must retain its source aspect ratio at 31 mm, got {extents[:1]}'
+            assert any(abs(x/EMU_PER_MM-31)<.02 and abs(y/EMU_PER_MM-(31*708/2400))<.02 for x,y in extents), f'{name}: HBRLRG logo must retain its source aspect ratio at 31 mm, got {extents}'
         footer_text='\n'.join(p.text for p in d.sections[0].footer.paragraphs)+'\n'+'\n'.join(c.text for t in d.sections[0].footer.tables for row in t.rows for c in row.cells)
-        if letterhead: assert 'HBRL RESEARCH GROUP' in footer_text and 'UNIST' in footer_text, f'{name}: affiliation footer missing'
-        else: assert 'HBRL RESEARCH GROUP' in footer_text and 'UNIST' not in footer_text, f'{name}: plain footer should be compact HBRL only'
+        assert 'HBRL RESEARCH GROUP' in footer_text and 'UNIST' in footer_text, f'{name}: two-line affiliation footer missing'
+        assert not d.sections[0].footer.tables, f'{name}: A footer uses gray text lines, not a navy band/table'
         assert 'fictional' in d.core_properties.subject.lower() or '가상' in d.core_properties.subject, f'{name}: sample should be marked fictional'
     print('check_docs: PASS (4 editable A4 documents; UNIST letterhead and HBRLRG plain headers are separate)')
 if __name__=='__main__': main()

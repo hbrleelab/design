@@ -63,6 +63,9 @@ jobs:
             templates/hbrlrg-letter-en-letterhead-v2.0.8.docx \
             templates/hbrlrg-letter-ko-plain-v2.0.8.docx \
             templates/hbrlrg-letter-en-plain-v2.0.8.docx \
-            templates/README.md --repo "$GITHUB_REPOSITORY" --clobber
+            templates/README.md \
+            design-system/v2.0/디자인규칙_확정안.md \
+            assets/logo/hbrlrg-horizontal-blue.png \
+            assets/logo/hbrlrg-horizontal-blue.svg --repo "$GITHUB_REPOSITORY" --clobber
           gh release view "${{ steps.tag.outputs.name }}" --repo "$GITHUB_REPOSITORY" --json assets \
             --jq '.assets[].name' | tee -a "$GITHUB_STEP_SUMMARY"

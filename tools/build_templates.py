@@ -23,7 +23,7 @@ OUT=Path(os.environ.get('HBRLRG_TEMPLATE_OUT', ROOT/'templates'))
 ASSETS=ROOT/'assets'
 TOK=json.loads(TOKENS.read_text())
 S=TOK['slide']; D=TOK['document']
-BLUE=D['blue']; DARK=D['dark']; SLIDE_DARK=S['dark']; PARCH=D['parch']; INK='111111'; BODY='333333'; MUTED='666666'; HAIR='E3E3E3'; WHITE='FFFFFF'
+BLUE=D['blue']; DARK=D['dark']; SLIDE_DARK=S['dark']; PARCH=D['parch']; INK='111111'; BODY='333333'; MUTED='666666'; HAIR='E3E3E3'; HEADER_RULE=D['header_rule_color']; WHITE='FFFFFF'
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def normalize_office_archive(path):
@@ -192,51 +192,18 @@ def no_table_borders(table):
         e=OxmlElement('w:'+edge); e.set(qn('w:val'),'nil'); borders.append(e)
     tblPr.append(borders)
 
-def make_dot_png():
-    """Create a tiny antialiased teal dot for the letterhead rule in temp storage."""
-    size=96; scale=4; center=(size-1)/2; radius=size*.43; rgba=bytes.fromhex(S['emerald'])
-    rows=[]
-    for y in range(size):
-        row=bytearray([0])
-        for x in range(size):
-            covered=0
-            for sy in range(scale):
-                for sx in range(scale):
-                    dx=x+(sx+.5)/scale-center; dy=y+(sy+.5)/scale-center
-                    covered += dx*dx+dy*dy <= radius*radius
-            row.extend(rgba); row.append(round(255*covered/(scale*scale)))
-        rows.append(bytes(row))
-    def chunk(kind,data): return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
-    png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',size,size,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows),9))+chunk(b'IEND',b'')
-    path=Path(tempfile.gettempdir())/'hbrlrg-design-template-dot.png'; path.write_bytes(png); return path
-
 def make_rule_png(letterhead):
-    """Rasterize the thin header rule at 1200 dpi for precise page placement."""
+    """Rasterize the same 0.5 pt full-width gray separator for both document types."""
     dpi=1200; scale=dpi/25.4
-    width_mm=174 if letterhead else 18
-    height_mm=.74 if letterhead else 2*25.4/96
+    width_mm=174
+    height_mm=D['header_rule_pt']*25.4/72
     w=round(width_mm*scale); h=round(height_mm*scale)
-    pixels=bytearray(4*w*h)
-    def paint(x,y,color):
-        i=(y*w+x)*4; pixels[i:i+4]=bytes((*color,255))
-    if letterhead:
-        gray=bytes.fromhex(HAIR); blue=bytes.fromhex(BLUE); teal=bytes.fromhex(S['emerald'])
-        cy=.30*scale; gray_half=.75/72*25.4/2*scale; blue_half=1.2/72*25.4/2*scale
-        for y in range(h):
-            for x in range(w):
-                if abs((y+.5)-cy)<=gray_half: paint(x,y,gray)
-                if x<round(12*scale) and abs((y+.5)-cy)<=blue_half: paint(x,y,blue)
-                dx=(x+.5)-13.76*scale; dy=(y+.5)-.44*scale
-                if dx*dx+dy*dy <= (.30*scale)**2: paint(x,y,teal)
-    else:
-        blue=bytes.fromhex(BLUE); line_h=2*25.4/96*scale
-        for y in range(h):
-            if abs((y+.5)-h/2)<=line_h/2:
-                for x in range(w): paint(x,y,blue)
+    rgba=bytes((*bytes.fromhex(HEADER_RULE),255))
+    pixels=bytearray(rgba*w*h)
     def chunk(kind,data): return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
     raw=b''.join(b'\0'+pixels[y*w*4:(y+1)*w*4] for y in range(h))
     png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw,9))+chunk(b'IEND',b'')
-    path=Path(tempfile.gettempdir())/('hbrlrg-letterhead-rule.png' if letterhead else 'hbrlrg-plain-accent.png')
+    path=Path(tempfile.gettempdir())/'hbrlrg-document-header-rule.png'
     path.write_bytes(png); return path
 
 def anchor_picture(run, x_mm, y_mm, width_mm, height_mm):
@@ -287,53 +254,49 @@ def header_block(doc, lang, letterhead):
     no_table_borders(table)
     left,right=table.rows[0].cells[0],table.rows[0].cells[-1]
     for c,w in zip(table.rows[0].cells,widths): c.width=w
-    left.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP; right.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
+    left.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    right.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
     for c in table.rows[0].cells:
         set_cell_margins(c)
         cp=c.paragraphs[0]; cp.paragraph_format.space_before=Pt(0); cp.paragraph_format.space_after=Pt(0)
     left.text=''
     p=left.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.LEFT; p.paragraph_format.space_after=Pt(0)
-    p.paragraph_format.space_before=Pt(3.54 if letterhead else 0)
+    p.paragraph_format.space_before=Pt((D['letterhead_emblem_y_mm']-sec.header_distance.mm)*72/25.4 if letterhead else 0)
     # Word/LibreOffice clips inline pictures when the paragraph has a shorter exact line box.
-    p.paragraph_format.line_spacing=Mm(24.32 if letterhead else 31*708/2400)
+    p.paragraph_format.line_spacing=Mm(D['letterhead_emblem_box_mm'] if letterhead else 31*708/2400)
     if letterhead:
-        p.add_run().add_picture(str(ASSETS/'unist-emblem.png'),width=Mm(24.32),height=Mm(24.32))
+        p.add_run().add_picture(str(ASSETS/'unist-emblem.png'),width=Mm(D['letterhead_emblem_box_mm']),height=Mm(D['letterhead_emblem_box_mm']))
     else:
-        p.add_run().add_picture(str(ASSETS/'logo/hbrlrg-horizontal.png'),width=Mm(31))
-    right.text=''; p=right.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.RIGHT; p.paragraph_format.space_after=Pt(0); p.paragraph_format.line_spacing=1.0
+        run=p.add_run(); run.add_picture(str(ROOT/D['plain_header_logo_asset']),width=Mm(D['plain_header_logo_width_mm']))
+        # Position the logo relative to the page; negative paragraph spacing did not move it in Office.
+        anchor_picture(run,D['plain_header_logo_anchor_x_mm'],D['plain_header_logo_anchor_y_mm'],D['plain_header_logo_width_mm'],31*708/2400)
+    right.text=''; p=right.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.RIGHT; p.paragraph_format.space_after=Pt(0); p.paragraph_format.line_spacing=Pt(9.2) if not letterhead else 1.0
     if letterhead and lang=='en': lines=[('Han-Bo-Ram Lee',24,INK,False),('Professor, Graduate School of Semiconductor Materials & Devices Engineering',9.2,DARK,False),('Ulsan National Institute of Science and Technology (UNIST)',9.2,DARK,False),('052-217-3218, hbrlee@unist.ac.kr, https://hbrl-research.group',7.4,MUTED,False),('Executive Editor, Chemistry of Materials, ACS Publications',8.2,DARK,False),('(919) 650-1459, (202) 350-3293, lee-office@cm.acs.org, http://pubs.acs.org/journal/cmatex',6.8,MUTED,False)]
     elif letterhead: lines=[('이한보람',24,INK,False),('울산과학기술원(UNIST) 반도체소재부품대학원 교수',9.2,DARK,False),('052-217-3218, hbrlee@unist.ac.kr, https://hbrl-research.group',7.4,MUTED,False),('Executive Editor, Chemistry of Materials, ACS Publications',8.2,DARK,False),('(919) 650-1459, (202) 350-3293, lee-office@cm.acs.org, http://pubs.acs.org/journal/cmatex',6.8,MUTED,False)]
-    elif lang=='en': lines=[('052-217-3218 · hbrlee@unist.ac.kr',8.2,MUTED,False),('hbrl-research.group',8.2,MUTED,False)]
-    else: lines=[('052-217-3218 · hbrlee@unist.ac.kr',8.2,MUTED,False),('hbrl-research.group',8.2,MUTED,False)]
+    elif lang=='en': lines=[('https://hbrl-research.group',D['plain_header_contact_pt'],D['plain_header_contact_color'],False),('hbrlee@unist.ac.kr',D['plain_header_contact_pt'],D['plain_header_contact_color'],False)]
+    else: lines=[('https://hbrl-research.group',D['plain_header_contact_pt'],D['plain_header_contact_color'],False),('hbrlee@unist.ac.kr',D['plain_header_contact_pt'],D['plain_header_contact_color'],False)]
     p.clear()
     for i,(txt,sz,col,bold) in enumerate(lines):
         if i: p.add_run().add_break()
-        r=p.add_run(txt); set_font(r,'Inter' if lang=='en' or i>=3 else 'Pretendard',sz,col,bold)
+        r=p.add_run(txt); set_font(r,'Inter' if not letterhead or lang=='en' or i>=3 else 'Pretendard',sz,col,bold)
     # These decorative rules are anchored to the page, not flowing table rows:
     # Word/LibreOffice otherwise add default cell line-height and move both the
     # rule and the body down by several millimetres.
     p=h.add_paragraph(); p.paragraph_format.space_before=Pt(0); p.paragraph_format.space_after=Pt(0); p.paragraph_format.line_spacing=Pt(1)
-    line_path=make_rule_png(letterhead); line_w=174 if letterhead else 18; line_h=.74 if letterhead else 2*25.4/96
-    line_y=49.60 if letterhead else 18+25.4/72+31*708/2400+5
+    line_path=make_rule_png(letterhead); line_w=174; line_h=D['header_rule_pt']*25.4/72
+    line_center=D['letterhead_rule_y_mm'] if letterhead else D['plain_header_rule_y_mm']
+    line_y=line_center-line_h/2
     run=p.add_run(); run.add_picture(str(line_path),width=Mm(line_w),height=Mm(line_h))
     anchor_picture(run,18,line_y,line_w,line_h)
     sec.top_margin=Mm(58.1); sec.bottom_margin=Mm(24.73); sec.left_margin=Mm(18); sec.right_margin=Mm(18)
 
 def footer_block(doc, lang, letterhead):
     f=doc.sections[0].footer; f.is_linked_to_previous=False
-    if not letterhead:
-        doc.sections[0].footer_distance=Mm(8)
-        f.paragraphs[0].paragraph_format.line_spacing=Pt(1)
-        f.paragraphs[0].paragraph_format.space_after=Pt(0)
-        table=f.add_table(rows=1,cols=1,width=Mm(174)); no_table_borders(table)
-        cell=table.cell(0,0); tcPr=cell._tc.get_or_add_tcPr(); shd=OxmlElement('w:shd'); shd.set(qn('w:fill'),DARK); tcPr.append(shd); set_cell_margins(cell,top=170,start=227,bottom=170,end=227)
-        p=cell.paragraphs[0]; p.paragraph_format.space_after=Pt(0); p.paragraph_format.line_spacing=Pt(10.08)
-        r=p.add_run('HBRL RESEARCH GROUP  ·  hbrl-research.group'); set_font(r,'Inter',7.2,WHITE)
-        return
+    doc.sections[0].footer_distance=Mm(24.73)
     p=f.paragraphs[0]; p.paragraph_format.space_after=Pt(0); p.paragraph_format.space_before=Pt(0); p.paragraph_format.line_spacing=Pt(1)
-    border(p,'top',HAIR,'6','0'); p.add_run(' ').font.size=Pt(1)
-    p=add_paragraph(f, 'HBRL RESEARCH GROUP · GRADUATE SCHOOL OF SEMICONDUCTOR MATERIALS & DEVICES ENGINEERING',6.6,'Inter',MUTED,after=0,line=9,align=WD_ALIGN_PARAGRAPH.CENTER)
-    p=add_paragraph(f, 'UNIST (ULSAN NATIONAL INSTITUTE OF SCIENCE AND TECHNOLOGY)',6.6,'Inter',MUTED,after=0,line=9,align=WD_ALIGN_PARAGRAPH.CENTER)
+    border(p,'top',HAIR,'4','0'); p.add_run(' ').font.size=Pt(1)
+    p=add_paragraph(f, 'HBRL RESEARCH GROUP · GRADUATE SCHOOL OF SEMICONDUCTOR MATERIALS & DEVICES ENGINEERING',6.6,'Inter',MUTED,after=0,line=9,align=WD_ALIGN_PARAGRAPH.LEFT)
+    p=add_paragraph(f, 'UNIST (ULSAN NATIONAL INSTITUTE OF SCIENCE AND TECHNOLOGY)',6.6,'Inter',MUTED,after=0,line=9,align=WD_ALIGN_PARAGRAPH.LEFT)
 
 def build_doc(lang, letterhead):
     doc=Document(); sec=doc.sections[0]
@@ -448,10 +411,10 @@ def main():
     for office_file in docs+[deck]:
         normalize_office_archive(office_file)
     manifest={
-      'version':'2.0.9','rules':{'path':str(RULES.relative_to(ROOT)),'sha256':sha(RULES)},
+      'version':TOK['version'],'rules':{'path':str(RULES.relative_to(ROOT)),'sha256':sha(RULES)},
       'tokens':{'path':str(TOKENS.relative_to(ROOT)),'sha256':sha(TOKENS)},
       'builder':{'path':'tools/build_templates.py','sha256':sha(__file__)},
-      'assets':{p.relative_to(ROOT).as_posix():sha(p) for p in [ASSETS/'logo/hbrlrg-horizontal.png',ASSETS/'logo/hbrlrg-horizontal-reverse.png',ASSETS/'unist-emblem.png',ASSETS/'logo/unist-wordmark-onnavy.png',ASSETS/'cm-logo-onnavy.png']},
+      'assets':{p.relative_to(ROOT).as_posix():sha(p) for p in [ASSETS/'logo/hbrlrg-horizontal.png',ASSETS/'logo/hbrlrg-horizontal-blue.png',ASSETS/'logo/hbrlrg-horizontal-reverse.png',ASSETS/'unist-emblem.png',ASSETS/'logo/unist-wordmark-onnavy.png',ASSETS/'cm-logo-onnavy.png']},
       'outputs':{p.name:sha(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']}}
     (OUT/'template-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     print('\n'.join(str(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']))

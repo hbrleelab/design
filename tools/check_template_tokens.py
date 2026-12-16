@@ -13,22 +13,23 @@ def main():
         require('#'+value)
     require('960 × 540 pt')
     require('58.10 mm')
-    require('49.90 mm')
+    require('y=50.00 mm')
     require('272.27 mm')
-    require('24.32 × 24.32 mm')
-    require('31.76 mm')
-    require('아래 5 mm')
-    require('y=32.50 mm')
+    require('25.22 mm')
+    require('#D8DEE7')
+    require('hbrl-research.group')
     require('17.2 pt')
     assert s['width_pt']==960 and s['height_pt']==540
     assert d['page_mm']==[210,297] and d['margin_mm']==18
-    assert d['letterhead_body_top_mm']==58.1 and d['header_rule_y_mm']==49.9 and d['footer_rule_y_mm']==272.27
+    assert d['letterhead_body_top_mm']==58.1 and d['letterhead_rule_y_mm']==50.0 and d['plain_header_rule_y_mm']==33.32 and d['footer_rule_y_mm']==272.27
     assert d['body_pt']==10.5 and d['body_leading_pt']==17.2
-    assert d['letterhead_emblem_box_mm']==24.32 and d['letterhead_emblem_x_mm']==18 and d['letterhead_emblem_y_mm']==19.59
+    assert d['letterhead_emblem_box_mm']==25.22 and d['letterhead_emblem_x_mm']==18 and d['letterhead_emblem_y_mm']==19.22
     assert d['letterhead_table_logo_slot_mm']==29 and d['plain_header_logo_width_mm']==31 and d['plain_header_logo_slot_mm']==31.5 and d['plain_header_contact_gap_mm']==12
-    assert d['letterhead_rule_dot_x_mm']==31.76 and d['letterhead_rule_dot_y_mm']==50.04 and d['letterhead_rule_dot_mm']==0.6
-    assert d['letterhead_rule_strip_top_mm']==49.6 and d['letterhead_rule_strip_height_mm']==0.74
-    assert d['plain_header_accent_width_mm']==18 and d['plain_header_accent_height_px']==2 and d['plain_header_gap_mm']==5
-    assert d['plain_header_accent_x_mm']==18 and d['plain_header_accent_y_mm']==32.5
+    assert d['plain_header_logo_asset']=='assets/logo/hbrlrg-horizontal-blue.png'
+    assert d['plain_header_logo_anchor_x_mm']==15.41667 and d['plain_header_logo_anchor_y_mm']==18.49
+    assert d['header_rule_color']=='D8DEE7' and d['header_rule_pt']==0.5
+    assert d['letterhead_rule_y_mm']==50.0 and d['plain_header_rule_y_mm']==33.32
+    assert d['plain_header_contact_lines']==['https://hbrl-research.group','hbrlee@unist.ac.kr']
+    assert d['plain_header_contact_pt']==7.4 and d['plain_header_contact_color']=='666666'
     print('check_template_tokens: PASS (tokens agree with documented dimensions and palette)')
 if __name__=='__main__': main()

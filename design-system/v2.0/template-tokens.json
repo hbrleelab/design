@@ -1,5 +1,5 @@
 {
-  "version": "2.0.8-draft",
+  "version": "2.0.10",
   "source_rules": "design-system/v2.0/디자인규칙_확정안.md",
   "slide": {
     "width_pt": 960,
@@ -15,38 +15,41 @@
     "font_ko": "Pretendard"
   },
   "document": {
-    "page_mm": [210, 297],
+    "page_mm": [
+      210,
+      297
+    ],
     "margin_mm": 18,
     "letterhead_body_top_mm": 58.1,
     "body_width_mm": 174,
     "body_pt": 10.5,
     "body_leading_pt": 17.2,
     "paragraph_after_pt": 11.7,
-    "letterhead_emblem_box_mm": 24.32,
+    "letterhead_emblem_box_mm": 25.22,
     "letterhead_emblem_x_mm": 18,
-    "letterhead_emblem_y_mm": 19.59,
+    "letterhead_emblem_y_mm": 19.22,
     "letterhead_table_logo_slot_mm": 29,
+    "plain_header_logo_asset": "assets/logo/hbrlrg-horizontal-blue.png",
     "plain_header_logo_width_mm": 31,
     "plain_header_logo_slot_mm": 31.5,
     "plain_header_contact_gap_mm": 12,
-    "header_rule_y_mm": 49.9,
-    "letterhead_rule_strip_top_mm": 49.6,
-    "letterhead_rule_strip_height_mm": 0.74,
-    "letterhead_rule_blue_width_mm": 12,
-    "letterhead_rule_blue_pt": 1.2,
-    "letterhead_rule_dot_x_mm": 31.76,
-    "letterhead_rule_dot_y_mm": 50.04,
-    "letterhead_rule_dot_mm": 0.6,
-    "plain_header_accent_width_mm": 18,
-    "plain_header_accent_height_px": 2,
-    "plain_header_gap_mm": 5,
-    "plain_header_accent_x_mm": 18,
-    "plain_header_accent_y_mm": 32.5,
+    "header_rule_color": "D8DEE7",
+    "header_rule_pt": 0.5,
+    "letterhead_rule_y_mm": 50.0,
+    "plain_header_rule_y_mm": 33.32,
+    "plain_header_contact_lines": [
+      "https://hbrl-research.group",
+      "hbrlee@unist.ac.kr"
+    ],
+    "plain_header_contact_pt": 7.4,
+    "plain_header_contact_color": "666666",
     "footer_rule_y_mm": 272.27,
     "blue": "004BAE",
     "dark": "000E2D",
     "parch": "EFF3F6",
     "font_en": "Inter",
-    "font_ko": "Pretendard"
+    "font_ko": "Pretendard",
+    "plain_header_logo_anchor_x_mm": 15.41667,
+    "plain_header_logo_anchor_y_mm": 18.49
   }
 }
