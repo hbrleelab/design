@@ -31,7 +31,9 @@ def main():
     assert [x['marker'] for x in bullet['levels']]==['■','–','○']
     assert [x['marker_color'] for x in bullet['levels']]==['004BAE','626975','626975']
     assert all(x['text_color']=='333333' for x in bullet['levels'])
-    assert bullet['levels'][0]['space_before_pt']==8 and bullet['use_fourth_level'] is False
+    assert [(x['space_before_pt'],x['space_after_pt']) for x in bullet['levels']]==[(8,1),(0,1),(0,1)]
+    assert all(x['hanging_mm']==6.35 and 'mark_raise_pt' not in x for x in bullet['levels'])
+    assert bullet['use_fourth_level'] is False
     require('HBRL Bullet 1 Parent')
     require('세 단계 모두 본문색')
     sb=s['bullet_list']

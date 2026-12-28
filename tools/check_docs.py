@@ -33,13 +33,21 @@ def main():
             assert len(levels)==3, f'{name}: expected three bullet levels'
             assert [l.find('{%s}lvlText'%W).get('{%s}val'%W) for l in levels]==['■','–','○'], f'{name}: bullet markers differ'
             assert [l.find('{%s}rPr/{%s}color'%(W,W)).get('{%s}val'%W) for l in levels]==['004BAE','626975','626975'], f'{name}: marker colors differ'
-            assert [l.find('{%s}rPr/{%s}position'%(W,W)).get('{%s}val'%W) for l in levels]==['2','4','2'], f'{name}: marker vertical alignment differs'
-            assert int(levels[0].find('{%s}pPr/{%s}spacing'%(W,W)).get('{%s}before'%W))==160, f'{name}: top-level group gap must be 8 pt'
+            assert all(l.find('{%s}rPr/{%s}position'%(W,W)) is None for l in levels), f'{name}: raised markers render as small superscripts in LibreOffice'
+            tags=[n.tag for n in nr]; assert tags.index('{%s}num'%W)>max(i for i,t in enumerate(tags) if t=='{%s}abstractNum'%W), f'{name}: abstractNum must precede num'
             assert [l.find('{%s}pPr/{%s}ind'%(W,W)).get('{%s}left'%W) for l in levels]==['360','720','1080'], f'{name}: bullet indent steps differ'
             style_ids={st.get('{%s}styleId'%W) for st in sr.findall('.//{%s}style'%W)}
             assert {'HBRLBullet1','HBRLBullet2','HBRLBullet3','HBRLBullet1Parent'} <= style_ids, f'{name}: named bullet styles missing'
             parent=sr.find('.//{%s}style[@{%s}styleId="HBRLBullet1Parent"]'%(W,W))
             assert parent is not None and parent.find('{%s}rPr/{%s}b'%(W,W)) is not None, f'{name}: parent-with-children style must be semibold'
+            nums={n.get('{%s}numId'%W):n.find('{%s}abstractNumId'%W).get('{%s}val'%W) for n in nr.findall('{%s}num'%W)}
+            absts={a.get('{%s}abstractNumId'%W):a for a in nr.findall('{%s}abstractNum'%W)}
+            for sid,lev,before in (('HBRLBullet1',0,'160'),('HBRLBullet2',1,'0'),('HBRLBullet3',2,'0'),('HBRLBullet1Parent',0,'160'),('ListNumber',0,'160')):
+                ppr=sr.find('.//{%s}style[@{%s}styleId="%s"]/{%s}pPr'%(W,W,sid,W)); sp=ppr.find('{%s}spacing'%W); ind=ppr.find('{%s}ind'%W)
+                assert (sp.get('{%s}before'%W),sp.get('{%s}after'%W))==(before,'20'), f'{name}: {sid} spacing must be set on the style'
+                assert (ind.get('{%s}left'%W),ind.get('{%s}hanging'%W))==(str(360*(lev+1)),'360'), f'{name}: {sid} marker must start on its left line'
+                linked=absts[nums[ppr.find('{%s}numPr/{%s}numId'%(W,W)).get('{%s}val'%W)]].findall('{%s}lvl'%W)[lev].find('{%s}pStyle'%W)
+                assert linked is not None and linked.get('{%s}val'%W)==sid, f'{name}: {sid} is not linked to its list level'
         assert abs(s.page_width-Mm(210))<400 and abs(s.page_height-Mm(297))<400, f'{name}: page is not A4 portrait'
         assert abs(s.left_margin-Mm(18))<400 and abs(s.right_margin-Mm(18))<400, f'{name}: side margins mismatch'
         body='\n'.join(p.text for p in d.paragraphs)

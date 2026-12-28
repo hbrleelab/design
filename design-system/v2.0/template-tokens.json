@@ -84,10 +84,10 @@
           "text_color": "333333",
           "font_size_pt": 10.5,
           "left_indent_mm": 6.35,
-          "hanging_mm": 4.23,
+          "hanging_mm": 6.35,
           "space_before_pt": 8,
-          "space_after_pt": 0,
-          "mark_raise_pt": 1
+          "space_after_pt": 1,
+          "line_pt": 17.2
         },
         {
           "marker": "–",
@@ -95,10 +95,10 @@
           "text_color": "333333",
           "font_size_pt": 10,
           "left_indent_mm": 12.7,
-          "hanging_mm": 4.23,
+          "hanging_mm": 6.35,
           "space_before_pt": 0,
-          "space_after_pt": 0,
-          "mark_raise_pt": 2
+          "space_after_pt": 1,
+          "line_pt": 16
         },
         {
           "marker": "○",
@@ -106,10 +106,10 @@
           "text_color": "333333",
           "font_size_pt": 9.5,
           "left_indent_mm": 19.05,
-          "hanging_mm": 4.23,
+          "hanging_mm": 6.35,
           "space_before_pt": 0,
-          "space_after_pt": 0,
-          "mark_raise_pt": 1
+          "space_after_pt": 1,
+          "line_pt": 15.5
         }
       ],
       "max_level": 3,
@@ -118,7 +118,8 @@
       "use_fourth_level": false,
       "numbered_list_nesting": "Start nested bullets at HBRL Bullet 2; HBRL Bullet 3 is the next level; continue the numbered list afterward.",
       "parent_style": "HBRL Bullet 1 Parent (use only when the level-1 item has child items)",
-      "tab_navigation": "Tab demotes; Shift+Tab promotes at paragraph start"
+      "tab_navigation": "Tab demotes; Shift+Tab promotes at paragraph start",
+      "numbered_style": "List Number (same left line and spacing as level 1)"
     }
   }
 }

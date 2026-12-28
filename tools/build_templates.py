@@ -64,7 +64,7 @@ def harden_word_fonts(path, lang):
                     rpr=st.find('{%s}rPr'%W)
                     if rpr is None: rpr=etree.SubElement(st,'{%s}rPr'%W)
                     rf=rpr.find('{%s}rFonts'%W)
-                    if rf is None: rf=etree.SubElement(rpr,'{%s}rFonts'%W)
+                    if rf is None: rf=etree.Element('{%s}rFonts'%W); rpr.insert(0,rf)
                 for rf in root.xpath('.//w:rFonts',namespaces=ns):
                     for key,val in [('ascii',latin),('hAnsi',latin),('eastAsia',east),('cs',east)]: rf.set('{%s}%s'%(W,key),val)
                     rf.attrib.pop('{%s}hint'%W,None)
@@ -357,7 +357,7 @@ def add_bullet_list_styles(doc,lang):
     text_colors=[item['text_color'] for item in bullet_cfg]
     sizes=[round(item['font_size_pt']*2) for item in bullet_cfg]
     left_twips=[round(item['left_indent_mm']*56.6929) for item in bullet_cfg]
-    hanging_twips=round(bullet_cfg[0]['hanging_mm']*56.6929)
+    hanging_twips=[round(item['hanging_mm']*56.6929) for item in bullet_cfg]
     for level in range(3):
         lvl=OxmlElement('w:lvl'); lvl.set(q('ilvl'),str(level))
         for tag,val in [('start','1'),('numFmt','bullet')]:
@@ -368,8 +368,8 @@ def add_bullet_list_styles(doc,lang):
         jc=OxmlElement('w:lvlJc'); jc.set(q('val'),'left'); lvl.append(jc)
         ppr=OxmlElement('w:pPr')
         tabs=OxmlElement('w:tabs'); tab=OxmlElement('w:tab'); tab.set(q('val'),'num'); tab.set(q('pos'),str(left_twips[level])); tabs.append(tab); ppr.append(tabs)
-        ind=OxmlElement('w:ind'); ind.set(q('left'),str(left_twips[level])); ind.set(q('hanging'),str(hanging_twips)); ppr.append(ind)
-        spacing=OxmlElement('w:spacing'); spacing.set(q('before'),str(round(bullet_cfg[level]['space_before_pt']*20))); spacing.set(q('after'),str(round(bullet_cfg[level]['space_after_pt']*20))); ppr.append(spacing)
+        ind=OxmlElement('w:ind'); ind.set(q('left'),str(left_twips[level])); ind.set(q('hanging'),str(hanging_twips[level]))
+        spacing=OxmlElement('w:spacing'); spacing.set(q('before'),str(round(bullet_cfg[level]['space_before_pt']*20))); spacing.set(q('after'),str(round(bullet_cfg[level]['space_after_pt']*20))); ppr.append(spacing); ppr.append(ind)
         lvl.append(ppr)
         rpr=OxmlElement('w:rPr')
         fonts=OxmlElement('w:rFonts')
@@ -377,13 +377,44 @@ def add_bullet_list_styles(doc,lang):
         rpr.append(fonts)
         color=OxmlElement('w:color'); color.set(q('val'),colors[level]); rpr.append(color)
         sz=OxmlElement('w:sz'); sz.set(q('val'),str(sizes[level])); rpr.append(sz)
-        pos=OxmlElement('w:position'); pos.set(q('val'),str(round(bullet_cfg[level]['mark_raise_pt']*2))); rpr.append(pos)
+        # No w:position here: LibreOffice renders raised list markers as small
+        # superscripts. The glyphs already sit at mid-height on the baseline.
         lvl.append(rpr); abstract.append(lvl)
-    numbering.append(abstract)
+    # CT_Numbering requires every abstractNum before the first num.
+    # A list level can be linked to one style only, so the semibold parent style
+    # gets its own copy of the list. Without that link its marker is not drawn.
+    from copy import deepcopy
+    parent_abstract=deepcopy(abstract)
+    abstract.set(q('abstractNumId'),str(abstract_id+1))
+    for i,lvl in enumerate(parent_abstract.findall(q('lvl'))):
+        link=lvl.find(q('pStyle'))
+        if i==0: link.set(q('val'),'HBRLBullet1Parent')
+        else: lvl.remove(link)
+    first_num=numbering.find(q('num'))
+    for node in (parent_abstract,abstract):
+        if first_num is None: numbering.append(node)
+        else: first_num.addprevious(node)
     num=OxmlElement('w:num'); num.set(q('numId'),str(num_id))
+    absref=OxmlElement('w:abstractNumId'); absref.set(q('val'),str(abstract_id+1)); num.append(absref); numbering.append(num)
+    parent_num_id=num_id+1
+    num=OxmlElement('w:num'); num.set(q('numId'),str(parent_num_id))
     absref=OxmlElement('w:abstractNumId'); absref.set(q('val'),str(abstract_id)); num.append(absref); numbering.append(num)
     # Named paragraph styles are visible in Word's style menu. Applying level 1
     # starts a native list; Tab demotes and Shift+Tab promotes at paragraph start.
+    # Spacing and indents are written on each style because Normal's 11.7 pt
+    # paragraph gap would otherwise win over the numbering-level values.
+    def list_format(style,level,list_id=None):
+        cfg=bullet_cfg[level]; pf=style.paragraph_format
+        ppr=style._element.get_or_add_pPr()
+        for old in ppr.findall(q('contextualSpacing')): ppr.remove(old)
+        if list_id is not None:
+            numpr=ppr.get_or_add_numPr()
+            for old in list(numpr): numpr.remove(old)
+            ilvl=OxmlElement('w:ilvl'); ilvl.set(q('val'),str(level)); numpr.append(ilvl)
+            nref=OxmlElement('w:numId'); nref.set(q('val'),str(list_id)); numpr.append(nref)
+        pf.space_before=Pt(cfg['space_before_pt']); pf.space_after=Pt(cfg['space_after_pt'])
+        pf.line_spacing=Pt(cfg['line_pt'])
+        ind=ppr.get_or_add_ind(); ind.set(q('left'),str(left_twips[level])); ind.set(q('hanging'),str(hanging_twips[level]))
     for level in range(3):
         name=f'HBRL Bullet {level+1}'
         try: style=doc.styles[name]
@@ -393,21 +424,17 @@ def add_bullet_list_styles(doc,lang):
         style.font.size=Pt(sizes[level]/2)
         style.font.color.rgb=RGBColor.from_string(text_colors[level])
         style._element.rPr.rFonts.set(qn('w:eastAsia'),'Pretendard' if lang=='ko' else 'Inter')
-        ppr=style._element.get_or_add_pPr()
-        numpr=ppr.find(q('numPr'))
-        if numpr is None: numpr=OxmlElement('w:numPr'); ppr.append(numpr)
-        ilvl=OxmlElement('w:ilvl'); ilvl.set(q('val'),str(level)); numpr.append(ilvl)
-        nref=OxmlElement('w:numId'); nref.set(q('val'),str(num_id)); numpr.append(nref)
+        list_format(style,level,num_id)
     parent_name='HBRL Bullet 1 Parent'
     try: parent_style=doc.styles[parent_name]
     except KeyError: parent_style=doc.styles.add_style(parent_name,WD_STYLE_TYPE.PARAGRAPH)
-    parent_style.base_style=doc.styles['HBRL Bullet 1']
+    parent_style.base_style=doc.styles['Normal']
+    parent_style.font.size=Pt(sizes[0]/2)
+    parent_style.font.color.rgb=RGBColor.from_string(text_colors[0])
     parent_style.font.bold=True
-    ppr=parent_style._element.get_or_add_pPr()
-    numpr=ppr.find(q('numPr'))
-    if numpr is None: numpr=OxmlElement('w:numPr'); ppr.append(numpr)
-    ilvl=OxmlElement('w:ilvl'); ilvl.set(q('val'),'0'); numpr.append(ilvl)
-    nref=OxmlElement('w:numId'); nref.set(q('val'),str(num_id)); numpr.append(nref)
+    list_format(parent_style,0,parent_num_id)
+    # Word's built-in numbered list shares level 1's left line and spacing.
+    number_style=doc.styles['List Number']; list_format(number_style,0)
 
 def add_shape(slide,typ,x,y,w,h,fill,line=None):
     sh=slide.shapes.add_shape(typ,PptInches(x/72),PptInches(y/72),PptInches(w/72),PptInches(h/72))

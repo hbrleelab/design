@@ -2,15 +2,15 @@
   "version": "2.0.11",
   "rules": {
     "path": "design-system/v2.0/디자인규칙_확정안.md",
-    "sha256": "e80b3caf449b3502e691a1690f0564ae931c2946755e17f06e41cc0c24fadd2c"
+    "sha256": "9a92c4cc8f7d21df8f6da258112317b41fc3298cbf068481025133021d6677f1"
   },
   "tokens": {
     "path": "design-system/v2.0/template-tokens.json",
-    "sha256": "b521b15fc1f10eb7646429aeda3eaf167982cb11cc5cb81a4dee610a91de6aa2"
+    "sha256": "5bbc3f52bcf9857c9d251be81229b49f08d3436799b548da9d85238616054039"
   },
   "builder": {
     "path": "tools/build_templates.py",
-    "sha256": "e88b829ff012d0fb1c6bdba4b1a2385b9038a1437e603762e43013ed5cc9d910"
+    "sha256": "03f74c43efff77a66e608af4c6cc9d0b684119466495a75a537492f9f5e452a1"
   },
   "assets": {
     "assets/logo/hbrlrg-horizontal.png": "ccf6f43dd8340e6b88cfb336360dc4917553cde83322766af6db25934b18b789",
@@ -21,10 +21,10 @@
     "assets/cm-logo-onnavy.png": "c88d3593a34178ac6cee3fb6131da4d289bc07401e5d74adfd73272fe506ead0"
   },
   "outputs": {
-    "hbrlrg-letter-ko-letterhead-v2.0.11.docx": "0a9ff7c59b0e950f902c93d66c92dc34be16cf88739c1753358cc4c069d9f8e9",
-    "hbrlrg-letter-ko-plain-v2.0.11.docx": "81f68ca3a60f1e6cd1eb21a9228952c26ea6c1e5adf10e2547725cea709bd109",
-    "hbrlrg-letter-en-letterhead-v2.0.11.docx": "f9292fc5192f2cff03130c8bf24cdab78e8f6ca925b1e3bbb758e938dfdf36c2",
-    "hbrlrg-letter-en-plain-v2.0.11.docx": "11f44c958c5cc265e604d4d051e6ac4023f01e7638af853a981fc7bb31a6a23a",
+    "hbrlrg-letter-ko-letterhead-v2.0.11.docx": "4bcaf841b72a980f162a614d8f55452953911b409e834c2916ba1271ccf0662f",
+    "hbrlrg-letter-ko-plain-v2.0.11.docx": "34515c18b19c5cd1d7b151aa861e5fda5afeb06777b8631a59441d7c3a46b4ea",
+    "hbrlrg-letter-en-letterhead-v2.0.11.docx": "71737ebe4f524b82f4468ddcd839a41eeeeef49797601e6fc71afbc51500e684",
+    "hbrlrg-letter-en-plain-v2.0.11.docx": "7cf4315abe94d5931258e4c84190f102756caf62b2c7e6f4ce8b91505aee3e24",
     "hbrlrg-slides-v2.0.11.pptx": "092fceac7b0516bbbe4efb9c3aae21b4002b4c42adc87c983803d93442fa0a43"
   }
 }
