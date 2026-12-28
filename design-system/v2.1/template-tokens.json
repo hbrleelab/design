@@ -1,0 +1,376 @@
+{
+  "version": "2.1.0",
+  "source_rules": "design-system/v2.1/디자인규칙_확정안.md",
+  "slide": {
+    "width_pt": 960,
+    "height_pt": 540,
+    "dark": "14243F",
+    "blue": "004BAE",
+    "doc_dark": "000E2D",
+    "parch": "EFF3F6",
+    "emerald": "43C1C3",
+    "subtitle": "CFD8E5",
+    "hairline": "E3E3E3",
+    "font_en": "Inter",
+    "font_ko": "Pretendard",
+    "muted": "666666",
+    "emerald_max_diameter_pt": 6,
+    "cover_topic_rule_color": "1C3570",
+    "source_line_pt": [
+      7,
+      8
+    ],
+    "source_line_color": "666666",
+    "footer": {
+      "zone_top_pt": 492,
+      "text_top_pt": 500,
+      "text_height_pt": 18,
+      "text_size_pt": 8,
+      "text_color": "666666",
+      "right_pt": 900,
+      "bottom_clearance_pt": 22,
+      "source_line_position": "one line above footer zone",
+      "logo_asset": "assets/logo/hbrlrg-horizontal-blue.png",
+      "logo_x_pt": 54.92,
+      "logo_y_pt": 500,
+      "logo_width_pt": 61.02,
+      "logo_height_pt": 18,
+      "logo_ink_left_pt": 60,
+      "logo_coordinate_system": "PNG image box including transparent margins; visible alpha ink left aligns to x=60 pt"
+    },
+    "link_color_light": "004BAE",
+    "link_color_dark": "4F94EC",
+    "link_underline": true,
+    "table": {
+      "header_fill": "EFF3F6",
+      "header_text": "004BAE",
+      "rule_color": "E3E3E3",
+      "rule_pt": 0.75,
+      "vertical_rules": false,
+      "cell_box_rules": false
+    },
+    "bullet_list": {
+      "markers": [
+        "•",
+        "–"
+      ],
+      "marker_colors": [
+        "004BAE",
+        "666666"
+      ],
+      "marker_scale": [
+        1.25,
+        1.0
+      ],
+      "text_color": "333333",
+      "font_size_pt": [
+        13,
+        12
+      ],
+      "indent_pt": [
+        0,
+        16
+      ],
+      "hanging_pt": 16,
+      "space_before_pt": [
+        8,
+        2
+      ],
+      "line_percent": 120,
+      "max_level": 2
+    }
+  },
+  "document": {
+    "page_mm": [
+      210,
+      297
+    ],
+    "letterhead_body_top_mm": 58.1,
+    "body_width_mm": 174,
+    "body_pt": 10.5,
+    "body_leading_pt": 17.2,
+    "paragraph_after_pt": 11.7,
+    "letterhead_emblem_box_mm": 25.22,
+    "letterhead_emblem_x_mm": 18,
+    "letterhead_emblem_y_mm": 19.22,
+    "letterhead_table_logo_slot_mm": 29,
+    "plain_header_logo_asset": "assets/logo/hbrlrg-horizontal-blue.png",
+    "plain_header_logo_width_mm": 31,
+    "plain_header_logo_slot_mm": 31.5,
+    "plain_header_contact_gap_mm": 12,
+    "header_rule_color": "D8DEE7",
+    "header_rule_pt": 0.5,
+    "letterhead_rule_y_mm": 50.0,
+    "plain_header_rule_y_mm": 33.32,
+    "plain_header_contact_lines": [
+      "https://hbrl-research.group",
+      "hbrlee@unist.ac.kr"
+    ],
+    "plain_header_contact_pt": 7.4,
+    "plain_header_contact_color": "666666",
+    "footer_rule_y_mm": 272.27,
+    "blue": "004BAE",
+    "dark": "000E2D",
+    "parch": "EFF3F6",
+    "font_en": "Inter",
+    "font_ko": "Pretendard",
+    "plain_header_logo_anchor_x_mm": 15.41667,
+    "plain_header_logo_anchor_y_mm": 18.49,
+    "left_right_margin_mm": 18,
+    "vertical_content_bounds": "Use fixed header/body/footer anchors; no generic 18 mm top/bottom margin token.",
+    "font_sizes_pt": {
+      "date": 10,
+      "recipient": 10,
+      "kicker": 8,
+      "title": 13,
+      "greeting": 11,
+      "body": 10.5,
+      "closing": 11,
+      "letterhead_affiliation": 9,
+      "letterhead_contact_primary": 7,
+      "letterhead_role": 8,
+      "letterhead_contact_secondary": 6.5,
+      "plain_contact": 7,
+      "footer": 6.5
+    },
+    "footer_rule_pt": 0.5,
+    "footer_rule_color": "E3E3E3",
+    "table": {
+      "rule_pt": 0.75,
+      "rule_color": "E3E3E3",
+      "head_pt": 9,
+      "body_pt": 9.5,
+      "line_pt": 14
+    },
+    "link_color_light": "004BAE",
+    "link_color_dark": "4F94EC",
+    "link_underline": true,
+    "bullet_list": {
+      "levels": [
+        {
+          "marker": "•",
+          "marker_color": "004BAE",
+          "text_color": "333333",
+          "font_size_pt": 10.5,
+          "left_indent_mm": 6.35,
+          "hanging_mm": 6.35,
+          "space_before_pt": 8,
+          "space_after_pt": 1,
+          "line_pt": 17.2,
+          "marker_scale": 1.25
+        },
+        {
+          "marker": "–",
+          "marker_color": "666666",
+          "text_color": "333333",
+          "font_size_pt": 10,
+          "left_indent_mm": 12.7,
+          "hanging_mm": 6.35,
+          "space_before_pt": 0,
+          "space_after_pt": 1,
+          "line_pt": 16,
+          "marker_scale": 1.0
+        },
+        {
+          "marker": "◦",
+          "marker_color": "666666",
+          "text_color": "333333",
+          "font_size_pt": 9.5,
+          "left_indent_mm": 19.05,
+          "hanging_mm": 6.35,
+          "space_before_pt": 0,
+          "space_after_pt": 1,
+          "line_pt": 15.5,
+          "marker_scale": 1.15
+        }
+      ],
+      "max_level": 3,
+      "font_en": "Inter",
+      "font_ko": "Pretendard",
+      "use_fourth_level": false,
+      "numbered_list_nesting": "Start nested bullets at HBRL Bullet 2; HBRL Bullet 3 is the next level; continue the numbered list afterward.",
+      "parent_style": "HBRL Bullet 1 Parent (use only when the level-1 item has child items)",
+      "tab_navigation": "Tab demotes; Shift+Tab promotes at paragraph start",
+      "numbered_style": "List Number (same left line and spacing as level 1)"
+    },
+    "link_color": "004BAE",
+    "footer_distance_mm": 17.97,
+    "body_margin_top_mm": 56.85,
+    "plain_header_contact_before_pt": 3.45,
+    "letterhead_line_pitch_pt": {
+      "ko": [
+        28,
+        12.4,
+        12,
+        11,
+        9.8
+      ],
+      "en": [
+        25,
+        10.4,
+        10.3,
+        10.3,
+        10,
+        9.4
+      ]
+    },
+    "sample_letter_gaps_pt": [
+      10.9,
+      11.8,
+      10.5,
+      8.1
+    ],
+    "margin_mm": 18,
+    "margin_scope": "left_right_only; vertical body and footer use dedicated anchors"
+  },
+  "bullet_list": {
+    "slide": {
+      "markers": [
+        "•",
+        "–"
+      ],
+      "marker_colors": [
+        "004BAE",
+        "666666"
+      ],
+      "marker_scale": [
+        1.25,
+        1.0
+      ],
+      "text_color": "333333",
+      "font_size_pt": [
+        13,
+        12
+      ],
+      "indent_pt": [
+        0,
+        16
+      ],
+      "hanging_pt": 16,
+      "space_before_pt": [
+        8,
+        2
+      ],
+      "line_percent": 120,
+      "max_level": 2
+    },
+    "document": {
+      "levels": [
+        {
+          "marker": "•",
+          "marker_color": "004BAE",
+          "text_color": "333333",
+          "font_size_pt": 10.5,
+          "left_indent_mm": 6.35,
+          "hanging_mm": 6.35,
+          "space_before_pt": 8,
+          "space_after_pt": 1,
+          "line_pt": 17.2,
+          "marker_scale": 1.25
+        },
+        {
+          "marker": "–",
+          "marker_color": "666666",
+          "text_color": "333333",
+          "font_size_pt": 10,
+          "left_indent_mm": 12.7,
+          "hanging_mm": 6.35,
+          "space_before_pt": 0,
+          "space_after_pt": 1,
+          "line_pt": 16,
+          "marker_scale": 1.0
+        },
+        {
+          "marker": "◦",
+          "marker_color": "666666",
+          "text_color": "333333",
+          "font_size_pt": 9.5,
+          "left_indent_mm": 19.05,
+          "hanging_mm": 6.35,
+          "space_before_pt": 0,
+          "space_after_pt": 1,
+          "line_pt": 15.5,
+          "marker_scale": 1.15
+        }
+      ],
+      "max_level": 3,
+      "font_en": "Inter",
+      "font_ko": "Pretendard",
+      "use_fourth_level": false,
+      "numbered_list_nesting": "Start nested bullets at HBRL Bullet 2; HBRL Bullet 3 is the next level; continue the numbered list afterward.",
+      "parent_style": "HBRL Bullet 1 Parent (use only when the level-1 item has child items)",
+      "tab_navigation": "Tab demotes; Shift+Tab promotes at paragraph start",
+      "numbered_style": "List Number (same left line and spacing as level 1)"
+    },
+    "rule": "Filled circle, short en dash, hollow circle; marker only distinguishes level; text remains BODY."
+  },
+  "web": {
+    "font_en": "Inter",
+    "font_ko": "Pretendard",
+    "body_px": [
+      16,
+      18
+    ],
+    "color_tokens": {
+      "blue": "004BAE",
+      "dark": "14243F",
+      "doc_dark": "000E2D",
+      "parch": "EFF3F6",
+      "white": "FFFFFF",
+      "ink": "111111",
+      "body": "333333",
+      "muted": "666666",
+      "hair": "E3E3E3",
+      "emerald": "43C1C3",
+      "blue_on_dark": "4F94EC",
+      "blue_on_dark_hover": "7DB1F2"
+    },
+    "card_radius_px": 12,
+    "card_shadow": "none",
+    "link_color_light": "004BAE",
+    "link_color_dark": "4F94EC",
+    "link_underline": true,
+    "button_light": {
+      "fill": "004BAE",
+      "text": "FFFFFF"
+    },
+    "button_dark": {
+      "fill": "4F94EC",
+      "text": "000E2D"
+    },
+    "button_dark_hover": "7DB1F2"
+  },
+  "mobile": {
+    "font_en": "Inter",
+    "font_ko": "Pretendard",
+    "body_pt": [
+      11.5,
+      13
+    ],
+    "bullet_levels": 3,
+    "card_radius_px": 8,
+    "link_color_light": "004BAE",
+    "link_color_dark": "4F94EC"
+  },
+  "text_alignment": {
+    "multi_line_paragraphs": "justify",
+    "last_line": "left",
+    "applies_to": [
+      "body_paragraph",
+      "bullet_text",
+      "lead",
+      "box_explanation"
+    ],
+    "exceptions": [
+      "title",
+      "eyebrow",
+      "one_line_label",
+      "table_cell",
+      "contact",
+      "button",
+      "explicitly_centered"
+    ],
+    "english_hyphenation": "Use hyphenation when word spacing becomes excessive; report remaining cases.",
+    "powerpoint_hyphenation": "PowerPoint has no automatic hyphenation; shorten English text or widen the text box when justification creates excessive word spacing."
+  }
+}

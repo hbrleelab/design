@@ -7,7 +7,7 @@ from zipfile import ZipFile
 import xml.etree.ElementTree as ET
 import re, uuid, posixpath, json
 ROOT=Path(__file__).resolve().parents[1]; T=ROOT/'templates'
-VERSION=json.loads((ROOT/'design-system/v2.0/template-tokens.json').read_text())['version']
+VERSION=json.loads((ROOT/'design-system/v2.1/template-tokens.json').read_text())['version']
 EMU_PER_MM=36000
 WP='http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'
 A='http://schemas.openxmlformats.org/drawingml/2006/main'
@@ -31,8 +31,8 @@ def main():
             assert abstract, f'{name}: native multilevel bullet list missing'
             levels=abstract[-1].findall('{%s}lvl'%W)
             assert len(levels)==3, f'{name}: expected three bullet levels'
-            assert [l.find('{%s}lvlText'%W).get('{%s}val'%W) for l in levels]==['■','–','○'], f'{name}: bullet markers differ'
-            assert [l.find('{%s}rPr/{%s}color'%(W,W)).get('{%s}val'%W) for l in levels]==['004BAE','626975','626975'], f'{name}: marker colors differ'
+            assert [l.find('{%s}lvlText'%W).get('{%s}val'%W) for l in levels]==['•','–','◦'], f'{name}: bullet markers differ'
+            assert [l.find('{%s}rPr/{%s}color'%(W,W)).get('{%s}val'%W) for l in levels]==['004BAE','666666','666666'], f'{name}: marker colors differ'
             assert all(l.find('{%s}rPr/{%s}position'%(W,W)) is None for l in levels), f'{name}: raised markers render as small superscripts in LibreOffice'
             tags=[n.tag for n in nr]; assert tags.index('{%s}num'%W)>max(i for i,t in enumerate(tags) if t=='{%s}abstractNum'%W), f'{name}: abstractNum must precede num'
             assert [l.find('{%s}pPr/{%s}ind'%(W,W)).get('{%s}left'%W) for l in levels]==['360','720','1080'], f'{name}: bullet indent steps differ'
@@ -42,7 +42,7 @@ def main():
             assert parent is not None and parent.find('{%s}rPr/{%s}b'%(W,W)) is not None, f'{name}: parent-with-children style must be semibold'
             nums={n.get('{%s}numId'%W):n.find('{%s}abstractNumId'%W).get('{%s}val'%W) for n in nr.findall('{%s}num'%W)}
             absts={a.get('{%s}abstractNumId'%W):a for a in nr.findall('{%s}abstractNum'%W)}
-            for sid,lev,before in (('HBRLBullet1',0,'160'),('HBRLBullet2',1,'0'),('HBRLBullet3',2,'0'),('HBRLBullet1Parent',0,'160'),('ListNumber',0,'160')):
+            for sid,lev,before in (('HBRLBullet1',0,'160'),('ListBullet',0,'160'),('ListBullet2',1,'0'),('ListBullet3',2,'0'),('HBRLBullet2',1,'0'),('HBRLBullet3',2,'0'),('HBRLBullet1Parent',0,'160'),('ListNumber',0,'160')):
                 ppr=sr.find('.//{%s}style[@{%s}styleId="%s"]/{%s}pPr'%(W,W,sid,W)); sp=ppr.find('{%s}spacing'%W); ind=ppr.find('{%s}ind'%W)
                 assert (sp.get('{%s}before'%W),sp.get('{%s}after'%W))==(before,'20'), f'{name}: {sid} spacing must be set on the style'
                 assert (ind.get('{%s}left'%W),ind.get('{%s}hanging'%W))==(str(360*(lev+1)),'360'), f'{name}: {sid} marker must start on its left line'
@@ -86,6 +86,11 @@ def main():
                 root=ET.fromstring(z.read(part))
                 assert not any('eastAsia' in e.attrib for e in root.findall('.//w:lang',ns)), f'{name}: explicit w:lang eastAsia may select a fallback font ({part})'
             theme=ET.fromstring(z.read('word/theme/theme1.xml'))
+            for slot in ('accent1','hlink'): assert theme.find('.//a:clrScheme/a:%s/a:srgbClr'%slot,ns).get('val')=='004BAE', f'{name}: theme {slot} must be the rules blue'
+            raw_styles=''.join(z.read(n).decode('utf8','ignore') for n in z.namelist() if n.endswith('.xml'))
+            assert not re.search('4F81BD|365F91|1F497D|17365D|0EA79A|626975|Archivo|outerShdw',raw_styles,re.I), f'{name}: Office default or pre-v2 colour, font or shadow left'
+            assert styles.find('.//w:style[@w:styleId="Title"]/w:pPr/w:pBdr',ns) is None, f'{name}: no rule under the document title'
+            assert int(ET.fromstring(z.read('word/document.xml')).find('.//w:pgMar',ns).get('{%s}footer'%W))==1019, f'{name}: footer distance must keep the rule at y=272.27 mm'
             for branch in ('majorFont','minorFont'):
                 font=theme.find('.//a:'+branch+'/a:ea',ns)
                 assert font is not None and font.get('typeface')=='Pretendard', f'{name}: theme font family mismatch'
@@ -130,7 +135,7 @@ def main():
         else: assert len(grid)==3 and abs(sum(grid)-9865)<=1 and abs(grid[0]/56.6929-31.5)<.1, f'{name}: plain header grid must preserve logo slot and 174 mm width, got {grid}'
         extents=[(int(e.get('cx')),int(e.get('cy'))) for e in header.findall('.//{%s}extent'%WP)]
         anchors=header.findall('.//{%s}anchor'%WP)
-        assert len(anchors)==(1 if letterhead else 2), f'{name}: expected page-anchored header rule and, for plain documents, logo'
+        assert len(anchors)==2, f'{name}: expected page-anchored header rule and logo or emblem'
         anchor=next(a for a in anchors if abs(int(a.find('{%s}extent'%WP).get('cx'))/EMU_PER_MM-174)<.02)
         posh=anchor.find('{%s}positionH'%WP); posv=anchor.find('{%s}positionV'%WP)
         ax=int(posh.find('{%s}posOffset'%WP).text)/36000; ay=int(posv.find('{%s}posOffset'%WP).text)/36000
@@ -154,12 +159,15 @@ def main():
             right_cell=header.findall('.//w:tbl',ns)[0].findall('./w:tr/w:tc',ns)[-1]
             contact_p=right_cell.find('./w:p',ns)
             contact_spacing=contact_p.find('./w:pPr/w:spacing',ns)
-            assert contact_spacing is None or contact_spacing.get('{%s}before'%ns['w']) in (None,'0'), f'{name}: contacts must not rely on negative paragraph spacing'
+            assert contact_spacing is None or int(contact_spacing.get('{%s}before'%ns['w']) or 0)>=0, f'{name}: contacts must not rely on negative paragraph spacing'
         assert spacing is not None and spacing.get('{%s}lineRule'%ns['w'])=='auto' and spacing.get('{%s}line'%ns['w'])=='240', f'{name}: logo paragraph must use automatic 12 pt line spacing so Word can expand around the image without clipping'
         if letterhead:
             assert extents and abs(extents[0][0]/EMU_PER_MM-25.22)<.02 and abs(extents[0][1]/EMU_PER_MM-25.22)<.02, f'{name}: UNIST emblem must be a 25.22 mm square, got {extents[:1]}'
         else:
             assert any(abs(x/EMU_PER_MM-31)<.02 and abs(y/EMU_PER_MM-(31*708/2400))<.02 for x,y in extents), f'{name}: HBRLRG logo must retain its source aspect ratio at 31 mm, got {extents}'
+        J=lambda n: d.styles[n].paragraph_format.alignment
+        assert J('Normal')==3 and all(J(n)==0 for n in ('Title','Heading 1','Heading 2','Header','Footer','HBRL Table Text','HBRL Table Head')), f'{name}: sentences justified, titles and tables left'
+        assert '<w:autoHyphenation w:val="true"/>' in d.settings._element.xml, f'{name}: automatic hyphenation must be on'
         footer_text='\n'.join(p.text for p in d.sections[0].footer.paragraphs)+'\n'+'\n'.join(c.text for t in d.sections[0].footer.tables for row in t.rows for c in row.cells)
         assert 'HBRL RESEARCH GROUP' in footer_text and 'UNIST' in footer_text, f'{name}: two-line affiliation footer missing'
         assert not d.sections[0].footer.tables, f'{name}: A footer uses gray text lines, not a navy band/table'

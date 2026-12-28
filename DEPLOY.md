@@ -1,6 +1,6 @@
 # 배포 규칙 · Release policy
 
-`hbrleelab/design`은 디자인 규칙·로고 원재료와 규칙에서 생성한 편집 템플릿을 배포합니다. 슬라이드·문서는 `design-system/v2.0/디자인규칙_확정안.md`를 따릅니다.
+`hbrleelab/design`은 디자인 규칙·로고 원재료와 규칙에서 생성한 편집 템플릿을 배포합니다. 슬라이드·문서·CV·웹·모바일은 `design-system/v2.1/디자인규칙_확정안.md`와 `design-system/v2.1/template-tokens.json`을 따릅니다.
 
 각 정식 릴리스에는 현재 규칙과 동기화한 학생용 템플릿(PPTX, 국문·영문 DOCX 4종), 템플릿 사용 안내, 현재 문서 규칙과 파랑 로고 자산을 첨부합니다. 생성본은 `tools/build_templates.py`가 규칙·토큰에서 만듭니다. GitHub Actions는 템플릿을 임시 폴더에 다시 생성하고 `tools/check_templates.py`로 OOXML 내용·manifest 해시·규칙·로고 일치를 검사합니다. 하나라도 어긋나면 릴리스가 실패합니다.
 

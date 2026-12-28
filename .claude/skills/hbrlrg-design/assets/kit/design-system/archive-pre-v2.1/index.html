@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HBRLRG Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+body{margin:0;background:#FFFFFF;font-family:'Pretendard','Archivo',-apple-system,'Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:#0EA79A;text-decoration:none;} a:hover{color:#14243F;}
+
+html[lang="en"] .i18n-ko{display:none;}
+html[lang="ko"] .i18n-en{display:none;}
+.langswitch{position:absolute;right:0;top:0;display:flex;border:1px solid #E4E7EC;}
+.langswitch button{appearance:none;border:0;background:#FFFFFF;cursor:pointer;
+  font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;
+  color:#6B7280;padding:6px 12px;line-height:1;}
+.langswitch button+button{border-left:1px solid #E4E7EC;}
+html[lang="ko"] .langswitch button[data-lang="ko"],
+html[lang="en"] .langswitch button[data-lang="en"]{background:#14243F;color:#FFFFFF;}
+</style>
+</head>
+<body>
+<div style="max-width:1120px;margin:0 auto;padding:72px 48px 120px;color:#2B2F36;">
+
+  <header style="display:flex;flex-direction:column;gap:20px;padding-bottom:32px;border-bottom:1.2px solid #14243F;position:relative;">
+    <div class="langswitch"><button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button></div><div style="position:absolute;left:0;bottom:-1.5px;width:56px;height:3px;background:#0EA79A;"></div>
+    <img src="../assets/logo/hbrlrg-horizontal.png" alt="HBRLRG" style="height:35px;width:119px;display:block;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <h1 style="margin:0;font-family:'Archivo','Pretendard',sans-serif;font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-0.02em;color:#14243F;">Document Design System</h1>
+      <p style="margin:0;max-width:56ch;font-size:16px;line-height:1.65;color:#6B7280;text-wrap:pretty;"><span class="i18n-ko">레터헤드 문서와 기본 문서 두 템플릿의 규격서. 공통 기반(컬러·서체·간격)과 템플릿별 조판 규칙을 정리했습니다.</span><span class="i18n-en">The specification for the letterhead and plain-document templates — the shared foundations (colour, type, spacing) and the typesetting rules particular to each.</span></p>
+    </div>
+  </header>
+
+  <section style="margin-top:64px;">
+    <div style="display:flex;align-items:baseline;gap:14px;">
+      <span style="font-family:'Archivo',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;color:#0EA79A;">01</span>
+      <h2 style="margin:0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;color:#14243F;">Foundations</h2>
+    </div>
+    <p style="margin:10px 0 0 34px;font-size:14px;line-height:1.6;color:#6B7280;"><span class="i18n-ko">두 템플릿이 공유하는 값. 이 값 외의 색·서체는 사용하지 않습니다.</span><span class="i18n-en">Values both templates share. No colour or typeface outside this set is used.</span></p>
+
+    <h3 style="margin:36px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Color</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;margin-top:14px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:4px;background:#14243F;"></div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="font-size:13px;font-weight:600;color:#14243F;">Navy</div>
+          <div style="font-family:'Archivo',sans-serif;font-size:12px;color:#6B7280;">#14243F</div>
+          <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">이름·제목·구분선·로고 본체</span><span class="i18n-en">Names, headings, rules, logo body</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:4px;background:#0EA79A;"></div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="font-size:13px;font-weight:600;color:#14243F;">Teal</div>
+          <div style="font-family:'Archivo',sans-serif;font-size:12px;color:#6B7280;">#0EA79A</div>
+          <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">강조 1점. 구분선 캡·불릿·RG</span><span class="i18n-en">The single accent. Rule caps, bullets, the RG in the wordmark</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:4px;background:#2B2F36;"></div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="font-size:13px;font-weight:600;color:#14243F;">Ink</div>
+          <div style="font-family:'Archivo',sans-serif;font-size:12px;color:#6B7280;">#2B2F36</div>
+          <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">본문 텍스트</span><span class="i18n-en">Body text</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:4px;background:#6B7280;"></div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="font-size:13px;font-weight:600;color:#14243F;">Muted</div>
+          <div style="font-family:'Archivo',sans-serif;font-size:12px;color:#6B7280;">#6B7280</div>
+          <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">연락처·캡션·메타</span><span class="i18n-en">Contact lines, captions, metadata</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:4px;background:#F6F7F9;border:1px solid #E4E7EC;"></div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="font-size:13px;font-weight:600;color:#14243F;">Surface</div>
+          <div style="font-family:'Archivo',sans-serif;font-size:12px;color:#6B7280;">#F6F7F9 / #E4E7EC</div>
+          <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">표 헤더 배경 · 표 괘선</span><span class="i18n-en">Table header fill · table rules</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:44px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Typeface</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px;">
+      <div style="padding:24px;border:1px solid #E4E7EC;border-radius:4px;display:flex;flex-direction:column;gap:12px;">
+        <div style="font-family:'Archivo',sans-serif;font-size:38px;line-height:1;letter-spacing:-0.02em;color:#14243F;">Archivo</div>
+        <div style="font-family:'Archivo',sans-serif;font-size:15px;color:#6B7280;">300 · 400 · 500 · 600</div>
+        <div style="font-size:13px;line-height:1.6;color:#2B2F36;"><span class="i18n-ko">로고 워드마크, 영문 이름, 제목, 날짜·수치, 표 라벨, 푸터. 라틴 문자와 숫자 전용.</span><span class="i18n-en">Logo wordmark, Latin names, headings, dates and figures, table labels, footers. Latin characters and numerals only.</span></div>
+      </div>
+      <div style="padding:24px;border:1px solid #E4E7EC;border-radius:4px;display:flex;flex-direction:column;gap:12px;">
+        <div style="font-size:38px;line-height:1;letter-spacing:-0.02em;color:#14243F;font-weight:500;">Pretendard</div>
+        <div style="font-size:15px;color:#6B7280;">400 · 500 · 600</div>
+        <div style="font-size:13px;line-height:1.6;color:#2B2F36;"><span class="i18n-ko">한글 본문 전체. Archivo가 지정된 곳에서도 한글은 자동으로 Pretendard로 대체됩니다.</span><span class="i18n-en">All Korean body text. Korean falls back to Pretendard automatically, even where Archivo is specified.</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin:44px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Type scale</h3>
+    <table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">ROLE</th>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">SIZE</th>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">WEIGHT</th>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">LINE</th>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">COLOR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">레터헤드 이름</span><span class="i18n-en">Letterhead name</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">24 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">300</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">1.05</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Navy</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">문서 제목 (H1)</span><span class="i18n-en">Document title (H1)</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">20 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">600</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">1.25</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Navy</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">섹션 제목 (H2)</span><span class="i18n-en">Section heading (H2)</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">14 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">500</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;"><span class="i18n-ko">기본</span><span class="i18n-en">Default</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Navy</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">본문</span><span class="i18n-en">Body</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">11 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">400</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">1.7</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Ink</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">수신·서명 블록</span><span class="i18n-en">Recipient and signature blocks</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">11 pt / 10 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">400 / 600</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">1.55</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Ink / Navy</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">소속</span><span class="i18n-en">Affiliation</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">9.5 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">400</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">1.5</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Navy</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">표 본문</span><span class="i18n-en">Table body</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">10 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">400</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;"><span class="i18n-ko">기본</span><span class="i18n-en">Default</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Ink</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">연락처 · 표 캡션</span><span class="i18n-en">Contact line · table caption</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">8.5 pt / 9 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">400</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">1.5</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Muted</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">표 헤더 라벨</span><span class="i18n-en">Table header label</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">8.5 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">500</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">+0.06em</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">Muted</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;"><span class="i18n-ko">푸터</span><span class="i18n-en">Footer</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">7.5 pt</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">400</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;">+0.07em</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#6B7280;">#9AA1AB</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin:44px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Logo</h3>
+    <p style="margin:8px 0 0;max-width:60ch;font-size:13px;line-height:1.65;color:#6B7280;"><span class="i18n-ko">심볼과 워드마크가 결합된 가로형이 기본입니다. 글자는 모두 아웃라인으로 변환되어 서체 설치 없이 동일하게 렌더링됩니다.</span><span class="i18n-en">The horizontal lockup — symbol plus wordmark — is the default. All lettering is converted to outlines, so it renders identically without the font installed.</span></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:center;padding:28px;background:#FFFFFF;border:1px solid #E4E7EC;border-radius:4px;">
+          <img src="../assets/logo/hbrlrg-horizontal.png" alt="HBRLRG" style="height:44px;width:149px;display:block;">
+        </div>
+        <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">밝은 배경 ·</span><span class="i18n-en">Light ground ·</span> <span style="font-family:'Archivo',sans-serif;">hbrlrg-horizontal</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:center;padding:28px;background:#14243F;border-radius:4px;">
+          <img src="../assets/logo/hbrlrg-horizontal-reverse.png" alt="HBRLRG" style="height:44px;width:149px;display:block;">
+        </div>
+        <div style="font-size:12px;line-height:1.5;color:#6B7280;"><span class="i18n-ko">어두운 배경 ·</span><span class="i18n-en">Dark ground ·</span> <span style="font-family:'Archivo',sans-serif;">hbrlrg-horizontal-reverse</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:80px 1fr;gap:10px 20px;margin-top:18px;font-size:13px;line-height:1.6;">
+      <div style="color:#6B7280;"><span class="i18n-ko">비율</span><span class="i18n-en">Aspect</span></div><div style="color:#14243F;"><span class="i18n-ko">573.5 : 169.1 (3.39 : 1). 변형 금지</span><span class="i18n-en">573.5 : 169.1 (3.39 : 1). Never distort</span></div>
+      <div style="color:#6B7280;"><span class="i18n-ko">최소 크기</span><span class="i18n-en">Minimum size</span></div><div style="color:#14243F;"><span class="i18n-ko">가로형 너비 120 px / 25 mm, 심볼 단독 24 px / 6 mm</span><span class="i18n-en">Horizontal 120 px / 25 mm wide, symbol alone 24 px / 6 mm</span></div>
+      <div style="color:#6B7280;"><span class="i18n-ko">규격</span><span class="i18n-en">Construction</span></div><div style="color:#14243F;"><span class="i18n-ko">심볼 높이 = 대문자 높이 × 1.3, 심볼–글자 간격 = 심볼 높이 × 0.25</span><span class="i18n-en">Symbol height = cap height × 1.3, symbol-to-word gap = symbol height × 0.25</span></div>
+      <div style="color:#6B7280;"><span class="i18n-ko">변형</span><span class="i18n-en">Variants</span></div><div style="color:#14243F;"><span class="i18n-ko">가로형 · 세로형 · 심볼 단독 · 아이콘, 각각 color / mono / reverse</span><span class="i18n-en">Horizontal · vertical · symbol · icon, each in colour / mono / reverse</span></div>
+    </div>
+    <p style="margin:16px 0 0;max-width:60ch;font-size:12.5px;line-height:1.6;color:#6B7280;"><span class="i18n-ko">문서 머리글에는 가로형을 높이 27 px로, 슬라이드 푸터에는 42 px, 표지·맺음에는 68 px로 씁니다. 엮이는 지점의 틈새는 투명하게 뚫려 있어 어떤 배경 위에서도 매듭 구조가 유지됩니다.</span><span class="i18n-en">Use the horizontal lockup at 27 px tall in a document header, 42 px in a slide footer, and 68 px on a cover or closing slide. The gaps where the strands cross are cut through to transparency, so the knot holds on any ground.</span></p>
+
+    <h3 style="margin:44px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;"><span class="i18n-ko">Rule (구분선)</span><span class="i18n-en">Rule</span></h3>
+    <p style="margin:8px 0 0;max-width:60ch;font-size:13px;line-height:1.65;color:#6B7280;"><span class="i18n-ko">두 템플릿의 공통 시각 장치. 폭 전체를 지나는 1.2px 네이비 선 위에, 좌측 정렬된 46&thinsp;×&thinsp;3px 청록 캡을 얹습니다. 캡은 문서당 한 번만 등장합니다.</span><span class="i18n-en">The device both templates share. A 1.2 px navy line spans the full measure, with a left-aligned 46&thinsp;×&thinsp;3px teal cap laid over it. The cap appears once per document.</span></p>
+    <div style="position:relative;height:3px;margin-top:20px;max-width:520px;">
+      <div style="position:absolute;left:0;right:0;top:1px;height:1.2px;background:#14243F;"></div>
+      <div style="position:absolute;left:0;top:0;width:46px;height:3px;background:#0EA79A;"></div>
+    </div>
+
+    <h3 style="margin:44px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Page</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:14px;font-size:13px;line-height:1.7;">
+      <div style="display:flex;gap:10px;white-space:nowrap;"><span style="color:#6B7280;"><span class="i18n-ko">용지</span><span class="i18n-en">Paper</span></span><span style="font-family:'Archivo',sans-serif;color:#14243F;"><span class="i18n-ko">A4 세로</span><span class="i18n-en">A4 portrait</span></span></div>
+      <div style="display:flex;gap:10px;white-space:nowrap;"><span style="color:#6B7280;"><span class="i18n-ko">여백</span><span class="i18n-en">Margin</span></span><span style="font-family:'Archivo',sans-serif;color:#14243F;"><span class="i18n-ko">18 mm 사방</span><span class="i18n-en">18 mm on all sides</span></span></div>
+      <div style="display:flex;gap:10px;white-space:nowrap;"><span style="color:#6B7280;"><span class="i18n-ko">단</span><span class="i18n-en">Columns</span></span><span style="font-family:'Archivo',sans-serif;color:#14243F;"><span class="i18n-ko">1단</span><span class="i18n-en">Single</span></span></div>
+      <div style="display:flex;gap:10px;white-space:nowrap;"><span style="color:#6B7280;"><span class="i18n-ko">간격 단위</span><span class="i18n-en">Spacing unit</span></span><span style="font-family:'Archivo',sans-serif;color:#14243F;">pt (5·6·8·10·16·18·20·22·26)</span></div>
+    </div>
+  </section>
+
+  <section style="margin-top:80px;padding-top:48px;border-top:1px solid #E4E7EC;">
+    <div style="display:flex;align-items:baseline;gap:14px;">
+      <span style="font-family:'Archivo',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;color:#0EA79A;">02</span>
+      <h2 style="margin:0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;color:#14243F;">Letterhead Document</h2>
+    </div>
+    <p style="margin:10px 0 0 34px;max-width:60ch;font-size:14px;line-height:1.6;color:#6B7280;text-wrap:pretty;"><span class="i18n-ko">외부 발신용 공식 서신. 추천서, 초청장, 공문, 저널 커버레터. UNIST 엠블럼과 개인 서명 블록이 필수입니다.</span><span class="i18n-en">Official outgoing correspondence — references, invitations, formal notices, journal cover letters. The UNIST emblem and a personal signature block are required.</span></p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;">
+      <div style="padding:28px;background:#F6F7F9;border-radius:4px;">
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;">HEADER ANATOMY</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;">
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">엠블럼</span><span class="i18n-en">Emblem</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">88&thinsp;×&thinsp;88px, 좌측 고정. 축소·변형·단색화 금지</span><span class="i18n-en">88&thinsp;×&thinsp;88px, fixed left. Never scale down, distort, or flatten to one colour</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">간격</span><span class="i18n-en">Spacing</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">엠블럼과 텍스트 블록 사이 24px</span><span class="i18n-en">24px between the emblem and the text block</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">정렬</span><span class="i18n-en">Alignment</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">이름·소속·연락처 모두 우측 정렬</span><span class="i18n-en">Name, affiliation and contact all set right</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">순서</span><span class="i18n-en">Order</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">이름 → 소속 → 연락처 → (겸직)</span><span class="i18n-en">Name → affiliation → contact → (concurrent post)</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">구분선</span><span class="i18n-en">Rule</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">헤더 아래 16px, 청록 캡 포함</span><span class="i18n-en">16px below the header, teal cap included</span></span></div></div>
+        </div>
+      </div>
+      <div style="padding:28px;border:1px solid #E4E7EC;border-radius:4px;">
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;">BODY SEQUENCE</div>
+        <div style="display:flex;flex-direction:column;gap:0;margin-top:18px;">
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">1</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">날짜</span><span class="i18n-en">Date</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 구분선 아래 26pt</span><span class="i18n-en">— 26pt below the rule</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">2</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">수신처</span><span class="i18n-en">Recipient</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 위 16pt</span><span class="i18n-en">— 16pt above</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">3</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">인사말</span><span class="i18n-en">Salutation</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 위 18pt</span><span class="i18n-en">— 18pt above</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">4</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">본문 단락</span><span class="i18n-en">Body paragraphs</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 단락 간 10pt, 들여쓰기 없음</span><span class="i18n-en">— 10pt between paragraphs, no indent</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">5</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">맺음말</span><span class="i18n-en">Closing</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 위 18pt</span><span class="i18n-en">— 18pt above</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">6</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">서명 블록</span><span class="i18n-en">Signature block</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 서명 여백 34pt 확보</span><span class="i18n-en">— leave 34pt for the signature</span></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;padding:28px;border:1px solid #E4E7EC;border-radius:4px;">
+      <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;"><span class="i18n-ko">AFFILIATION — 정확한 표기</span><span class="i18n-en">AFFILIATION — exact wording</span></div>
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:12px 20px;margin-top:18px;font-size:13px;line-height:1.6;">
+        <div style="color:#6B7280;"><span class="i18n-ko">영문</span><span class="i18n-en">English</span></div>
+        <div style="color:#14243F;">Professor, Graduate School of Semiconductor Materials &amp; Devices Engineering,<br>Ulsan National Institute of Science and Technology (UNIST)</div>
+        <div style="color:#6B7280;"><span class="i18n-ko">국문</span><span class="i18n-en">Korean</span></div>
+        <div style="color:#14243F;"><span class="i18n-ko">울산과학기술원(UNIST) 반도체소재부품대학원 교수</span><span class="i18n-en">울산과학기술원(UNIST) 반도체소재부품대학원 교수</span></div>
+      </div>
+      <p style="margin:18px 0 0;font-size:12.5px;line-height:1.6;color:#6B7280;"><span class="i18n-ko">약칭·어순 변경 금지. 영문에서</span><span class="i18n-en">Never abbreviate or reorder. In English,</span> <span style="font-family:'Archivo',sans-serif;color:#2B2F36;">&amp;</span><span class="i18n-ko">는</span><span class="i18n-en"> is never spelled out as</span> <span style="font-family:'Archivo',sans-serif;color:#2B2F36;">and</span><span class="i18n-ko">로 풀어 쓰지 않습니다.</span><span class="i18n-en">.</span></p>
+    </div>
+
+    <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div>
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#0EA79A;">DO</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:13px;line-height:1.6;color:#2B2F36;">
+          <div><span class="i18n-ko">본문은 3단락 이내로 유지</span><span class="i18n-en">Keep the body to three paragraphs or fewer</span></div>
+          <div><span class="i18n-ko">날짜는 문서 언어에 맞춰 표기</span><span class="i18n-en">Set the date in the document's own language</span></div>
+          <div><span class="i18n-ko">겸직 직함은 필요할 때만 켜기</span><span class="i18n-en">Show the concurrent title only when it is needed</span></div>
+          <div><span class="i18n-ko">1장 초과 시 2장부터 헤더 생략</span><span class="i18n-en">Past one page, drop the header from page two on</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;">DON'T</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:13px;line-height:1.6;color:#6B7280;">
+          <div><span class="i18n-ko">헤더에 HBRLRG 로고와 엠블럼 동시 사용</span><span class="i18n-en">Use the HBRLRG logo and the emblem together in one header</span></div>
+          <div><span class="i18n-ko">표·차트 삽입 (기본 문서 사용)</span><span class="i18n-en">Insert tables or charts (use the plain document)</span></div>
+          <div><span class="i18n-ko">청록을 본문 텍스트 색으로 사용</span><span class="i18n-en">Use teal as a body text colour</span></div>
+          <div><span class="i18n-ko">여백 축소로 본문 늘리기</span><span class="i18n-en">Shrink the margins to fit more body text</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:80px;padding-top:48px;border-top:1px solid #E4E7EC;">
+    <div style="display:flex;align-items:baseline;gap:14px;">
+      <span style="font-family:'Archivo',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;color:#0EA79A;">03</span>
+      <h2 style="margin:0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;color:#14243F;">Plain Document</h2>
+    </div>
+    <p style="margin:10px 0 0 34px;max-width:60ch;font-size:14px;line-height:1.6;color:#6B7280;text-wrap:pretty;"><span class="i18n-ko">내부 기술 문서. 실험 보고, 공정 조건서, 회의록, 매뉴얼. 서신이 아니므로 엠블럼 대신 HBRLRG 워드마크를 씁니다.</span><span class="i18n-en">Internal technical documents — experimental reports, process condition sheets, minutes, manuals. Not correspondence, so it carries the HBRLRG wordmark instead of the emblem.</span></p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;">
+      <div style="padding:28px;background:#F6F7F9;border-radius:4px;">
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;">HEADER ANATOMY</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;">
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">워드마크</span><span class="i18n-en">Wordmark</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">좌측, 높이 17px 기준</span><span class="i18n-en">Left, 17px tall</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">연락 정보</span><span class="i18n-en">Contact</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">우측 8.5pt, 웹 · 이메일 순</span><span class="i18n-en">Right, 8.5pt, web then email</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">구분선</span><span class="i18n-en">Rule</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">헤더 아래 12px</span><span class="i18n-en">12px below the header</span></span></div></div>
+          <div style="display:flex;gap:12px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:6px;"></span><div style="font-size:13px;line-height:1.6;text-wrap:pretty;"><strong style="color:#14243F;font-weight:600;"><span class="i18n-ko">푸터</span><span class="i18n-en">Footer</span></strong> <span style="color:#6B7280;"><span class="i18n-ko">7.5pt 대문자, 페이지마다 반복</span><span class="i18n-en">7.5pt uppercase, repeated on every page</span></span></div></div>
+        </div>
+      </div>
+      <div style="padding:28px;border:1px solid #E4E7EC;border-radius:4px;">
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;">BODY SEQUENCE</div>
+        <div style="display:flex;flex-direction:column;gap:0;margin-top:18px;">
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">1</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">제목 (H1)</span><span class="i18n-en">Title (H1)</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 구분선 아래 24pt</span><span class="i18n-en">— 24pt below the rule</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">2</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">메타 줄</span><span class="i18n-en">Meta line</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 작성자 · 날짜 · 버전</span><span class="i18n-en">— author · date · version</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">3</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">섹션 (H2)</span><span class="i18n-en">Section (H2)</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 위 20–22pt, 번호 필수</span><span class="i18n-en">— 20–22pt above, numbering required</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #F0F1F4;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">4</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">본문 / 표 / 불릿</span><span class="i18n-en">Body / table / bullets</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 제목 아래 6–8pt</span><span class="i18n-en">— 6–8pt below the heading</span></span></div></div>
+          <div style="display:flex;gap:14px;align-items:baseline;padding:9px 0;"><span style="font-family:'Archivo',sans-serif;font-size:11px;color:#0EA79A;width:16px;flex:0 0 auto;">5</span><div style="font-size:13px;line-height:1.5;"><span style="color:#14243F;"><span class="i18n-ko">표 캡션</span><span class="i18n-en">Table caption</span></span> <span style="color:#6B7280;"><span class="i18n-ko">— 표 아래 5pt, 9pt Muted</span><span class="i18n-en">— 5pt below the table, 9pt Muted</span></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:40px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Table</h3>
+    <p style="margin:8px 0 0;max-width:60ch;font-size:13px;line-height:1.65;color:#6B7280;"><span class="i18n-ko">수직 괘선 없음. 헤더는 Surface 배경 + 대문자 라벨, 행은 하단 괘선만. 셀 패딩 5&thinsp;×&thinsp;8pt.</span><span class="i18n-en">No vertical rules. The header takes a Surface fill and uppercase labels; rows carry a bottom rule only. Cell padding 5&thinsp;×&thinsp;8pt.</span></p>
+    <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;max-width:620px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:7px 11px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">PARAMETER</th>
+          <th style="text-align:left;padding:7px 11px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">CONDITION</th>
+          <th style="text-align:left;padding:7px 11px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">NOTE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:7px 11px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">증착 온도</span><span class="i18n-en">Deposition temperature</span></td><td style="padding:7px 11px;border-bottom:1px solid #E4E7EC;color:#2B2F36;font-family:'Archivo',sans-serif;">250 °C</td><td style="padding:7px 11px;border-bottom:1px solid #E4E7EC;color:#6B7280;font-family:'Archivo',sans-serif;">±2 °C</td></tr>
+        <tr><td style="padding:7px 11px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">전구체</span><span class="i18n-en">Precursor</span></td><td style="padding:7px 11px;border-bottom:1px solid #E4E7EC;color:#2B2F36;font-family:'Archivo',sans-serif;">TMA</td><td style="padding:7px 11px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">실온 유지</span><span class="i18n-en">Room temperature</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:7px;font-size:12px;color:#6B7280;"><span class="i18n-ko">표 n. 캡션은 표 아래, 문장부호 없이</span><span class="i18n-en">Table n. Captions sit below the table, without terminal punctuation</span></div>
+
+    <h3 style="margin:40px 0 0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.02em;color:#14243F;">Bullet</h3>
+    <p style="margin:8px 0 0;max-width:60ch;font-size:13px;line-height:1.65;color:#6B7280;"><span class="i18n-ko">기호 대신 6&thinsp;×&thinsp;6px 청록 사각(radius 2px). 항목 간 5pt, 텍스트와 8pt 간격.</span><span class="i18n-en">A 6&thinsp;×&thinsp;6px teal square (radius 2px) rather than a glyph. 5pt between items, 8pt from the text.</span></p>
+    <div style="display:flex;gap:9px;margin-top:16px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:7px;"></span><p style="margin:0;font-size:13px;line-height:1.6;color:#2B2F36;"><span class="i18n-ko">증착 온도 200–300 °C 구간에서 안정적인 ALD window 확인</span><span class="i18n-en">A stable ALD window confirmed between 200–300 °C</span></p></div>
+    <div style="display:flex;gap:9px;margin-top:6px;"><span style="flex:0 0 auto;width:6px;height:6px;border-radius:2px;background:#0EA79A;margin-top:7px;"></span><p style="margin:0;font-size:13px;line-height:1.6;color:#2B2F36;"><span class="i18n-ko">1,000 사이클 기준 두께 재현성 ±0.8% 달성</span><span class="i18n-en">Thickness reproducibility of ±0.8% over 1,000 cycles</span></p></div>
+
+    <div style="margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div>
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#0EA79A;">DO</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:13px;line-height:1.6;color:#2B2F36;">
+          <div><span class="i18n-ko">섹션마다 번호 부여 (1. 2. 3.)</span><span class="i18n-en">Number every section (1. 2. 3.)</span></div>
+          <div><span class="i18n-ko">수치·단위는 Archivo로 조판</span><span class="i18n-en">Set figures and units in Archivo</span></div>
+          <div><span class="i18n-ko">표는 3–5열 이내로 유지</span><span class="i18n-en">Keep tables to three to five columns</span></div>
+          <div><span class="i18n-ko">여러 장 문서는 푸터 유지</span><span class="i18n-en">Keep the footer on multi-page documents</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#6B7280;">DON'T</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:13px;line-height:1.6;color:#6B7280;">
+          <div><span class="i18n-ko">UNIST 엠블럼 삽입 (레터헤드 전용)</span><span class="i18n-en">Insert the UNIST emblem (letterhead only)</span></div>
+          <div><span class="i18n-ko">표에 수직 괘선·줄무늬 배경 추가</span><span class="i18n-en">Add vertical rules or striped backgrounds to tables</span></div>
+          <div><span class="i18n-ko">H2를 두 단계 이상 세분화</span><span class="i18n-en">Subdivide H2 more than one level deep</span></div>
+          <div><span class="i18n-ko">본문에 Navy 사용 (제목 전용)</span><span class="i18n-en">Use Navy in body text (headings only)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:80px;padding-top:48px;border-top:1px solid #E4E7EC;">
+    <div style="display:flex;align-items:baseline;gap:14px;">
+      <span style="font-family:'Archivo',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;color:#0EA79A;">04</span>
+      <h2 style="margin:0;font-family:'Archivo','Pretendard',sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;color:#14243F;">Choosing a template</h2>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:13px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;"></th>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">LETTERHEAD</th>
+          <th style="text-align:left;padding:9px 12px;background:#F6F7F9;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;font-weight:500;font-size:11px;letter-spacing:0.08em;color:#6B7280;">PLAIN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">수신자</span><span class="i18n-en">Recipient</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">외부 개인·기관</span><span class="i18n-en">External people and institutions</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">그룹 내부·협력사</span><span class="i18n-en">Inside the group, and partners</span></td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">머리글 표식</span><span class="i18n-en">Header mark</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">UNIST 엠블럼 + 개인 정보</span><span class="i18n-en">UNIST emblem + personal details</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">HBRLRG 워드마크 + 연락처</span><span class="i18n-en">HBRLRG wordmark + contact</span></td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">서명</span><span class="i18n-en">Signature</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">필수</span><span class="i18n-en">Required</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">불필요</span><span class="i18n-en">Not needed</span></td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">표·데이터</span><span class="i18n-en">Tables and data</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">사용하지 않음</span><span class="i18n-en">Not used</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">권장</span><span class="i18n-en">Recommended</span></td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">푸터</span><span class="i18n-en">Footer</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">연락처 · 홈페이지</span><span class="i18n-en">Contact · homepage</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">전 페이지 반복</span><span class="i18n-en">Repeated on every page</span></td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">분량</span><span class="i18n-en">Length</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">1장 권장</span><span class="i18n-en">One page recommended</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#2B2F36;"><span class="i18n-ko">제한 없음</span><span class="i18n-en">No limit</span></td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;color:#6B7280;"><span class="i18n-ko">파일</span><span class="i18n-en">File</span></td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#2B2F36;">letterhead-kr / -en</td><td style="padding:9px 12px;border-bottom:1px solid #E4E7EC;font-family:'Archivo',sans-serif;color:#2B2F36;">plain-kr / -en</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer style="margin-top:80px;padding-top:24px;border-top:1px solid #E4E7EC;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;">
+    <div style="font-family:'Archivo',sans-serif;font-size:11px;letter-spacing:0.07em;color:#9AA1AB;">HBRL RESEARCH GROUP · GRADUATE SCHOOL OF SEMICONDUCTOR MATERIALS &amp; DEVICES ENGINEERING, UNIST</div>
+    <div style="font-family:'Archivo',sans-serif;font-size:11px;letter-spacing:0.04em;color:#9AA1AB;">v1.0 · 2026.07</div>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement, KEY = 'hbrlrg-ds-lang';
+  function set(l){
+    root.lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === 'ko' || saved === 'en') set(saved);
+  } catch (e) {}
+  document.querySelectorAll('.langswitch button').forEach(function(b){
+    b.addEventListener('click', function(){ set(b.dataset.lang); });
+  });
+})();
+</script>
+</body>
+</html>

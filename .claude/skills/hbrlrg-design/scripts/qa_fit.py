@@ -1,10 +1,10 @@
 """Geometric QA for a .pptx without a renderer.
 
 When LibreOffice is unavailable, text fit can still be checked by measuring
-against the real Archivo advance widths rather than eyeballing a thumbnail.
+against the real Inter advance widths rather than eyeballing a thumbnail.
 Reports text taller than its box, shapes off-slide, and text-box collisions.
 
-    python3 qa_fit.py deck.pptx [dir-with-Archivo-Regular.ttf-and-Bold.ttf]
+    python3 qa_fit.py deck.pptx [dir-with-Inter-Regular.ttf-and-SemiBold.ttf]
 
 Run it against the original file too: that separates defects you introduced
 from ones the source already had.
@@ -16,7 +16,7 @@ from fontTools.ttLib import TTFont
 from pptx import Presentation
 from pptx.util import Emu, Pt
 
-FONT_DIR = os.environ.get("HBRLRG_FONT_DIR", "fonts")  # dir holding Archivo-*.ttf
+FONT_DIR = os.environ.get("HBRLRG_FONT_DIR", "fonts")  # dir holding Inter-*.ttf
 SLIDE_W, SLIDE_H = 13.333, 7.5
 DEFAULT_LINE = 1.2  # PowerPoint's single line spacing
 
@@ -66,8 +66,8 @@ def wrap_lines(text, size_pt, avail_pt, metrics):
 
 def main(path, font_dir=None):
     font_dir = font_dir or FONT_DIR
-    reg = Metrics(f"{font_dir}/Archivo-Regular.ttf")
-    bold = Metrics(f"{font_dir}/Archivo-Bold.ttf")
+    reg = Metrics(f"{font_dir}/Inter-Regular.ttf")
+    bold = Metrics(f"{font_dir}/Inter-SemiBold.ttf")
 
     prs = Presentation(path)
     overflow, offslide, collide = [], [], []
@@ -139,7 +139,7 @@ def main(path, font_dir=None):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        sys.exit("usage: qa_fit.py deck.pptx [font-dir-with-Archivo-ttf]")
+        sys.exit("usage: qa_fit.py deck.pptx [font-dir-with-Inter-ttf]")
     if len(sys.argv) > 2:
         main(sys.argv[1], sys.argv[2])
     else:

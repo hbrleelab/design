@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
-ROOT=Path(__file__).resolve().parents[1]; VERSION=json.loads((ROOT/'design-system/v2.0/template-tokens.json').read_text())['version']; DECK=ROOT/f'templates/hbrlrg-slides-v{VERSION}.pptx'; PT=12700
+ROOT=Path(__file__).resolve().parents[1]; VERSION=json.loads((ROOT/'design-system/v2.1/template-tokens.json').read_text())['version']; DECK=ROOT/f'templates/hbrlrg-slides-v{VERSION}.pptx'; PT=12700
 def pt(v): return v/PT
 def main():
     prs=Presentation(DECK)
@@ -13,7 +13,7 @@ def main():
       'logo/unist-wordmark-onnavy.png':(59.413,427.413,117.333,44.939),
       'assets/cm-logo-onnavy.png':(458.784,394.486,222.054,111.027),
     }
-    for idx in (0,3):
+    for idx in (0,5):
         slide=prs.slides[idx]
         pics=[x for x in slide.shapes if x.shape_type==MSO_SHAPE_TYPE.PICTURE]
         assert len(pics)==3, f'slide {idx+1}: expected exactly 3 official lockup images, got {len(pics)}'

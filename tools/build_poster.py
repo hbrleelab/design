@@ -21,7 +21,7 @@ analysis in its README) put through the design system:
 
 Three styles share that grid:
 
-  standard  white page, the teal-capped rule under the header (03 type)
+  standard  white page, the blue rule under the header (03 type)
   panel     navy page with white section panels (01 · 02 type)
   band      navy header and footer bands framing a white body (04 type)
 
@@ -30,7 +30,7 @@ Two sizes: A0 (841 × 1189 mm) and 900 × 1200 mm, the size KCS asks for.
 Each column is a stack of sections and each section a stack of blocks. One
 figure per column is "flex" and takes the height the text leaves, so both
 columns end on the same line. Text heights are measured, not guessed: every
-block is word-wrapped against Archivo's real advance widths, which needs the
+block is word-wrapped against Inter's real advance widths, which needs the
 font files — the same ones the release workflow fetches into .fonts/.
 """
 import argparse
@@ -47,21 +47,21 @@ from pptx.util import Mm, Pt
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-# --- design tokens (design-system/HBRLRG-design-system.md §1) --------------
+# --- design tokens (design-system/v2.1/디자인규칙_확정안.md) --------------
 NAVY = RGBColor(0x14, 0x24, 0x3F)
-TEAL = RGBColor(0x0E, 0xA7, 0x9A)
-INK = RGBColor(0x2B, 0x2F, 0x36)
-MUTED = RGBColor(0x6B, 0x72, 0x80)
+BLUE = RGBColor(0x00, 0x4B, 0xAE)
+INK = RGBColor(0x11, 0x11, 0x11)
+MUTED = RGBColor(0x66, 0x66, 0x66)
 FAINT = RGBColor(0x9A, 0xA1, 0xAB)
-SURFACE = RGBColor(0xF6, 0xF7, 0xF9)
-BORDER = RGBColor(0xE4, 0xE7, 0xEC)
+SURFACE = RGBColor(0xEF, 0xF3, 0xF6)
+BORDER = RGBColor(0xE3, 0xE3, 0xE3)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-ON_NAVY = RGBColor(0x93, 0xA2, 0xBC)
-NAVY_RULE = RGBColor(0x2C, 0x40, 0x66)
-LATIN, HANGUL = "Archivo", "Pretendard"
+ON_NAVY = RGBColor(0xCF, 0xD8, 0xE5)
+NAVY_RULE = RGBColor(0x1C, 0x35, 0x70)
+LATIN, HANGUL = "Inter", "Pretendard"
 
 PT_MM = 25.4 / 72
-# Office sets single spacing at 1.2 em for Archivo, and puts the extra of a
+# Office sets single spacing at 1.2 em for Inter, and puts the extra of a
 # proportional spacing above each line — the first one included. Measured on
 # the LibreOffice export, which is what the sample PDFs are.
 SINGLE = 1.2
@@ -74,7 +74,7 @@ SIZES = {
     "kcs": dict(name="900 × 1200 mm (KCS)", w=900, h=1200, margin=30, gutter=24, emblem=72),
 }
 STYLES = {
-    "standard": "white page, teal-capped rule under the header",
+    "standard": "white page, blue rule under the header",
     "panel": "navy page, white section panels",
     "band": "navy header and footer bands",
 }
@@ -85,14 +85,14 @@ HEADER_SHARE = (0.12, 0.16)
 
 # --- text measurement ------------------------------------------------------
 class Measure:
-    """Greedy word wrap on Archivo's advance widths. Hangul falls back to a
+    """Greedy word wrap on Inter's advance widths. Hangul falls back to a
     flat 0.95 em (Pretendard's syllables are close to square); the wrap width
     keeps 3 % in reserve for kerning and for PowerPoint wrapping a hair
     earlier than LibreOffice."""
 
     def __init__(self, font_dir):
         self.faces = {}
-        for bold, name in ((False, "Archivo-Regular.ttf"), (True, "Archivo-Bold.ttf")):
+        for bold, name in ((False, "Inter-Regular.ttf"), (True, "Inter-SemiBold.ttf")):
             f = TTFont(Path(font_dir) / name)
             self.faces[bold] = (f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm)
 
@@ -121,11 +121,11 @@ def find_fonts(explicit):
         Path.home() / "Library/Fonts", Path("/usr/share/fonts"),
     ]
     for c in candidates:
-        hits = sorted(c.rglob("Archivo-Regular.ttf")) if c.is_dir() else []
-        if hits and (hits[0].parent / "Archivo-Bold.ttf").exists():
+        hits = sorted(c.rglob("Inter-Regular.ttf")) if c.is_dir() else []
+        if hits and (hits[0].parent / "Inter-SemiBold.ttf").exists():
             return hits[0].parent
     raise SystemExit(
-        "Archivo-Regular.ttf / Archivo-Bold.ttf 를 찾지 못했습니다. --fonts 로 폴더를 "
+        "Inter-Regular.ttf / Inter-SemiBold.ttf 를 찾지 못했습니다. --fonts 로 폴더를 "
         "지정하거나, release.yml 의 Fetch fonts 단계처럼 .fonts/ 에 받아 두세요.")
 
 
@@ -359,25 +359,25 @@ class Poster:
         return NAVY
 
     def heading(self, s, x, y, num, title):
-        """Teal number, navy title, and a hairline under it. The teal-capped
+        """Blue number, navy title, and a hairline under it. The blue-capped
         rule is the poster's signature and appears once, under the header —
         not under every section (design system §4)."""
         size = self.T["section"]
         h = size * PT_MM * 1.2
-        text(s, x, y, self.inner, h, [[(f"{num}  ", {"colour": TEAL}), (title, {})]],
+        text(s, x, y, self.inner, h, [[(f"{num}  ", {"colour": BLUE}), (title, {})]],
              size, NAVY, bold=True, spacing=1.0, name=f"Section {num} title")
         rect(s, x, y + h + 6, self.inner, 0.8, BORDER, name=f"Section {num} rule")
         return self.heading_h()
 
     def bullets(self, s, x, y, w, items, colour=INK, name="Bullet"):
-        """Teal squares centred on the first line's x-height (design system §4)."""
+        """Blue squares centred on the first line's x-height (design system §4)."""
         size = self.T["body"]
         sq = size * 0.3 * PT_MM
         ind = self._indent(size)
         mid = first_baseline(size, self.BODY_SPACING) - X_HEIGHT / 2 * size * PT_MM
         for i, item in enumerate(items):
             h = self.text_h(item, w - ind, size, self.BODY_SPACING)
-            rect(s, x, y + mid - sq / 2, sq, sq, TEAL)
+            rect(s, x, y + mid - sq / 2, sq, sq, BLUE)
             text(s, x + ind, y, w - ind, h, item, size, colour,
                  spacing=self.BODY_SPACING, name=f"{name} {i + 1}")
             y += h + self.BULLET_GAP
@@ -506,7 +506,7 @@ class Poster:
         _run_font(r, T["small"], MUTED)
 
         fg, sub = (WHITE, ON_NAVY) if on_navy else (NAVY, MUTED)
-        text(s, tx, y, tw, eyebrow_h, EYEBROW, T["eyebrow"], TEAL, bold=True,
+        text(s, tx, y, tw, eyebrow_h, EYEBROW, T["eyebrow"], BLUE, bold=True,
              tracking=0.14, spacing=1.0, name="Conference · poster number")
         y += eyebrow_h + 8
         text(s, tx, y, tw, title_h, TITLE, T["title"], fg, bold=True, spacing=0.95,
@@ -518,10 +518,10 @@ class Poster:
         text(s, tx, y, tw, affil_h, AFFIL, T["affil"], sub, spacing=1.25,
              name="Affiliation")
         if self.style == "standard":
-            # The signature rule: navy across the measure, teal cap on the left.
+            # The signature rule: navy across the measure, blue cap on the left.
             ry = HH - 8
             rect(s, M, ry + 1, W - 2 * M, 1.2, NAVY, name="Rule")
-            rect(s, M, ry, 60, 3.2, TEAL, name="Rule cap")
+            rect(s, M, ry, 60, 3.2, BLUE, name="Rule cap")
         return HH
 
     # -- footer -------------------------------------------------------------
@@ -555,7 +555,7 @@ class Poster:
         ax = x + cw + 20
         aw = W - M - qr - 20 - ax
         self.label(s, ax, fy + FH / 2 - 16, aw, "ACKNOWLEDGEMENTS",
-                   TEAL if on_navy else MUTED)
+                   BLUE if on_navy else MUTED)
         text(s, ax, fy + FH / 2 - 16 + self.label_h(), aw, 26,
              "This work was supported by the funding agency (grant no. 0000-0000). "
              "Replace with your own funding statement.",
@@ -597,7 +597,7 @@ if __name__ == "__main__":
     ap.add_argument("outdir", nargs="?", default="office")
     ap.add_argument("--size", default="all", choices=sorted(SIZES) + ["all"])
     ap.add_argument("--style", default="all", choices=list(STYLES) + ["all"])
-    ap.add_argument("--fonts", help="Archivo-Regular.ttf · Archivo-Bold.ttf 가 있는 폴더")
+    ap.add_argument("--fonts", help="Inter-Regular.ttf · Inter-SemiBold.ttf 가 있는 폴더")
     a = ap.parse_args()
     m = Measure(find_fonts(a.fonts))
     for size in SIZES if a.size == "all" else [a.size]:

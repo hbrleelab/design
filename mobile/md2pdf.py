@@ -21,7 +21,6 @@ import html as html_mod
 import re
 import shutil
 import sys
-import urllib.request
 from copy import deepcopy
 from pathlib import Path
 
@@ -43,27 +42,17 @@ CHROMIUM_CANDIDATES = [
     shutil.which("google-chrome") or "",
 ]
 
-ARCHIVO = "https://raw.githubusercontent.com/Omnibus-Type/Archivo/master/fonts/ttf"
-PRETENDARD = ("https://raw.githubusercontent.com/orioncactus/pretendard/main"
-              "/packages/pretendard/dist/public/static/alternative")
-FONTS = {
-    "Archivo-Regular.ttf": f"{ARCHIVO}/Archivo-Regular.ttf",
-    "Archivo-Bold.ttf": f"{ARCHIVO}/Archivo-Bold.ttf",
-    "Archivo-Italic.ttf": f"{ARCHIVO}/Archivo-Italic.ttf",
-    "Pretendard-Regular.ttf": f"{PRETENDARD}/Pretendard-Regular.ttf",
-    "Pretendard-SemiBold.ttf": f"{PRETENDARD}/Pretendard-SemiBold.ttf",
-    "Pretendard-Bold.ttf": f"{PRETENDARD}/Pretendard-Bold.ttf",
-}
+FONTS = (
+    "Inter-Regular.ttf",
+    "Inter-SemiBold.ttf",
+    "Pretendard-Regular.ttf",
+    "Pretendard-SemiBold.ttf",
+)
 
-FACE = """@font-face{font-family:'Archivo';src:url('{Archivo-Regular.ttf}') format('truetype');font-weight:400;font-style:normal;}
-@font-face{font-family:'Archivo';src:url('{Archivo-Bold.ttf}') format('truetype');font-weight:600 700;font-style:normal;}
-@font-face{font-family:'Archivo';src:url('{Archivo-Italic.ttf}') format('truetype');font-weight:400;font-style:italic;}
+FACE = """@font-face{font-family:'Inter';src:url('{Inter-Regular.ttf}') format('truetype');font-weight:400;font-style:normal;}
+@font-face{font-family:'Inter';src:url('{Inter-SemiBold.ttf}') format('truetype');font-weight:600;font-style:normal;}
 @font-face{font-family:'Pretendard';src:url('{Pretendard-Regular.ttf}') format('truetype');font-weight:400;font-style:normal;}
-@font-face{font-family:'Pretendard';src:url('{Pretendard-SemiBold.ttf}') format('truetype');font-weight:500 600;font-style:normal;}
-@font-face{font-family:'Pretendard';src:url('{Pretendard-Bold.ttf}') format('truetype');font-weight:700;font-style:normal;}"""
-
-CDN = """<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">"""
+@font-face{font-family:'Pretendard';src:url('{Pretendard-SemiBold.ttf}') format('truetype');font-weight:600;font-style:normal;}"""
 
 
 # --- front matter ----------------------------------------------------------
@@ -194,25 +183,12 @@ def rework_tables(doc):
 
 # --- fonts -----------------------------------------------------------------
 def ensure_fonts(font_dir):
-    """Return a file:// map of the fonts, downloading any that are missing.
-
-    Returns None when they cannot be obtained, and the caller falls back to the
-    CDN — which still renders, but only if the machine is online.
-    """
+    """Resolve the v2.1 font files bundled with the design repository."""
     font_dir = Path(font_dir)
-    font_dir.mkdir(parents=True, exist_ok=True)
-    out = {}
-    for name, url in FONTS.items():
-        path = font_dir / name
-        if not path.exists():
-            try:
-                with urllib.request.urlopen(url, timeout=60) as r:
-                    path.write_bytes(r.read())
-            except Exception as e:                       # offline, proxy, 404
-                print(f"  폰트 {name} 내려받기 실패: {e}", file=sys.stderr)
-                return None
-        out[name] = path.resolve().as_uri()
-    return out
+    missing = [name for name in FONTS if not (font_dir / name).is_file()]
+    if missing:
+        raise SystemExit("필요한 v2.1 글꼴 파일이 없습니다: " + ", ".join(missing))
+    return {name: (font_dir / name).resolve().as_uri() for name in FONTS}
 
 
 def fill_faces(faces):
@@ -231,7 +207,6 @@ def build_html(meta, body_html, faces):
     cover = meta.get("cover", "true").lower() not in {"false", "no", "0"}
 
     head_fonts = fill_faces(faces) if faces else ""
-    cdn = "" if faces else CDN
 
     cover_html = ""
     if cover and title:
@@ -249,7 +224,6 @@ def build_html(meta, body_html, faces):
 <head>
 <meta charset="utf-8">
 <title>{html_mod.escape(title) or 'HBRLRG'}</title>
-{cdn}
 <style>
 {head_fonts}
 {CSS.read_text(encoding='utf-8')}
@@ -289,8 +263,8 @@ def main():
     ap = argparse.ArgumentParser(description="Markdown -> HBRLRG mobile PDF")
     ap.add_argument("source")
     ap.add_argument("output")
-    ap.add_argument("--fonts", default=str(ROOT / ".fonts"),
-                    help="폰트 캐시 폴더 (없으면 내려받습니다)")
+    ap.add_argument("--fonts", default=str(ROOT / "fonts"),
+                    help="Inter·Pretendard Regular/SemiBold가 있는 저장소 fonts/ 폴더")
     ap.add_argument("--page", default="148mm x 210mm",
                     help='페이지 크기, 예 "90mm x 195mm"')
     ap.add_argument("--margin", default="12mm")
@@ -308,9 +282,6 @@ def main():
         LH.tostring(c, encoding="unicode") for c in doc.iterchildren())
 
     faces = ensure_fonts(args.fonts)
-    if faces is None:
-        print("  로컬 폰트를 쓰지 못해 CDN 으로 진행합니다 "
-              "(오프라인이면 서체가 대체됩니다)", file=sys.stderr)
 
     page_w, page_h = [s.strip() for s in args.page.lower().split("x")]
     page = build_html(meta, body_html, faces)

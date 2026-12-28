@@ -58,13 +58,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "${{ steps.tag.outputs.name }}" \
-            templates/hbrlrg-slides-v2.0.8.pptx \
-            templates/hbrlrg-letter-ko-letterhead-v2.0.8.docx \
-            templates/hbrlrg-letter-en-letterhead-v2.0.8.docx \
-            templates/hbrlrg-letter-ko-plain-v2.0.8.docx \
-            templates/hbrlrg-letter-en-plain-v2.0.8.docx \
+            templates/hbrlrg-slides-v2.1.0.pptx \
+            templates/hbrlrg-letter-ko-letterhead-v2.1.0.docx \
+            templates/hbrlrg-letter-en-letterhead-v2.1.0.docx \
+            templates/hbrlrg-letter-ko-plain-v2.1.0.docx \
+            templates/hbrlrg-letter-en-plain-v2.1.0.docx \
             templates/README.md \
-            design-system/v2.0/디자인규칙_확정안.md \
+            design-system/v2.1/디자인규칙_확정안.md \
+            design-system/v2.1/template-tokens.json \
             assets/logo/hbrlrg-horizontal-blue.png \
             assets/logo/hbrlrg-horizontal-blue.svg --repo "$GITHUB_REPOSITORY" --clobber
           gh release view "${{ steps.tag.outputs.name }}" --repo "$GITHUB_REPOSITORY" --json assets \

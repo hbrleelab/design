@@ -1,16 +1,16 @@
 {
-  "version": "2.0.11",
+  "version": "2.1.0",
   "rules": {
-    "path": "design-system/v2.0/디자인규칙_확정안.md",
-    "sha256": "9a92c4cc8f7d21df8f6da258112317b41fc3298cbf068481025133021d6677f1"
+    "path": "design-system/v2.1/디자인규칙_확정안.md",
+    "sha256": "cde44a3bba893444e02c036097377694aded43343aab51ddab948db6ff875701"
   },
   "tokens": {
-    "path": "design-system/v2.0/template-tokens.json",
-    "sha256": "5bbc3f52bcf9857c9d251be81229b49f08d3436799b548da9d85238616054039"
+    "path": "design-system/v2.1/template-tokens.json",
+    "sha256": "6b35745e3e3405871a5452c1f7b8232213d050de54cdaff20f3032c4f6a240bc"
   },
   "builder": {
     "path": "tools/build_templates.py",
-    "sha256": "03f74c43efff77a66e608af4c6cc9d0b684119466495a75a537492f9f5e452a1"
+    "sha256": "2ba44e630c24d47a02c3246e2c833fc4ce541eeb2267bdf24af85a6d0a57b017"
   },
   "assets": {
     "assets/logo/hbrlrg-horizontal.png": "ccf6f43dd8340e6b88cfb336360dc4917553cde83322766af6db25934b18b789",
@@ -21,10 +21,10 @@
     "assets/cm-logo-onnavy.png": "c88d3593a34178ac6cee3fb6131da4d289bc07401e5d74adfd73272fe506ead0"
   },
   "outputs": {
-    "hbrlrg-letter-ko-letterhead-v2.0.11.docx": "4bcaf841b72a980f162a614d8f55452953911b409e834c2916ba1271ccf0662f",
-    "hbrlrg-letter-ko-plain-v2.0.11.docx": "34515c18b19c5cd1d7b151aa861e5fda5afeb06777b8631a59441d7c3a46b4ea",
-    "hbrlrg-letter-en-letterhead-v2.0.11.docx": "71737ebe4f524b82f4468ddcd839a41eeeeef49797601e6fc71afbc51500e684",
-    "hbrlrg-letter-en-plain-v2.0.11.docx": "7cf4315abe94d5931258e4c84190f102756caf62b2c7e6f4ce8b91505aee3e24",
-    "hbrlrg-slides-v2.0.11.pptx": "092fceac7b0516bbbe4efb9c3aae21b4002b4c42adc87c983803d93442fa0a43"
+    "hbrlrg-letter-ko-letterhead-v2.1.0.docx": "0776c435f320da699f710f725a9cbe13423c4d5103cbbc9accdade0b94507d7f",
+    "hbrlrg-letter-ko-plain-v2.1.0.docx": "a1fca2a18dc4559112a09e1f1163cd55cf90872255f4eea2bae03fe66152122d",
+    "hbrlrg-letter-en-letterhead-v2.1.0.docx": "cdc738468fb0e2b37f2d3825b432d3d36264d2005576266fd4bf61795a800f07",
+    "hbrlrg-letter-en-plain-v2.1.0.docx": "6f4595a9687b39dc95c053ee1d7535b4ffab55ab24bbfef5c0d1aac6b29196cc",
+    "hbrlrg-slides-v2.1.0.pptx": "d8990ef15c8714bda639b637aee7905be12d25bbd8912925e2debf8a3bc463b4"
   }
 }

@@ -46,8 +46,12 @@ def box(sl, x, y, w, h, fill=None, r=None, line=None, lw=LW, shape=None):
     else: sh.line.fill.background()
     if r and shp == MSO_SHAPE.ROUNDED_RECTANGLE: sh.adjustments[0] = min(0.5, r / min(w, h))
     return sh
+def mark_korean(run):
+    """한글이 든 글에 언어를 표시한다. 표시가 없으면 PowerPoint가 줄 끝에서 낱말 중간을 끊는다."""
+    if any("\uac00" <= ch <= "\ud7a3" for ch in run.text): run._r.get_or_add_rPr().set("lang", "ko-KR")
+    return run
 def txt(sl, x, y, w, h, parts, size=11.5, color=BODY, bold=False, align="l", anchor="t", lsp=None):
-    """parts = 문자열 또는 [(글, {size,color,bold})] — '\\n' 원소는 줄 바꿈. 22 pt 이상은 자간 −1 %"""
+    """align: l 왼쪽 · c 가운데 · r 오른쪽 · j 좌우 정렬(두 줄 이상 이어지는 문장). parts = 문자열 또는 [(글, {size,color,bold})] — '\\n' 원소는 줄 바꿈. 22 pt 이상은 자간 −1 %"""
     tb = sl.shapes.add_textbox(Pt(x), Pt(y), Pt(w), Pt(h)); tf = tb.text_frame; tf.word_wrap = True
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = {"t": MSO_ANCHOR.TOP, "m": MSO_ANCHOR.MIDDLE, "b": MSO_ANCHOR.BOTTOM}[anchor]
@@ -56,11 +60,12 @@ def txt(sl, x, y, w, h, parts, size=11.5, color=BODY, bold=False, align="l", anc
     for t, st in parts:
         if t == "\n": p = tf.add_paragraph(); continue
         if lsp: p.line_spacing = lsp
-        p.alignment = {"l": PP_ALIGN.LEFT, "c": PP_ALIGN.CENTER, "r": PP_ALIGN.RIGHT}[align]
+        p.alignment = {"l": PP_ALIGN.LEFT, "c": PP_ALIGN.CENTER, "r": PP_ALIGN.RIGHT, "j": PP_ALIGN.JUSTIFY}[align]
         r = p.add_run(); r.text = t; f = r.font; sz = st.get("size", size)
         f.size = Pt(sz); f.bold = st.get("bold", bold); f.color.rgb = rgb(st.get("color", color)); f.name = "Inter"
         rPr = r._r.get_or_add_rPr()
         for tag in ("a:ea", "a:cs"): e = etree.SubElement(rPr, qn(tag)); e.set("typeface", "Pretendard")
+        mark_korean(r)
         if sz >= 22: rPr.set("spc", str(-int(round(sz))))
         if st.get("spc") is not None: rPr.set("spc", str(st["spc"]))
     return tb
@@ -93,7 +98,7 @@ def takeaway(sl, y, head, sentence, x=60, w=840, h=36):
     """장 아래 한 줄 결론. 옅은 면 + 파랑 알약 머리말 + #111 보통 굵기 문장(13.5 pt).
     쓰임: 본문 장 하단 1개 / 금지: 짙은 남색 띠·굵은 문장·한 장에 2개"""
     card(sl, x, y, w, h, PARCH); pw = pill(sl, x + 12, y + (h - 18) / 2, head)
-    txt(sl, x + 12 + pw + 12, y, w - pw - 36, h, sentence, size=13.5, color=INK, anchor="m")
+    txt(sl, x + 12 + pw + 12, y, w - pw - 36, h, sentence, size=13.5, color=INK, align="j", anchor="m")
 
 # ---------- 핵심 수치 타일 ----------
 def kpi(sl, x, y, w, h, num, unit, label, fill=PARCH, nsize=30):
@@ -139,7 +144,7 @@ def summary_list(sl, items, last, x=60, y=158, w=840, h=50, gap=8, card_fill=WHI
         ry = y + i * (h + gap); dk = i == len(items)
         box(sl, x, ry, w, h, DARK if dk else card_fill, r=R)
         txt(sl, x + 18, ry + 4, 230, h - 8, a, size=16, bold=True, color=WHITE if dk else INK, anchor="m")
-        txt(sl, x + 250, ry + 4, w - 260, h - 8, b, size=14.5, color=SUB_ON_DARK if dk else BODY, anchor="m")
+        txt(sl, x + 250, ry + 4, w - 260, h - 8, b, size=14.5, color=SUB_ON_DARK if dk else BODY, align="j", anchor="m")
 
 # ---------- 타임라인 ----------
 def timeline(sl, events, x0=92, x1=868, yl=252):
@@ -170,7 +175,7 @@ def flow(sl, steps, x=60, y=150, w=186, h=132, gap=32, fill=PARCH):
     for i, (ic, a, b) in enumerate(steps):
         cx = x + i * (w + gap); card(sl, cx, y, w, h, fill); icon_disc(sl, ic, cx + 34, y + 34, 44, WHITE)
         txt(sl, cx + 16, y + 64, w - 32, 18, a, size=12.5, bold=True, color=INK)
-        txt(sl, cx + 16, y + 84, w - 32, h - 90, b, size=10.5, color=BODY, lsp=1.1)
+        txt(sl, cx + 16, y + 84, w - 32, h - 90, b, size=10.5, color=BODY, align="j", lsp=1.1)
         if i < len(steps) - 1: arrow(sl, cx + w + 4, y + 66, cx + w + gap - 4, y + 66)
 
 # ---------- 비교 카드 ----------
@@ -183,7 +188,7 @@ def compare_cards(sl, left, right, x=60, y=150, cw=404, h=210, gap=32, fill=WHIT
         for j, r in enumerate(rows):
             ry = y + 54 + j * 50
             icon(sl, "circle-check" if ours else "circle-x", cx + 16, ry, 22, BLUE if ours else MUTED)
-            txt(sl, cx + 50, ry + 1, cw - 66, 44, r, size=11.5, color=BODY, lsp=1.1)
+            txt(sl, cx + 50, ry + 1, cw - 66, 44, r, size=11.5, color=BODY, align="j", lsp=1.1)
     vx = x + cw + gap / 2 - 16; box(sl, vx, y + h / 2 - 16, 32, 32, BLUE, shape=MSO_SHAPE.OVAL)
     txt(sl, vx, y + h / 2 - 16, 32, 32, "vs", size=10, bold=True, color=WHITE, align="c", anchor="m")
 

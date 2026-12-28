@@ -9,7 +9,7 @@
  * right trade on a phone, where scrolling is free and squinting is not.
  *
  * Deliberately smaller than the A4 templates: no running header, no running
- * footer, no page numbers, and no teal-capped rule. What carries the identity
+ * footer, no page numbers, and no accent cap rule. What carries the identity
  * here is the logo on the cover, the two brand colours, and the heading face.
  */
 
@@ -21,13 +21,19 @@
   --margin: 12mm;
 
   --navy: #14243F;
-  --teal: #0EA79A;
-  --ink: #2B2F36;
-  --muted: #6B7280;
-  --surface: #F6F7F9;
-  --border: #E4E7EC;
+  --blue: #004BAE;
+  --doc-dark: #000E2D;
+  --ink: #111111;
+  --body: #333333;
+  --muted: #666666;
+  --surface: #EFF3F6;
+  --border: #E3E3E3;
+  --emerald: #43C1C3;
+  --on-dark: #CFD8E5;
+  --blue-on-dark: #4F94EC;
 
-  --latin: 'Archivo', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --latin: 'Inter', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --ko: 'Pretendard', 'Inter', -apple-system, 'Apple SD Gothic Neo', sans-serif;
 }
 
 @page {
@@ -43,7 +49,7 @@ body {
   /* Phone-reading size. Do not reduce this to fit more on a page. */
   font-size: 11.5pt;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--body);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
   overflow-wrap: break-word;
@@ -91,7 +97,7 @@ body {
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: var(--navy);
+  color: var(--ink);
   text-wrap: pretty;
 }
 
@@ -112,8 +118,9 @@ body {
 
 /* --- headings ------------------------------------------------------------ */
 h1, h2, h3 {
-  color: var(--navy);
+  color: var(--ink);
   text-wrap: pretty;
+  text-align: left;
   break-after: avoid;          /* never leave a heading alone at a page foot */
 }
 
@@ -139,11 +146,12 @@ h3 {
   font-weight: 600;
 }
 
-p { margin: 0 0 3mm; }
+p { margin: 0 0 3mm; text-align: justify; text-align-last: left; hyphens: auto; }
 
-a { color: var(--navy); text-decoration: underline; }
+a, a:visited { color: var(--blue); text-decoration: underline; }
+a:hover { color: var(--blue); }
 
-strong { font-weight: 600; color: var(--navy); }
+strong { font-weight: 600; color: var(--body); }
 
 hr {
   border: 0;
@@ -152,25 +160,41 @@ hr {
 }
 
 /* --- lists ---------------------------------------------------------------
- * A teal square instead of a glyph, the one place the accent appears in body
- * copy. Centred on the first line, as in the A4 templates.
+ * Two-level slide limit; document and CV lists may use three levels. Markers
+ * carry hierarchy while text keeps the body color.
  */
 ul { margin: 0 0 3mm; padding: 0; list-style: none; }
 ul > li {
   position: relative;
   padding-left: 5mm;
   margin-bottom: 1.5mm;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
 }
 ul > li::before {
-  content: "";
+  content: "•";
   position: absolute;
   left: 0;
-  top: calc(11.5pt * 1.65 / 2 - 1.5pt);
-  width: 3pt;
-  height: 3pt;
-  border-radius: 1px;
-  background: var(--teal);
+  top: calc((1.28em - 1em) / 2);
+  font-size: 1.25em;
+  line-height: 1;
+  color: var(--blue);
 }
+ul ul { margin: 1mm 0 0; padding-left: 5mm; }
+ul ul > li::before {
+  content: "–";
+  font-size: 1em;
+  color: var(--muted);
+}
+ul ul ul { padding-left: 5mm; }
+ul ul ul > li::before {
+  content: "◦";
+  font-size: 1.15em;
+  color: var(--muted);
+}
+ul ul ul ul > li::before { content: ""; }
+
 
 ol { margin: 0 0 3mm; padding-left: 6mm; }
 ol > li { margin-bottom: 1.5mm; }
@@ -180,7 +204,7 @@ li > ul, li > ol { margin-top: 1.5mm; }
 blockquote {
   margin: 4mm 0;
   padding: 0 0 0 4mm;
-  border-left: 2px solid var(--teal);
+  border-left: 0.75pt solid var(--border);
   color: var(--muted);
 }
 
@@ -214,7 +238,7 @@ img { max-width: 100%; height: auto; }
  * second line under a name, and bold for what the eye should land on. */
 .card small { font-size: 0.85em; color: var(--muted); }
 .card__title small { display: inline-block; font-weight: 400; }
-.card__val b, .card__val strong { font-weight: 600; color: var(--navy); }
+.card__val b, .card__val strong { font-weight: 600; color: var(--body); }
 
 /* --- tables, four columns or fewer --------------------------------------
  * Kept as tables. The whole table avoids a page break; if it is simply taller
@@ -224,7 +248,8 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin: 0 0 4mm;
-  font-size: 10pt;
+  font-size: 9.5pt;
+  line-height: 14pt;
   break-inside: avoid;
 }
 
@@ -234,18 +259,18 @@ tr { break-inside: avoid; }
 th {
   text-align: left;
   background: var(--surface);
-  color: var(--muted);
-  font-size: 8.5pt;
+  color: var(--blue);
+  font-size: 9pt;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 2mm 2.5mm;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 0.75pt solid var(--border);
 }
 
 td {
   padding: 2mm 2.5mm;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 0.75pt solid var(--border);
   vertical-align: top;
 }
 
@@ -260,7 +285,8 @@ td {
 .card {
   break-inside: avoid;
   border: 1px solid var(--border);
-  border-left: 2px solid var(--teal);
+  border-left: 0.75pt solid var(--border);
+  border-radius: 8px;
   padding: 3mm 3.5mm;
   margin-bottom: 2.5mm;
 }
@@ -270,14 +296,14 @@ td {
   font-size: 12pt;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .card__row {
   display: flex;
   gap: 3mm;
-  font-size: 10pt;
-  line-height: 1.5;
+  font-size: 9.5pt;
+  line-height: 14pt;
   padding: 1mm 0;
 }
 .card__row + .card__row { border-top: 1px solid var(--border); }
@@ -298,7 +324,7 @@ td {
  * template can be checked in a browser before printing. */
 @media screen {
   body {
-    background: #8A8F98;
+    background: var(--surface);
     padding: 6mm 0;
   }
   .page {
@@ -308,7 +334,7 @@ td {
     padding: var(--margin);
     margin: 0 auto 6mm;
     background: #FFFFFF;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
   }
 }
 

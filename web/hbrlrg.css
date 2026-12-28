@@ -4,10 +4,10 @@
 
    Shared with the group's document templates (A4 letterhead / plain report)
    and the 1920×1080 slide template. Same palette, same typefaces, same
-   88×5px teal rule cap, same square-cornered geometry.
+   88×5px blue rule cap, same square-cornered geometry.
 
    Load order:
-     1. fonts (Archivo via Google Fonts, Pretendard via jsDelivr)
+     1. local Inter and Pretendard font files
      2. this file
      3. any page-specific overrides
 
@@ -17,8 +17,10 @@
 /* --------------------------------------------------------------------------
    1. Fonts
    -------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&display=swap");
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("../fonts/Pretendard-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("../fonts/Pretendard-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 
 /* --------------------------------------------------------------------------
    2. Tokens
@@ -26,34 +28,38 @@
 :root {
   /* Brand ---------------------------------------------------------------- */
   --hb-navy: #14243f;         /* primary. headings, rules, dark sections     */
-  --hb-teal: #0ea79a;         /* single accent. rule caps, bullets, CTA      */
-  --hb-teal-bright: #12c0b1;  /* teal button hover only                      */
-  --hb-teal-deep: #0b6f66;    /* on-teal caps and rules                      */
+  --hb-blue: #004bae;         /* single accent. rule caps, bullets, CTA      */
+  --hb-doc-dark: #000e2d;
+  --hb-blue-hover: #004bae;   /* light-background button hover               */
+  --hb-blue-deep: #000e2d;    /* dark text on blue button surfaces            */
+  --hb-blue-on-dark: #4f94ec;
+  --hb-blue-on-dark-hover: #7db1f2;
 
   /* Text ----------------------------------------------------------------- */
-  --hb-ink: #2b2f36;          /* body copy on light                          */
-  --hb-muted: #6b7280;        /* captions, meta, secondary on light          */
-  --hb-faint: #9aa1ab;        /* doc/slide footers — shared token, unused here */
+  --hb-ink: #111111;
+  --hb-body: #333333;          /* body copy on light                          */
+  --hb-muted: #666666;        /* captions, meta, secondary on light          */
+  --hb-faint: #666666;        /* doc/slide footers — shared token, unused here */
   --hb-on-navy: #ffffff;
-  --hb-on-navy-muted: #93a2bc; /* AA at 6.01:1 — smallest allowed on navy    */
-  --hb-on-navy-rule: #2c4066;  /* hairlines inside navy sections             */
-  --hb-on-teal-muted: #d6f2ef; /* decorative accents on teal — never body copy */
+  --hb-on-navy-muted: #cfd8e5; /* AA at 6.01:1 — smallest allowed on navy    */
+  --hb-on-navy-rule: #1c3570;  /* hairlines inside navy sections             */
+  --hb-on-blue-muted: #eff3f6; /* decorative accents on blue — never body copy */
 
   /* Surfaces ------------------------------------------------------------- */
   --hb-white: #ffffff;
-  --hb-surface: #f6f7f9;      /* alternating band, table header, image wells */
-  --hb-border: #e4e7ec;       /* standard hairline                           */
-  --hb-border-soft: #f0f1f4;  /* nested list dividers                        */
+  --hb-surface: #eff3f6;      /* alternating band, table header, image wells */
+  --hb-border: #e3e3e3;       /* standard hairline                           */
+  --hb-border-soft: #e3e3e3;  /* nested list dividers                        */
 
   /* Type ----------------------------------------------------------------- */
-  --hb-font: "Archivo", "Pretendard", -apple-system, BlinkMacSystemFont,
+  --hb-font: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont,
              "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-  --hb-font-kr: "Pretendard", "Archivo", -apple-system, "Apple SD Gothic Neo",
+  --hb-font-kr: "Pretendard", "Inter", -apple-system, "Apple SD Gothic Neo",
                 sans-serif;
 
-  --hb-w-light: 300;   /* big numerals, wordmark, list indices */
+  --hb-w-light: 400;   /* big numerals, wordmark, list indices */
   --hb-w-regular: 400;
-  --hb-w-medium: 500;  /* eyebrows, table labels */
+  --hb-w-medium: 400;  /* eyebrows, table labels */
   --hb-w-semibold: 600; /* all headings */
 
   /* Fluid type scale — mobile value → desktop value */
@@ -96,8 +102,8 @@
   --hb-cap-h: 4px;
 
   /* Other ---------------------------------------------------------------- */
-  --hb-radius: 0;                  /* deliberate: square corners everywhere */
-  --hb-radius-dot: 2px;            /* the one exception: bullet squares      */
+  --hb-radius: 12px;                  /* deliberate: square corners everywhere */
+  --hb-radius-dot: 0;            /* the one exception: bullet squares      */
   --hb-tap: 44px;                  /* minimum interactive height             */
   --hb-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --hb-dur: 160ms;
@@ -132,7 +138,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--hb-white);
-  color: var(--hb-ink);
+  color: var(--hb-body);
   font-family: var(--hb-font);
   font-size: var(--hb-fs-body);
   line-height: var(--hb-lh-body);
@@ -140,7 +146,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Korean copy: Archivo has no Hangul, so it falls through to Pretendard
+/* Korean copy: Inter has no Hangul, so it falls through to Pretendard
    automatically. Apply .hb-kr only when you want Pretendard metrics to
    drive the whole block (mixed Korean paragraphs, Korean headings). */
 .hb-kr { font-family: var(--hb-font-kr); }
@@ -148,7 +154,7 @@ body {
 h1, h2, h3, h4 {
   margin: 0;
   font-weight: var(--hb-w-semibold);
-  color: var(--hb-navy);
+  color: var(--hb-ink);
   letter-spacing: var(--hb-ls-heading);
   line-height: var(--hb-lh-heading);
   text-wrap: pretty;
@@ -159,22 +165,22 @@ h2 { font-size: var(--hb-fs-h2); }
 h3 { font-size: var(--hb-fs-h3); }
 h4 { font-size: var(--hb-fs-h4); }
 
-p { margin: 0; text-wrap: pretty; }
+p { margin: 0; text-wrap: pretty; text-align: justify; text-align-last: left; hyphens: auto; }
 
 img, svg { display: block; max-width: 100%; }
 
-a {
-  color: var(--hb-navy);
-  text-decoration: none;
+a, a:visited {
+  color: var(--hb-blue);
+  text-decoration: underline;
   transition: color var(--hb-dur) var(--hb-ease),
               background-color var(--hb-dur) var(--hb-ease),
               border-color var(--hb-dur) var(--hb-ease);
 }
-a:hover { color: var(--hb-teal); }
+a:hover, a:visited:hover { color: var(--hb-blue); }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--hb-teal);
+  outline: 2px solid var(--hb-blue);
   outline-offset: 3px;
 }
 
@@ -197,14 +203,14 @@ table { border-collapse: collapse; width: 100%; }
 /* Only three section backgrounds exist. Do not introduce a fourth. */
 .hb-section--surface { background: var(--hb-surface); }
 .hb-section--navy    { background: var(--hb-navy); color: var(--hb-on-navy); }
-.hb-section--teal    { background: var(--hb-teal); color: var(--hb-on-navy); }
+.hb-section--blue    { background: var(--hb-blue); color: var(--hb-on-navy); }
 
 /* Any dark context inverts headings. Keep .hb-hero and .hb-bleed in this
    list — they set their own navy background without the section modifier. */
 .hb-section--navy h1, .hb-section--navy h2,
 .hb-section--navy h3, .hb-section--navy h4,
-.hb-section--teal h1, .hb-section--teal h2,
-.hb-section--teal h3, .hb-section--teal h4,
+.hb-section--blue h1, .hb-section--blue h2,
+.hb-section--blue h3, .hb-section--blue h4,
 .hb-hero h1, .hb-hero h2, .hb-hero h3, .hb-hero h4,
 .hb-bleed h1, .hb-bleed h2, .hb-bleed h3, .hb-bleed h4 { color: var(--hb-on-navy); }
 
@@ -216,16 +222,16 @@ table { border-collapse: collapse; width: 100%; }
 
 /* --------------------------------------------------------------------------
    5. The rule cap — signature element
-      A hairline spanning the measure with a teal cap at its left end.
+      A hairline spanning the measure with a blue cap at its left end.
       Appears once per section header; never twice in one band.
    -------------------------------------------------------------------------- */
 .hb-cap {
   width: var(--hb-cap-w);
-  height: var(--hb-cap-h);
-  background: var(--hb-teal);
+  height: 1px;
+  background: var(--hb-border);
   flex: 0 0 auto;
 }
-.hb-section--teal .hb-cap { background: var(--hb-teal-deep); }
+.hb-section--blue .hb-cap { background: var(--hb-border); }
 
 .hb-rule {
   position: relative;
@@ -239,14 +245,7 @@ table { border-collapse: collapse; width: 100%; }
   height: 2px;
   background: var(--hb-navy);
 }
-.hb-rule::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 0;
-  width: var(--hb-cap-w);
-  height: var(--hb-cap-h);
-  background: var(--hb-teal);
-}
+.hb-rule::after { display: none; }
 /* Softer variant for sub-sections inside a page */
 .hb-rule--soft::before { background: var(--hb-border); }
 
@@ -260,12 +259,12 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--hb-navy);
   text-transform: uppercase;
 }
-/* Teal eyebrows are reserved for dark backgrounds, where contrast is fine.
-   On white, 13px teal measures 2.99:1 — use navy. */
+/* Blue eyebrows are reserved for dark backgrounds, where contrast is fine.
+   On white, 13px blue measures 2.99:1 — use navy. */
 .hb-section--navy .hb-eyebrow,
 .hb-hero .hb-eyebrow,
-.hb-bleed .hb-eyebrow { color: var(--hb-teal); }
-.hb-section--teal .hb-eyebrow { color: var(--hb-teal-deep); }
+.hb-bleed .hb-eyebrow { color: var(--hb-blue-on-dark); }
+.hb-section--blue .hb-eyebrow { color: var(--hb-blue-deep); }
 
 .hb-section-head { display: flex; flex-direction: column; gap: var(--hb-4); }
 .hb-section-head > h2 { margin-top: var(--hb-2); }
@@ -279,7 +278,7 @@ table { border-collapse: collapse; width: 100%; }
 .hb-section--navy .hb-lead,
 .hb-hero .hb-lead,
 .hb-bleed .hb-lead { color: var(--hb-on-navy-muted); }
-.hb-section--teal .hb-lead { color: var(--hb-on-navy); }
+.hb-section--blue .hb-lead { color: var(--hb-on-navy); }
 
 .hb-display {
   font-size: var(--hb-fs-display);
@@ -305,20 +304,28 @@ table { border-collapse: collapse; width: 100%; }
   cursor: pointer;
   white-space: nowrap;
 }
-.hb-btn--primary  { background: var(--hb-teal); color: var(--hb-white); }
-.hb-btn--primary:hover  { background: var(--hb-teal-bright); color: var(--hb-white); }
+.hb-btn--primary  { background: var(--hb-blue); color: var(--hb-white); }
+.hb-btn--primary:hover  { background: var(--hb-blue); color: var(--hb-white); filter: brightness(.92); }
 
-.hb-btn--navy     { background: var(--hb-navy); color: var(--hb-white); }
-.hb-btn--navy:hover     { background: var(--hb-teal); color: var(--hb-white); }
+.hb-btn--navy     { background: var(--hb-blue); color: var(--hb-white); }
+.hb-btn--navy:hover     { background: var(--hb-blue); color: var(--hb-white); filter: brightness(.92); }
 
 .hb-btn--outline  { background: transparent; border: 1px solid var(--hb-navy); color: var(--hb-navy); }
-.hb-btn--outline:hover  { border-color: var(--hb-teal); color: var(--hb-teal); }
+.hb-btn--outline:hover  { border-color: var(--hb-blue); color: var(--hb-blue); }
 
 /* On navy sections */
-.hb-section--navy .hb-btn--outline { border-color: var(--hb-on-navy-rule); color: var(--hb-white); }
-.hb-section--navy .hb-btn--outline:hover { border-color: var(--hb-teal); color: var(--hb-teal); }
+.hb-section--navy .hb-btn--outline { border-color: var(--hb-blue-on-dark); color: var(--hb-blue-on-dark); }
+.hb-section--navy .hb-btn--outline:hover { border-color: var(--hb-blue-on-dark-hover); color: var(--hb-blue-on-dark-hover); }
+.hb-hero .hb-btn--primary, .hb-bleed .hb-btn--primary,
+.hb-section--navy .hb-btn--primary, .hb-section--navy .hb-btn--navy {
+  background: var(--hb-blue-on-dark); color: var(--hb-doc-dark);
+}
+.hb-hero .hb-btn--primary:hover, .hb-bleed .hb-btn--primary:hover,
+.hb-section--navy .hb-btn--primary:hover, .hb-section--navy .hb-btn--navy:hover {
+  background: var(--hb-blue-on-dark-hover); color: var(--hb-doc-dark);
+}
 
-/* On teal sections */
+/* On blue sections */
 .hb-btn--invert { background: var(--hb-white); color: var(--hb-navy); font-weight: var(--hb-w-semibold); }
 .hb-btn--invert:hover { background: var(--hb-navy); color: var(--hb-white); }
 
@@ -327,7 +334,7 @@ table { border-collapse: collapse; width: 100%; }
   .hb-btn--block { width: auto; }
 }
 
-/* Text link with a teal underline — "All 120+ papers" */
+/* Text link with a blue underline — "All 120+ papers" */
 .hb-link-more {
   display: inline-flex;
   align-items: center;
@@ -335,9 +342,9 @@ table { border-collapse: collapse; width: 100%; }
   font-size: 1rem;
   font-weight: var(--hb-w-medium);
   color: var(--hb-navy);
-  border-bottom: 2px solid var(--hb-teal);
+  border-bottom: 2px solid var(--hb-blue);
 }
-.hb-link-more:hover { color: var(--hb-teal); }
+.hb-link-more:hover { color: var(--hb-blue); }
 
 /* --------------------------------------------------------------------------
    8. Header / nav
@@ -385,7 +392,6 @@ table { border-collapse: collapse; width: 100%; }
 @media (min-width: 1200px) {
   .hb-wordmark img { height: 37px; }
 }
-}
 
 .hb-nav { display: none; }
 .hb-nav__link {
@@ -399,7 +405,7 @@ table { border-collapse: collapse; width: 100%; }
 .hb-nav__link:hover,
 .hb-nav__link[aria-current="page"] {
   color: var(--hb-navy);
-  border-bottom-color: var(--hb-teal);
+  border-bottom-color: var(--hb-blue);
 }
 
 .hb-burger {
@@ -417,7 +423,7 @@ table { border-collapse: collapse; width: 100%; }
   cursor: pointer;
 }
 .hb-burger span { display: block; width: 24px; height: 2px; background: var(--hb-navy); }
-.hb-burger span:last-child { width: 16px; background: var(--hb-teal); }
+.hb-burger span:last-child { width: 16px; background: var(--hb-blue); }
 
 @media (min-width: 900px) {
   .hb-nav { display: flex; align-items: center; gap: var(--hb-10); }
@@ -514,7 +520,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 .hb-metric { display: flex; flex-direction: column; gap: var(--hb-2); min-width: 0; }
-.hb-metric__cap { width: 40px; height: 3px; background: var(--hb-teal); }
+.hb-metric__cap { display: none; }
 .hb-metric__value {
   font-weight: var(--hb-w-light);
   font-size: var(--hb-fs-metric);
@@ -552,7 +558,7 @@ table { border-collapse: collapse; width: 100%; }
 .hb-numlist__index {
   font-weight: var(--hb-w-light);
   font-size: 1.3125rem;
-  color: var(--hb-teal);
+  color: var(--hb-blue);
   flex: 0 0 auto;
   font-variant-numeric: tabular-nums;
 }
@@ -616,7 +622,7 @@ table { border-collapse: collapse; width: 100%; }
 .hb-pub__year {
   font-weight: var(--hb-w-light);
   font-size: 1.125rem;
-  color: var(--hb-teal);
+  color: var(--hb-blue);
   font-variant-numeric: tabular-nums;
 }
 .hb-pub__dot { width: 4px; height: 4px; border-radius: 1px; background: #d2d6dd; flex: 0 0 auto; }
@@ -716,12 +722,12 @@ table { border-collapse: collapse; width: 100%; }
   border-bottom: 1px solid var(--hb-border-soft);
 }
 .hb-linklist a:last-child { border-bottom: 0; }
-.hb-linklist a:hover { color: var(--hb-teal); }
+.hb-linklist a:hover, a:visited:hover { color: var(--hb-blue); }
 @media (min-width: 1000px) {
   .hb-linklist { flex-direction: row; flex-wrap: wrap; gap: 0 var(--hb-8); }
   .hb-linklist a { border-bottom: 1px solid #d2d6dd; min-height: 0; }
   .hb-linklist a:last-child { border-bottom: 1px solid #d2d6dd; }
-  .hb-linklist a:hover { border-bottom-color: var(--hb-teal); }
+  .hb-linklist a:hover { border-bottom-color: var(--hb-blue); }
 }
 
 /* Member grid */
@@ -777,7 +783,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
-   15. Bullets — 9–16px teal squares, aligned to the first text line
+   15. Bullets — 9–16px blue squares, aligned to the first text line
        The margin-top values are computed as
          (font-size × line-height ÷ 2) − (dot ÷ 2)
        so the square centres on the first line's x-height band.
@@ -786,21 +792,31 @@ table { border-collapse: collapse; width: 100%; }
 
 .hb-bullet { display: flex; gap: var(--hb-3); }
 .hb-bullet::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 9px;
-  height: 9px;
-  border-radius: var(--hb-radius-dot);
-  background: var(--hb-teal);
-  margin-top: 8px;                 /* 15px × 1.6 ÷ 2 − 4.5 */
+  content: "•";
+  flex: 0 0 1.25em;
+  color: var(--hb-blue);
+  font-size: 1.25em;
+  line-height: 1;
+  text-align: center;
+  margin-top: calc((1.28em - 1em) / 2);
 }
-.hb-bullet p { font-size: var(--hb-fs-sm); line-height: 1.6; }
-.hb-section--navy .hb-bullet p { color: #c6d0e0; }
+.hb-bullet p { font-size: var(--hb-fs-sm); line-height: 1.6; color: var(--hb-body); }
+.hb-bullet p { text-align: justify; text-align-last: left; hyphens: auto; }
+.hb-bullets .hb-bullets { margin-left: 16px; }
+.hb-bullets .hb-bullets .hb-bullet::before { content: "–"; color: var(--hb-muted); font-size: 1em; flex-basis: 1em; margin-top: calc((1.6em - 1em) / 2); }
+.hb-bullets .hb-bullets .hb-bullets .hb-bullet::before { content: "◦"; color: var(--hb-muted); font-size: 1.15em; flex-basis: 1.15em; margin-top: calc((1.6em - 1em) / 2); }
+.hb-bullet:has(+ .hb-bullets) p, .hb-bullet:has(> .hb-bullets) p { font-weight: 600; }
+.hb-section--navy .hb-bullet p { color: var(--hb-on-navy-muted); }
+.hb-section--navy .hb-bullet::before { color: var(--hb-blue-on-dark); }
+.hb-section--navy a, .hb-section--navy a:visited,
+.hb-hero a, .hb-hero a:visited, .hb-bleed a, .hb-bleed a:visited { color: var(--hb-blue-on-dark); }
+.hb-section--navy a:hover, .hb-hero a:hover, .hb-bleed a:hover { color: var(--hb-blue-on-dark-hover); }
+.hb-section--navy a:focus-visible, .hb-hero a:focus-visible, .hb-bleed a:focus-visible { outline-color: var(--hb-blue-on-dark); }
 
 @media (min-width: 900px) {
   .hb-bullets { gap: var(--hb-4); }
   .hb-bullet { gap: var(--hb-4); }
-  .hb-bullet::before { width: 10px; height: 10px; margin-top: 9px; }
+  .hb-bullet::before { flex-basis: 1.25em; font-size: 1.25em; margin-top: calc((1.24em - 1em) / 2); }
   .hb-bullet p { font-size: 1.125rem; line-height: 1.55; }
 }
 
@@ -895,7 +911,7 @@ table { border-collapse: collapse; width: 100%; }
   font-size: 0.75rem;
   font-weight: var(--hb-w-medium);
   letter-spacing: var(--hb-ls-label);
-  color: var(--hb-teal);
+  color: var(--hb-blue);
   text-transform: uppercase;
 }
 .hb-footer__cols a {
@@ -998,7 +1014,7 @@ table { border-collapse: collapse; width: 100%; }
    -------------------------------------------------------------------------- */
 @media print {
   .hb-header, .hb-burger, .hb-nav, .hb-skip { display: none !important; }
-  .hb-section--navy, .hb-section--teal, .hb-footer, .hb-hero {
+  .hb-section--navy, .hb-section--blue, .hb-footer, .hb-hero {
     background: #fff !important;
     color: #000 !important;
   }
