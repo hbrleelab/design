@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check the exact lockup art and placement on the cover and closing slides."""
+import json
 from pathlib import Path
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
-ROOT=Path(__file__).resolve().parents[1]; DECK=ROOT/'templates/hbrlrg-slides-v2.0.8.pptx'; PT=12700
+ROOT=Path(__file__).resolve().parents[1]; VERSION=json.loads((ROOT/'design-system/v2.0/template-tokens.json').read_text())['version']; DECK=ROOT/f'templates/hbrlrg-slides-v{VERSION}.pptx'; PT=12700
 def pt(v): return v/PT
 def main():
     prs=Presentation(DECK)

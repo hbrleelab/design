@@ -1,5 +1,5 @@
 {
-  "version": "2.0.10",
+  "version": "2.0.11",
   "source_rules": "design-system/v2.0/디자인규칙_확정안.md",
   "slide": {
     "width_pt": 960,
@@ -12,7 +12,32 @@
     "subtitle": "CFD8E5",
     "hairline": "E3E3E3",
     "font_en": "Inter",
-    "font_ko": "Pretendard"
+    "font_ko": "Pretendard",
+    "bullet_list": {
+      "markers": [
+        "■",
+        "–",
+        "○"
+      ],
+      "marker_colors": [
+        "004BAE",
+        "626975",
+        "626975"
+      ],
+      "text_color": "333333",
+      "font_size_pt": [
+        13,
+        12,
+        11.5
+      ],
+      "indent_pt": [
+        0,
+        32,
+        64
+      ],
+      "max_level": 3,
+      "use_fourth_level": false
+    }
   },
   "document": {
     "page_mm": [
@@ -50,6 +75,50 @@
     "font_en": "Inter",
     "font_ko": "Pretendard",
     "plain_header_logo_anchor_x_mm": 15.41667,
-    "plain_header_logo_anchor_y_mm": 18.49
+    "plain_header_logo_anchor_y_mm": 18.49,
+    "bullet_list": {
+      "levels": [
+        {
+          "marker": "■",
+          "marker_color": "004BAE",
+          "text_color": "333333",
+          "font_size_pt": 10.5,
+          "left_indent_mm": 6.35,
+          "hanging_mm": 4.23,
+          "space_before_pt": 8,
+          "space_after_pt": 0,
+          "mark_raise_pt": 1
+        },
+        {
+          "marker": "–",
+          "marker_color": "626975",
+          "text_color": "333333",
+          "font_size_pt": 10,
+          "left_indent_mm": 12.7,
+          "hanging_mm": 4.23,
+          "space_before_pt": 0,
+          "space_after_pt": 0,
+          "mark_raise_pt": 2
+        },
+        {
+          "marker": "○",
+          "marker_color": "626975",
+          "text_color": "333333",
+          "font_size_pt": 9.5,
+          "left_indent_mm": 19.05,
+          "hanging_mm": 4.23,
+          "space_before_pt": 0,
+          "space_after_pt": 0,
+          "mark_raise_pt": 1
+        }
+      ],
+      "max_level": 3,
+      "font_en": "Inter",
+      "font_ko": "Pretendard",
+      "use_fourth_level": false,
+      "numbered_list_nesting": "Start nested bullets at HBRL Bullet 2; HBRL Bullet 3 is the next level; continue the numbered list afterward.",
+      "parent_style": "HBRL Bullet 1 Parent (use only when the level-1 item has child items)",
+      "tab_navigation": "Tab demotes; Shift+Tab promotes at paragraph start"
+    }
   }
 }

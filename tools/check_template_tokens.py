@@ -27,6 +27,16 @@ def main():
     assert d['letterhead_table_logo_slot_mm']==29 and d['plain_header_logo_width_mm']==31 and d['plain_header_logo_slot_mm']==31.5 and d['plain_header_contact_gap_mm']==12
     assert d['plain_header_logo_asset']=='assets/logo/hbrlrg-horizontal-blue.png'
     assert d['plain_header_logo_anchor_x_mm']==15.41667 and d['plain_header_logo_anchor_y_mm']==18.49
+    bullet=d['bullet_list']
+    assert [x['marker'] for x in bullet['levels']]==['■','–','○']
+    assert [x['marker_color'] for x in bullet['levels']]==['004BAE','626975','626975']
+    assert all(x['text_color']=='333333' for x in bullet['levels'])
+    assert bullet['levels'][0]['space_before_pt']==8 and bullet['use_fourth_level'] is False
+    require('HBRL Bullet 1 Parent')
+    require('세 단계 모두 본문색')
+    sb=s['bullet_list']
+    assert sb['markers']==['■','–','○'] and sb['font_size_pt']==[13,12,11.5]
+    assert sb['marker_colors']==['004BAE','626975','626975'] and sb['text_color']=='333333'
     assert d['header_rule_color']=='D8DEE7' and d['header_rule_pt']==0.5
     assert d['letterhead_rule_y_mm']==50.0 and d['plain_header_rule_y_mm']==33.32
     assert d['plain_header_contact_lines']==['https://hbrl-research.group','hbrlee@unist.ac.kr']

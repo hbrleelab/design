@@ -5,8 +5,9 @@ from docx import Document
 from docx.shared import Mm
 from zipfile import ZipFile
 import xml.etree.ElementTree as ET
-import re, uuid, posixpath
+import re, uuid, posixpath, json
 ROOT=Path(__file__).resolve().parents[1]; T=ROOT/'templates'
+VERSION=json.loads((ROOT/'design-system/v2.0/template-tokens.json').read_text())['version']
 EMU_PER_MM=36000
 WP='http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'
 A='http://schemas.openxmlformats.org/drawingml/2006/main'
@@ -15,14 +16,30 @@ R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 P='http://schemas.openxmlformats.org/package/2006/relationships'
 CT='http://schemas.openxmlformats.org/package/2006/content-types'
 FILES=[
- ('hbrlrg-letter-ko-letterhead-v2.0.8.docx',True,'ko'),
- ('hbrlrg-letter-en-letterhead-v2.0.8.docx',True,'en'),
- ('hbrlrg-letter-ko-plain-v2.0.8.docx',False,'ko'),
- ('hbrlrg-letter-en-plain-v2.0.8.docx',False,'en'),
+ (f'hbrlrg-letter-ko-letterhead-v{VERSION}.docx',True,'ko'),
+ (f'hbrlrg-letter-en-letterhead-v{VERSION}.docx',True,'en'),
+ (f'hbrlrg-letter-ko-plain-v{VERSION}.docx',False,'ko'),
+ (f'hbrlrg-letter-en-plain-v{VERSION}.docx',False,'en'),
 ]
 def main():
     for name,letterhead,lang in FILES:
         path=T/name; d=Document(path); s=d.sections[0]
+        with ZipFile(path) as z:
+            nr=ET.fromstring(z.read('word/numbering.xml'))
+            sr=ET.fromstring(z.read('word/styles.xml'))
+            abstract=[a for a in nr.findall('.//{%s}abstractNum'%W) if a.find('{%s}multiLevelType'%W) is not None and a.find('{%s}multiLevelType'%W).get('{%s}val'%W)=='multilevel']
+            assert abstract, f'{name}: native multilevel bullet list missing'
+            levels=abstract[-1].findall('{%s}lvl'%W)
+            assert len(levels)==3, f'{name}: expected three bullet levels'
+            assert [l.find('{%s}lvlText'%W).get('{%s}val'%W) for l in levels]==['■','–','○'], f'{name}: bullet markers differ'
+            assert [l.find('{%s}rPr/{%s}color'%(W,W)).get('{%s}val'%W) for l in levels]==['004BAE','626975','626975'], f'{name}: marker colors differ'
+            assert [l.find('{%s}rPr/{%s}position'%(W,W)).get('{%s}val'%W) for l in levels]==['2','4','2'], f'{name}: marker vertical alignment differs'
+            assert int(levels[0].find('{%s}pPr/{%s}spacing'%(W,W)).get('{%s}before'%W))==160, f'{name}: top-level group gap must be 8 pt'
+            assert [l.find('{%s}pPr/{%s}ind'%(W,W)).get('{%s}left'%W) for l in levels]==['360','720','1080'], f'{name}: bullet indent steps differ'
+            style_ids={st.get('{%s}styleId'%W) for st in sr.findall('.//{%s}style'%W)}
+            assert {'HBRLBullet1','HBRLBullet2','HBRLBullet3','HBRLBullet1Parent'} <= style_ids, f'{name}: named bullet styles missing'
+            parent=sr.find('.//{%s}style[@{%s}styleId="HBRLBullet1Parent"]'%(W,W))
+            assert parent is not None and parent.find('{%s}rPr/{%s}b'%(W,W)) is not None, f'{name}: parent-with-children style must be semibold'
         assert abs(s.page_width-Mm(210))<400 and abs(s.page_height-Mm(297))<400, f'{name}: page is not A4 portrait'
         assert abs(s.left_margin-Mm(18))<400 and abs(s.right_margin-Mm(18))<400, f'{name}: side margins mismatch'
         body='\n'.join(p.text for p in d.paragraphs)
@@ -130,8 +147,7 @@ def main():
             contact_p=right_cell.find('./w:p',ns)
             contact_spacing=contact_p.find('./w:pPr/w:spacing',ns)
             assert contact_spacing is None or contact_spacing.get('{%s}before'%ns['w']) in (None,'0'), f'{name}: contacts must not rely on negative paragraph spacing'
-        required_mm=25.22 if letterhead else 31*708/2400
-        assert spacing is not None and spacing.get('{%s}lineRule'%ns['w'])=='exact' and float(spacing.get('{%s}line'%ns['w']))/56.6929>=required_mm-.03, f'{name}: image line box is shorter than the logo/emblem and may clip it'
+        assert spacing is not None and spacing.get('{%s}lineRule'%ns['w'])=='auto' and spacing.get('{%s}line'%ns['w'])=='240', f'{name}: logo paragraph must use automatic 12 pt line spacing so Word can expand around the image without clipping'
         if letterhead:
             assert extents and abs(extents[0][0]/EMU_PER_MM-25.22)<.02 and abs(extents[0][1]/EMU_PER_MM-25.22)<.02, f'{name}: UNIST emblem must be a 25.22 mm square, got {extents[:1]}'
         else:

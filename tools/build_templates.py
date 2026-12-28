@@ -6,6 +6,7 @@ from lxml import etree
 from pathlib import Path
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.shared import Inches, Mm, Pt, RGBColor
 from docx.oxml import OxmlElement
@@ -23,6 +24,7 @@ OUT=Path(os.environ.get('HBRLRG_TEMPLATE_OUT', ROOT/'templates'))
 ASSETS=ROOT/'assets'
 TOK=json.loads(TOKENS.read_text())
 S=TOK['slide']; D=TOK['document']
+VERSION=TOK['version']
 BLUE=D['blue']; DARK=D['dark']; SLIDE_DARK=S['dark']; PARCH=D['parch']; INK='111111'; BODY='333333'; MUTED='666666'; HAIR='E3E3E3'; HEADER_RULE=D['header_rule_color']; WHITE='FFFFFF'
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -127,7 +129,7 @@ def embed_word_fonts(path):
     for index,(family,weight,rel,data) in enumerate(src,1):
         # Stable GUIDs keep regenerated templates byte-identical. OOXML's
         # obfuscated-font key applies the reversed 16-byte GUID to bytes 0..31.
-        key_uuid=uuid.uuid5(uuid.NAMESPACE_URL,'hbrleelab/design/v2.0.8/'+family+'/'+weight)
+        key_uuid=uuid.uuid5(uuid.NAMESPACE_URL,'hbrleelab/design/v'+VERSION+'/'+family+'/'+weight)
         key='{'+str(key_uuid).upper()+'}'
         key_bytes=key_uuid.bytes[::-1]
         obfuscated=bytearray(data)
@@ -262,8 +264,9 @@ def header_block(doc, lang, letterhead):
     left.text=''
     p=left.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.LEFT; p.paragraph_format.space_after=Pt(0)
     p.paragraph_format.space_before=Pt((D['letterhead_emblem_y_mm']-sec.header_distance.mm)*72/25.4 if letterhead else 0)
-    # Word/LibreOffice clips inline pictures when the paragraph has a shorter exact line box.
-    p.paragraph_format.line_spacing=Mm(D['letterhead_emblem_box_mm'] if letterhead else 31*708/2400)
+    # Keep the paragraph's line box automatic so Word and LibreOffice can expand
+    # around the inline emblem/logo; an exact-height box clips the artwork.
+    p.paragraph_format.line_spacing=1.0
     if letterhead:
         p.add_run().add_picture(str(ASSETS/'unist-emblem.png'),width=Mm(D['letterhead_emblem_box_mm']),height=Mm(D['letterhead_emblem_box_mm']))
     else:
@@ -308,6 +311,7 @@ def build_doc(lang, letterhead):
     for name,size in [('Title',13),('Heading 1',13),('Heading 2',11)]:
         st=doc.styles[name]; st.font.name='Inter' if lang=='en' else 'Pretendard'; st.font.size=Pt(size); st.font.bold=True; st.font.color.rgb=RGBColor.from_string(DARK)
         st._element.rPr.rFonts.set(qn('w:eastAsia'),'Pretendard' if lang=='ko' else 'Inter')
+    add_bullet_list_styles(doc,lang)
     if lang=='en':
         date='December 14, 2026'; recipient='Admissions Committee\nExample University\nProfessor Gildong Hong'; eyebrow='FICTIONAL SAMPLE · DESIGN REVIEW ONLY'; title='Letter of Recommendation'; sal='Dear Professor Hong,'
         paras=["This fictional sample recommends Minseo Kim for admission to the graduate program in semiconductor materials at Example University. It is provided only to demonstrate the editable Word template.","In this fictional example, Minseo demonstrates a strong grasp of materials science, careful experimental planning, and clear communication with collaborators. These details are placeholders and do not describe a real candidate.","Please replace this text with an evidence-based assessment of the candidate’s preparation, research contributions, and fit for the program."]
@@ -330,10 +334,80 @@ def build_doc(lang, letterhead):
     add_paragraph(doc,signature,11,font,INK,bold=True,after=0,line=15)
     add_paragraph(doc,role,9,font,MUTED,after=0,line=13)
     doc.core_properties.title=('Letter of Recommendation Template' if lang=='en' else '추천서 템플릿') + (' · Letterhead' if letterhead else ' · Plain')
-    doc.core_properties.subject='HBRLRG design system v2.0.8 draft; fictional editable example'
+    doc.core_properties.subject=f'HBRLRG design system v{VERSION} draft; fictional editable example'
     doc.core_properties.author='HBRL Research Group'
-    path=OUT/f"hbrlrg-letter-{lang}-{'letterhead' if letterhead else 'plain'}-v2.0.8.docx"
+    path=OUT/f"hbrlrg-letter-{lang}-{'letterhead' if letterhead else 'plain'}-v{VERSION}.docx"
     doc.save(path); harden_word_fonts(path,lang); embed_word_fonts(path); return path
+
+def add_bullet_list_styles(doc,lang):
+    """Embed a native, editable three-level Word bullet list in a template."""
+    from docx.oxml.ns import nsmap
+    W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+    q=lambda name: '{%s}%s'%(W,name)
+    numbering=doc.part.numbering_part.element
+    existing_abs=[int(n.get(q('abstractNumId'))) for n in numbering.findall(q('abstractNum')) if n.get(q('abstractNumId')) is not None]
+    existing_num=[int(n.get(q('numId'))) for n in numbering.findall(q('num')) if n.get(q('numId')) is not None]
+    abstract_id=max(existing_abs,default=-1)+1
+    num_id=max(existing_num,default=0)+1
+    abstract=OxmlElement('w:abstractNum'); abstract.set(q('abstractNumId'),str(abstract_id))
+    multi=OxmlElement('w:multiLevelType'); multi.set(q('val'),'multilevel'); abstract.append(multi)
+    bullet_cfg=D['bullet_list']['levels']
+    bullet_chars=[item['marker'] for item in bullet_cfg]
+    colors=[item['marker_color'] for item in bullet_cfg]
+    text_colors=[item['text_color'] for item in bullet_cfg]
+    sizes=[round(item['font_size_pt']*2) for item in bullet_cfg]
+    left_twips=[round(item['left_indent_mm']*56.6929) for item in bullet_cfg]
+    hanging_twips=round(bullet_cfg[0]['hanging_mm']*56.6929)
+    for level in range(3):
+        lvl=OxmlElement('w:lvl'); lvl.set(q('ilvl'),str(level))
+        for tag,val in [('start','1'),('numFmt','bullet')]:
+            child=OxmlElement('w:'+tag); child.set(q('val'),val); lvl.append(child)
+        pstyle=OxmlElement('w:pStyle'); pstyle.set(q('val'),f'HBRLBullet{level+1}'); lvl.append(pstyle)
+        suff=OxmlElement('w:suff'); suff.set(q('val'),'tab'); lvl.append(suff)
+        text=OxmlElement('w:lvlText'); text.set(q('val'),bullet_chars[level]); lvl.append(text)
+        jc=OxmlElement('w:lvlJc'); jc.set(q('val'),'left'); lvl.append(jc)
+        ppr=OxmlElement('w:pPr')
+        tabs=OxmlElement('w:tabs'); tab=OxmlElement('w:tab'); tab.set(q('val'),'num'); tab.set(q('pos'),str(left_twips[level])); tabs.append(tab); ppr.append(tabs)
+        ind=OxmlElement('w:ind'); ind.set(q('left'),str(left_twips[level])); ind.set(q('hanging'),str(hanging_twips)); ppr.append(ind)
+        spacing=OxmlElement('w:spacing'); spacing.set(q('before'),str(round(bullet_cfg[level]['space_before_pt']*20))); spacing.set(q('after'),str(round(bullet_cfg[level]['space_after_pt']*20))); ppr.append(spacing)
+        lvl.append(ppr)
+        rpr=OxmlElement('w:rPr')
+        fonts=OxmlElement('w:rFonts')
+        for attr,value in [('ascii','Inter'),('hAnsi','Inter'),('cs','Pretendard'),('eastAsia','Pretendard')]: fonts.set(q(attr),value)
+        rpr.append(fonts)
+        color=OxmlElement('w:color'); color.set(q('val'),colors[level]); rpr.append(color)
+        sz=OxmlElement('w:sz'); sz.set(q('val'),str(sizes[level])); rpr.append(sz)
+        pos=OxmlElement('w:position'); pos.set(q('val'),str(round(bullet_cfg[level]['mark_raise_pt']*2))); rpr.append(pos)
+        lvl.append(rpr); abstract.append(lvl)
+    numbering.append(abstract)
+    num=OxmlElement('w:num'); num.set(q('numId'),str(num_id))
+    absref=OxmlElement('w:abstractNumId'); absref.set(q('val'),str(abstract_id)); num.append(absref); numbering.append(num)
+    # Named paragraph styles are visible in Word's style menu. Applying level 1
+    # starts a native list; Tab demotes and Shift+Tab promotes at paragraph start.
+    for level in range(3):
+        name=f'HBRL Bullet {level+1}'
+        try: style=doc.styles[name]
+        except KeyError: style=doc.styles.add_style(name,WD_STYLE_TYPE.PARAGRAPH)
+        style.base_style=doc.styles['Normal']
+        style.font.name='Inter' if lang=='en' else 'Pretendard'
+        style.font.size=Pt(sizes[level]/2)
+        style.font.color.rgb=RGBColor.from_string(text_colors[level])
+        style._element.rPr.rFonts.set(qn('w:eastAsia'),'Pretendard' if lang=='ko' else 'Inter')
+        ppr=style._element.get_or_add_pPr()
+        numpr=ppr.find(q('numPr'))
+        if numpr is None: numpr=OxmlElement('w:numPr'); ppr.append(numpr)
+        ilvl=OxmlElement('w:ilvl'); ilvl.set(q('val'),str(level)); numpr.append(ilvl)
+        nref=OxmlElement('w:numId'); nref.set(q('val'),str(num_id)); numpr.append(nref)
+    parent_name='HBRL Bullet 1 Parent'
+    try: parent_style=doc.styles[parent_name]
+    except KeyError: parent_style=doc.styles.add_style(parent_name,WD_STYLE_TYPE.PARAGRAPH)
+    parent_style.base_style=doc.styles['HBRL Bullet 1']
+    parent_style.font.bold=True
+    ppr=parent_style._element.get_or_add_pPr()
+    numpr=ppr.find(q('numPr'))
+    if numpr is None: numpr=OxmlElement('w:numPr'); ppr.append(numpr)
+    ilvl=OxmlElement('w:ilvl'); ilvl.set(q('val'),'0'); numpr.append(ilvl)
+    nref=OxmlElement('w:numId'); nref.set(q('val'),str(num_id)); numpr.append(nref)
 
 def add_shape(slide,typ,x,y,w,h,fill,line=None):
     sh=slide.shapes.add_shape(typ,PptInches(x/72),PptInches(y/72),PptInches(w/72),PptInches(h/72))
@@ -350,6 +424,20 @@ def add_text(slide,text,x,y,w,h,size,color,font='Inter',bold=False,align=PP_ALIG
         run=p.add_run(); run.text=line; run.font.name=font; run.font.size=PptPt(size); run.font.bold=bold; run.font.color.rgb=PptRGB.from_string(color)
         run._r.get_or_add_rPr().set('lang','ko-KR' if font=='Pretendard' else 'en-US')
     return sh
+
+def add_slide_bullet(slide,text,x,y,level):
+    """Editable slide bullet using the same three markers as document lists."""
+    sizes=S['bullet_list']['font_size_pt']; indents=S['bullet_list']['indent_pt']
+    marker_colors=S['bullet_list']['marker_colors']; marker_x=x+indents[level]
+    size=sizes[level]; marker_size=[8,7,8][level]
+    center_y=y+(size+14)/2
+    if level==0:
+        add_shape(slide,MSO_SHAPE.RECTANGLE,marker_x,center_y-marker_size/2,marker_size,marker_size,marker_colors[level])
+    elif level==1:
+        add_shape(slide,MSO_SHAPE.RECTANGLE,marker_x,center_y-1,12,2,marker_colors[level])
+    else:
+        add_shape(slide,MSO_SHAPE.OVAL,marker_x,center_y-marker_size/2,marker_size,marker_size,WHITE,marker_colors[level])
+    return add_text(slide,text,marker_x+20,y,650,size+14,size,BODY,font=S['font_ko'])
 
 def build_deck():
     prs=Presentation(); prs.slide_width=PptInches(13.3333333333); prs.slide_height=PptInches(7.5)
@@ -374,10 +462,9 @@ def build_deck():
     add_text(sl,'01  ·  RESEARCH QUESTION',60,42,840,22,10,BLUE,bold=True)
     add_text(sl,'Build the slide around one clear idea',60,68,840,40,26,INK,bold=True)
     add_text(sl,'State the takeaway first, then use evidence to support it.',60,112,840,25,14,BODY)
-    for x,title,body in [(60,'Question','What is the key mechanism?'),(348,'Evidence','Which observation supports it?'),(636,'Implication','What should the audience remember?')]:
-        add_shape(sl,MSO_SHAPE.ROUNDED_RECTANGLE,x,176,264,170,PARCH)
-        add_text(sl,title,x+18,194,228,24,14,BLUE,bold=True)
-        add_text(sl,body,x+18,230,228,80,15,INK)
+    add_slide_bullet(sl,'One clear takeaway',76,184,0)
+    add_slide_bullet(sl,'Evidence that supports the claim',108,232,1)
+    add_slide_bullet(sl,'Source, condition, and method',140,280,2)
     add_shape(sl,MSO_SHAPE.ROUNDED_RECTANGLE,60,390,840,62,PARCH)
     add_text(sl,'TAKEAWAY',76,404,110,22,9,BLUE,bold=True)
     add_text(sl,'Keep one conclusion visible at the end of the evidence path.',192,400,690,36,13,INK)
@@ -399,15 +486,15 @@ def build_deck():
     add_shape(sl,MSO_SHAPE.RECTANGLE,452,428,1.5,44,'1C3570')
     sl.shapes.add_picture(str(ASSETS/'cm-logo-onnavy.png'),PptInches(458.784/72),PptInches(394.486/72),width=PptInches(222.054/72),height=PptInches(111.027/72))
     add_text(sl,'Executive Editor, Chemistry of Materials\nACS Publications',678.568,428,221.432,44,11.5,'CFD8E5')
-    prs.core_properties.title='HBRLRG Editable Slide Template v2.0.8 draft'
-    prs.core_properties.subject='Generated from v2.0.8 rules and tokens'
-    prs.save(OUT/'hbrlrg-slides-v2.0.8.pptx')
+    prs.core_properties.title=f'HBRLRG Editable Slide Template v{VERSION} draft'
+    prs.core_properties.subject=f'Generated from v{VERSION} rules and tokens'
+    prs.save(OUT/f'hbrlrg-slides-v{VERSION}.pptx')
 
 def main():
     OUT.mkdir(exist_ok=True)
     docs=[build_doc(lang,letter) for lang in ('ko','en') for letter in (True,False)]
     build_deck()
-    deck=OUT/'hbrlrg-slides-v2.0.8.pptx'
+    deck=OUT/f'hbrlrg-slides-v{VERSION}.pptx'
     for office_file in docs+[deck]:
         normalize_office_archive(office_file)
     manifest={
@@ -415,7 +502,7 @@ def main():
       'tokens':{'path':str(TOKENS.relative_to(ROOT)),'sha256':sha(TOKENS)},
       'builder':{'path':'tools/build_templates.py','sha256':sha(__file__)},
       'assets':{p.relative_to(ROOT).as_posix():sha(p) for p in [ASSETS/'logo/hbrlrg-horizontal.png',ASSETS/'logo/hbrlrg-horizontal-blue.png',ASSETS/'logo/hbrlrg-horizontal-reverse.png',ASSETS/'unist-emblem.png',ASSETS/'logo/unist-wordmark-onnavy.png',ASSETS/'cm-logo-onnavy.png']},
-      'outputs':{p.name:sha(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']}}
+      'outputs':{p.name:sha(p) for p in docs+[deck]}}
     (OUT/'template-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print('\n'.join(str(p) for p in docs+[OUT/'hbrlrg-slides-v2.0.8.pptx']))
+    print('\n'.join(str(p) for p in docs+[deck]))
 if __name__=='__main__': main()

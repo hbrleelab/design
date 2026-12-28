@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Rule-based checks for the v2.0.8 editable slide template."""
+"""Rule-based checks for the current editable slide template."""
 from pathlib import Path
+import json
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 
 ROOT=Path(__file__).resolve().parents[1]
-DECK=ROOT/'templates/hbrlrg-slides-v2.0.8.pptx'
+VERSION=json.loads((ROOT/'design-system/v2.0/template-tokens.json').read_text())['version']
+DECK=ROOT/f'templates/hbrlrg-slides-v{VERSION}.pptx'
 PT=12700
 def pt(v): return v/PT
 
@@ -13,6 +15,11 @@ def main():
     p=Presentation(DECK)
     assert len(p.slides)==4, f'expected 4 layouts; found {len(p.slides)}'
     assert abs(pt(p.slide_width)-960)<.01 and abs(pt(p.slide_height)-540)<.01, 'canvas must be 960×540 pt'
+    body=p.slides[1]
+    body_text=' '.join(sh.text for sh in body.shapes if sh.has_text_frame)
+    assert all(x in body_text for x in ('One clear takeaway','Evidence that supports the claim','Source, condition, and method')), 'slide 2: nested bullet sample missing'
+    marker_shapes=[sh for sh in body.shapes if sh.shape_type==MSO_SHAPE_TYPE.AUTO_SHAPE and sh.top>PT*160 and sh.top<PT*360]
+    assert len(marker_shapes)>=3, 'slide 2: three editable bullet markers missing'
     expected=['INVITED RESEARCH SEMINAR','01  ·  RESEARCH QUESTION','PART 02','Thank you']
     for i,(s,want) in enumerate(zip(p.slides,expected),1):
         texts=[sh.text for sh in s.shapes if sh.has_text_frame]
