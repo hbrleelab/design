@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 import re, uuid, posixpath, json
 ROOT=Path(__file__).resolve().parents[1]; T=ROOT/'templates'
 VERSION=json.loads((ROOT/'design-system/v2.1/template-tokens.json').read_text())['version']
+TOKENS=json.loads((ROOT/'design-system/v2.1/template-tokens.json').read_text())
+PLAIN_CONTACT_PT=TOKENS['document']['plain_header_contact_pt']
 EMU_PER_MM=36000
 WP='http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'
 A='http://schemas.openxmlformats.org/drawingml/2006/main'
@@ -160,6 +162,8 @@ def main():
             contact_p=right_cell.find('./w:p',ns)
             contact_spacing=contact_p.find('./w:pPr/w:spacing',ns)
             assert contact_spacing is None or int(contact_spacing.get('{%s}before'%ns['w']) or 0)>=0, f'{name}: contacts must not rely on negative paragraph spacing'
+            contact_sizes=[run.font.size.pt for run in d.sections[0].header.tables[0].cell(0,-1).paragraphs[0].runs if run.text and run.font.size]
+            assert contact_sizes and all(size==PLAIN_CONTACT_PT for size in contact_sizes), f'{name}: plain header contact must match {PLAIN_CONTACT_PT} pt token, got {contact_sizes}'
         assert spacing is not None and spacing.get('{%s}lineRule'%ns['w'])=='auto' and spacing.get('{%s}line'%ns['w'])=='240', f'{name}: logo paragraph must use automatic 12 pt line spacing so Word can expand around the image without clipping'
         if letterhead:
             assert extents and abs(extents[0][0]/EMU_PER_MM-25.22)<.02 and abs(extents[0][1]/EMU_PER_MM-25.22)<.02, f'{name}: UNIST emblem must be a 25.22 mm square, got {extents[:1]}'

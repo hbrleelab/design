@@ -1,4 +1,4 @@
-# HBRLRG Homepage — v2.1.0
+# HBRLRG Homepage — v2.1.1
 
 This directory contains the web reference implementation. `index.html` is the static example and `hbrlrg.css` is its stylesheet. Logo and emblem artwork live in `../assets/` and must remain byte-for-byte unchanged.
 

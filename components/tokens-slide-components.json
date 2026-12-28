@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "source_tokens": "../design-system/v2.1/template-tokens.json",
   "note": "Compatibility pointer only. Read slide and document component tokens from the source_tokens file; this file does not define independent values."
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "source_rules": "design-system/v2.1/디자인규칙_확정안.md",
   "slide": {
     "width_pt": 960,
@@ -106,7 +106,7 @@
       "https://hbrl-research.group",
       "hbrlee@unist.ac.kr"
     ],
-    "plain_header_contact_pt": 7.4,
+    "plain_header_contact_pt": 7,
     "plain_header_contact_color": "666666",
     "footer_rule_y_mm": 272.27,
     "blue": "004BAE",
@@ -221,7 +221,21 @@
       8.1
     ],
     "margin_mm": 18,
-    "margin_scope": "left_right_only; vertical body and footer use dedicated anchors"
+    "margin_scope": "left_right_only; vertical body and footer use dedicated anchors",
+    "cv": {
+      "multi_page": {
+        "line_spacing_multiple": 1.5,
+        "paragraph_after_pt": 6,
+        "bullet_level_font_size_pt": {
+          "2": 10.5,
+          "3": 10.5
+        }
+      },
+      "one_page": {
+        "body_font_size_pt": 8.5
+      },
+      "layout_policy": "Record approved CV values; do not reformat existing CV."
+    }
   },
   "bullet_list": {
     "slide": {
