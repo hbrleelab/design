@@ -36,6 +36,28 @@ jobs:
           [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected semantic version vX.Y.Z"; exit 1; }
           echo "name=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Verify release files exist
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+        run: |
+          missing=0
+          for f in \
+            "templates/hbrlrg-slides-$TAG.pptx" \
+            "templates/hbrlrg-letter-ko-letterhead-$TAG.docx" \
+            "templates/hbrlrg-letter-en-letterhead-$TAG.docx" \
+            "templates/hbrlrg-letter-ko-plain-$TAG.docx" \
+            "templates/hbrlrg-letter-en-plain-$TAG.docx" \
+            "templates/README.md" \
+            "design-system/v2.1/디자인규칙_확정안.md" \
+            "design-system/v2.1/template-tokens.json" \
+            "assets/logo/hbrlrg-horizontal-blue.png" \
+            "assets/logo/hbrlrg-horizontal-blue.svg" \
+            "docs/release-notes/$TAG.md"; do
+            [[ -f "$f" ]] || { echo "::error::Missing release file: $f"; missing=1; }
+          done
+          [[ $missing -eq 0 ]]
+
       - name: Publish release notes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,11 +80,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "${{ steps.tag.outputs.name }}" \
-            templates/hbrlrg-slides-v2.1.0.pptx \
-            templates/hbrlrg-letter-ko-letterhead-v2.1.0.docx \
-            templates/hbrlrg-letter-en-letterhead-v2.1.0.docx \
-            templates/hbrlrg-letter-ko-plain-v2.1.0.docx \
-            templates/hbrlrg-letter-en-plain-v2.1.0.docx \
+            templates/hbrlrg-slides-${{ steps.tag.outputs.name }}.pptx \
+            templates/hbrlrg-letter-ko-letterhead-${{ steps.tag.outputs.name }}.docx \
+            templates/hbrlrg-letter-en-letterhead-${{ steps.tag.outputs.name }}.docx \
+            templates/hbrlrg-letter-ko-plain-${{ steps.tag.outputs.name }}.docx \
+            templates/hbrlrg-letter-en-plain-${{ steps.tag.outputs.name }}.docx \
             templates/README.md \
             design-system/v2.1/디자인규칙_확정안.md \
             design-system/v2.1/template-tokens.json \
